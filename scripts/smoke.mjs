@@ -66,6 +66,18 @@ for (const vp of [{ name: "desktop", width: 1280, height: 900 }, { name: "phone"
   await context.close();
 }
 
+// Keyboard: the first Tab shows the "Skip to content" link, and Enter moves to the main content.
+{
+  const page = await browser.newPage();
+  await page.goto(base + "/", { waitUntil: "networkidle" });
+  await page.keyboard.press("Tab");
+  const skip = await page.evaluate(() => { const e = document.activeElement; const r = e.getBoundingClientRect(); return { text: e.textContent, w: r.width, h: r.height }; });
+  if (!/skip to content/i.test(skip.text) || skip.w < 40 || skip.h < 20) problems.push(`keyboard: skip link not visible on focus (${JSON.stringify(skip)})`);
+  await page.keyboard.press("Enter");
+  if ((await page.evaluate(() => location.hash)) !== "#main") problems.push("keyboard: skip link does not jump to #main");
+  await page.close();
+}
+
 // Booking form: choosing Dongri limits the days to Thursday, and WhatsApp opens the booking line.
 {
   const page = await browser.newPage();
@@ -87,4 +99,4 @@ if (problems.length) {
   console.error(`smoke: ${problems.length} problem(s)\n` + problems.map((p) => `  - ${p}`).join("\n"));
   process.exit(1);
 }
-console.log(`smoke: ${paths.length} pages x 2 viewports OK, booking form OK`);
+console.log(`smoke: ${paths.length} pages x 2 viewports OK, skip link OK, booking form OK`);
