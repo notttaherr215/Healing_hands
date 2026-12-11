@@ -32,6 +32,11 @@ domain**, enter the domain, confirm. Add `www.` too. DNS and HTTPS are set autom
 
 ## 3. After the domain is live
 
+The site starts in **soft launch**: `site.launched` is `false` in `src/content/site.ts`, so robots.txt
+disallows crawling and every page carries `noindex`. People with the link can visit, but Google
+will not list it. Flip it to `true` once the MMC registration number is on the site and Dr Adnan has
+approved the copy (NMC treats the site as his advertising).
+
 - `site.url` in `src/content/site.ts` is already `https://healingahand.com` (used for the sitemap,
   canonical links and social previews).
 - Add a redirect so `www.` goes to the bare domain (Cloudflare, **Rules**, **Redirect Rules**,

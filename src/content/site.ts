@@ -9,6 +9,9 @@ export const site = {
   strapline: "Comprehensive Mental Health & Neurodevelopmental Care",
   closing: "Because healing begins with understanding.",
   url: "https://healingahand.com", // bought on Cloudflare, 11 Dec 2026
+  // Soft launch: while false, search engines are asked not to index the site (robots.txt and
+  // a noindex tag). Set to true once the registration number is in and Dr Adnan has approved the copy.
+  launched: false,
   description:
     "Psychiatric and psychological care for children, adolescents, adults and older adults at Healing Hands Clinic, Mazgaon, Mumbai, with Dr Adnan Colombowala.",
 };

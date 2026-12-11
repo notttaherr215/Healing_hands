@@ -5,7 +5,6 @@ import { contact, site } from "@/content/site";
 export const metadata: Metadata = {
   title: "Privacy notice",
   description: "How Healing Hands Clinic handles personal information on this website.",
-  robots: { index: true, follow: true },
 };
 
 // TODO-DOCTOR: draft only. Have this reviewed before launch, and update it in Phase 2

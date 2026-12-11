@@ -13,6 +13,7 @@ export const metadata: Metadata = {
   title: { default: `${site.name} | Psychiatrist in Mazgaon, Mumbai | ${doctor.name}`, template: `%s | ${site.name}` },
   description: site.description,
   openGraph: { title: site.name, description: site.description, type: "website", locale: "en_IN" },
+  robots: site.launched ? { index: true, follow: true } : { index: false, follow: false },
 };
 
 export const viewport: Viewport = { themeColor: "#283777", width: "device-width", initialScale: 1 };
