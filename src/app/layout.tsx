@@ -4,7 +4,7 @@ import "./globals.css";
 import { CrisisStrip, Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Reveal } from "@/components/Reveal";
-import { contact, doctor, locations, site } from "@/content/site";
+import { contact, doctor, instagramUrl, locations, site } from "@/content/site";
 
 // Fonts are self-hosted from src/app/fonts (latin subset, variable weight; SIL OFL 1.1), so the
 // build never has to reach Google Fonts. Fetching them at build time failed intermittently in CI.
@@ -41,6 +41,7 @@ const clinicLd = (i: number, id: string) => {
       addressCountry: "IN",
     },
     openingHoursSpecification: { "@type": "OpeningHoursSpecification", dayOfWeek: l.hoursSchema.days, opens: l.hoursSchema.opens, closes: l.hoursSchema.closes },
+    sameAs: [instagramUrl],
   };
 };
 
