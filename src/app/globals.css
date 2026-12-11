@@ -94,22 +94,6 @@ img, svg { max-width: 100%; }
 .chips li::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--lime); }
 @media (max-width: 820px) { .hero .wrap { grid-template-columns: 1fr; } .hero-visual { max-width: 240px; justify-self: start; order: -1; margin-bottom: -8px; } }
 
-/* "Feeling …?" — the words take turns (CSS only). The first word shows when motion is reduced. */
-.rotator { display: grid; color: var(--navy); }
-.rotator > span { grid-area: 1 / 1; opacity: 0; background: linear-gradient(transparent 70%, rgba(141, 198, 63, .4) 70%, rgba(141, 198, 63, .4) 92%, transparent 92%); justify-self: start; }
-.rotator > span:first-child { opacity: 1; }
-@media (prefers-reduced-motion: no-preference) {
-  .rotator > span { animation: rotate-word 14s infinite; }
-  .rotator > span:nth-child(2) { animation-delay: 3.5s; }
-  .rotator > span:nth-child(3) { animation-delay: 7s; }
-  .rotator > span:nth-child(4) { animation-delay: 10.5s; }
-  .rotator > span:first-child { opacity: 0; }
-}
-@keyframes rotate-word {
-  0% { opacity: 0; transform: translateY(.25em); }
-  4%, 22% { opacity: 1; transform: none; }
-  26%, 100% { opacity: 0; transform: translateY(-.2em); }
-}
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
 /* Line art: lines draw themselves on, leaves fade in after */
@@ -339,3 +323,100 @@ main p a:not(.btn), main .callout a:not(.btn), .pills a { color: var(--navy); te
 
 /* About: placeholder for Dr Adnan's own story */
 .story-placeholder { border-left-style: dashed; }
+
+/* Landing hero: a line-drawn head, and honest thoughts popping up around it one after another.
+   CSS only. With reduced motion, four thoughts simply show. */
+.mind-hero { background: #fff; overflow: hidden; }
+.mind-hero .wrap { text-align: center; padding-block: clamp(40px, 4.5vw, 72px) clamp(32px, 4vw, 56px); }
+.mind-hero h1 { font-size: clamp(40px, 5.2vw, 72px); line-height: 1.04; max-width: 12.5em; margin: 0 auto; }
+.mind-hero .lead { max-width: 34em; margin: 0 auto 36px; }
+.mind-hero .btns { justify-content: center; }
+.mind-truth { font-family: var(--font-display), sans-serif; font-size: clamp(19px, 1.9vw, 23px); color: var(--navy); margin: 0 auto 14px; }
+.mind-stage { position: relative; max-width: 1060px; height: clamp(400px, 36vw, 460px); margin: clamp(16px, 2vw, 28px) auto clamp(20px, 2.5vw, 32px); }
+.mind-art { position: absolute; left: 50%; top: 50%; width: clamp(210px, 21vw, 262px); transform: translate(-50%, -50%); }
+.mind-thoughts { list-style: none; margin: 0; padding: 0; }
+.mind-thoughts li {
+  position: absolute; max-width: min(300px, 31%); padding: 14px 22px; text-align: left;
+  background: #fff; border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 12px 32px rgba(27, 35, 80, .07);
+  font-family: var(--font-display), sans-serif; font-size: clamp(16px, 1.5vw, 19px); line-height: 1.35; color: var(--ink);
+  opacity: 0;
+}
+/* thought-bubble tails: two small circles pointing back at the head */
+.mind-thoughts li::before, .mind-thoughts li::after { content: ""; position: absolute; border: 1px solid var(--line); background: #fff; border-radius: 50%; }
+.mind-thoughts li::before { width: 13px; height: 13px; bottom: -6px; }
+.mind-thoughts li::after { width: 7px; height: 7px; bottom: -20px; }
+/* six places around the head; neighbours in the sequence alternate sides */
+.mind-thoughts li:nth-child(6n + 1) { left: 2%; top: 3%; }
+.mind-thoughts li:nth-child(6n + 2) { right: 0; top: 40%; }
+.mind-thoughts li:nth-child(6n + 3) { left: 5%; bottom: 7%; }
+.mind-thoughts li:nth-child(6n + 4) { right: 3%; top: 1%; }
+.mind-thoughts li:nth-child(6n + 5) { left: 0; top: 38%; }
+.mind-thoughts li:nth-child(6n + 6) { right: 5%; bottom: 5%; }
+.mind-thoughts li:nth-child(odd)::before { right: 22px; } .mind-thoughts li:nth-child(odd)::after { right: 8px; }
+.mind-thoughts li:nth-child(even)::before { left: 22px; } .mind-thoughts li:nth-child(even)::after { left: 8px; }
+@media (min-width: 721px) {
+  .mind-thoughts li:nth-child(6n + 3)::before, .mind-thoughts li:nth-child(6n + 6)::before { bottom: auto; top: -6px; }
+  .mind-thoughts li:nth-child(6n + 3)::after, .mind-thoughts li:nth-child(6n + 6)::after { bottom: auto; top: -20px; }
+}
+.mind-thoughts li:nth-child(-n + 4) { opacity: 1; }
+.mind-line .sparks circle { opacity: .35; }
+@media (prefers-reduced-motion: no-preference) {
+  .mind-thoughts li, .mind-thoughts li:nth-child(-n + 4) { animation: thought-pop 24s cubic-bezier(.2, .7, .2, 1) infinite both; }
+  .mind-line .sparks circle { transform-box: fill-box; transform-origin: center; animation: spark 12s ease-out infinite both; }
+  .mind-line .sparks circle:nth-child(1) { animation-delay: 1.8s; }
+  .mind-line .sparks circle:nth-child(2) { animation-delay: 4.2s; }
+  .mind-line .sparks circle:nth-child(3) { animation-delay: 6.6s; }
+  .mind-line .sparks circle:nth-child(4) { animation-delay: 9s; }
+  .mind-line .sparks circle:nth-child(5) { animation-delay: 11.4s; }
+}
+@keyframes thought-pop {
+  0% { opacity: 0; transform: translateY(14px) scale(.94); }
+  2.5% { opacity: 1; transform: none; }
+  26% { opacity: 1; transform: translateY(-5px); }
+  30%, 100% { opacity: 0; transform: translateY(-14px); }
+}
+@keyframes thought-pop-sm {
+  0% { opacity: 0; transform: translateY(12px) scale(.95); }
+  2.5% { opacity: 1; transform: none; }
+  17% { opacity: 1; transform: translateY(-4px); }
+  20%, 100% { opacity: 0; transform: translateY(-12px); }
+}
+@keyframes spark {
+  0% { opacity: .35; transform: scale(1); }
+  4% { opacity: 1; transform: scale(1.9); }
+  16%, 100% { opacity: .35; transform: scale(1); }
+}
+/* Phones: one thought above the head and one below, taking turns */
+@media (max-width: 720px) {
+  .mind-stage { height: 440px; }
+  .mind-art { width: 190px; }
+  .mind-thoughts li { max-width: 82%; font-size: 16.5px; padding: 12px 18px; }
+  .mind-thoughts li:nth-child(n) { top: auto; bottom: auto; left: auto; right: auto; }
+  .mind-thoughts li:nth-child(odd) { left: 0; top: 0; }
+  .mind-thoughts li:nth-child(even) { right: 0; bottom: 0; }
+  .mind-thoughts li:nth-child(even)::before { bottom: auto; top: -6px; } .mind-thoughts li:nth-child(even)::after { bottom: auto; top: -20px; }
+  .mind-thoughts li:nth-child(-n + 4) { opacity: 0; }
+  .mind-thoughts li:nth-child(-n + 2) { opacity: 1; }
+}
+@media (max-width: 720px) and (prefers-reduced-motion: no-preference) {
+  .mind-thoughts li, .mind-thoughts li:nth-child(-n + 4), .mind-thoughts li:nth-child(-n + 2) { animation-name: thought-pop-sm; }
+}
+
+/* The turn: the same thoughts settle into a calm line as the section scrolls in, then the doctor. */
+.settle { list-style: none; margin: 0 auto; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; max-width: 760px; }
+.settle li { padding: 8px 18px; border-radius: 999px; border: 1px solid var(--line); color: var(--soft); font-size: 15.5px; background: #fff;
+  transition: transform 1.6s cubic-bezier(.2, .7, .2, 1) .25s, opacity 1.2s ease .25s, color 1.2s ease .25s; }
+.settle li:nth-child(1) { --sx: -60px; --sy: -46px; --sr: -9deg; }
+.settle li:nth-child(2) { --sx: 40px; --sy: 52px; --sr: 7deg; }
+.settle li:nth-child(3) { --sx: -24px; --sy: -64px; --sr: 5deg; }
+.settle li:nth-child(4) { --sx: 70px; --sy: -30px; --sr: -6deg; }
+.settle li:nth-child(5) { --sx: 30px; --sy: 60px; --sr: 10deg; }
+.reveal.is-pending .settle li { transform: translate(var(--sx), var(--sy)) rotate(var(--sr)); color: var(--ink); }
+.settle-line { text-align: center; font-family: var(--font-display), sans-serif; font-size: clamp(24px, 2.6vw, 34px); color: var(--navy); margin: 32px auto 0; max-width: 20em; line-height: 1.25; }
+.meet-grid { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: clamp(36px, 7vw, 112px); align-items: center; margin-top: clamp(64px, 8vw, 112px); }
+.meet-photo { margin: 0; position: relative; }
+.meet-photo::before { content: ""; position: absolute; inset: 18px -18px -18px 18px; border: 2px solid #cfe5ad; border-radius: 30px; }
+.meet-photo img { position: relative; display: block; width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; border-radius: 28px; }
+.meet .btns { margin-top: 28px; }
+.band.meet { padding-top: clamp(32px, 4vw, 56px); }
+@media (max-width: 820px) { .meet-grid { grid-template-columns: 1fr; } .meet-photo { max-width: 300px; } }
