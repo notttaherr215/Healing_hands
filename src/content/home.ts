@@ -60,19 +60,19 @@ export const thoughts = [
 export const safePoints = [
   {
     title: "A private room, one-to-one",
-    body: "You talk with Dr Adnan in his consultation room, with the door closed. Come on your own, or bring someone you trust.",
+    body: "The door stays closed. Come on your own, or bring someone you trust.",
   },
   {
     title: "What you say stays here",
-    body: "Your conversations are confidential under the Mental Healthcare Act 2017. They're shared only with your consent, or where the law requires it to keep someone safe.",
+    body: "Confidential under the Mental Healthcare Act 2017. Shared only with your consent, or where the law requires it to keep someone safe.",
   },
   {
-    title: "Evenings, so life can carry on",
-    body: "Monday to Saturday, 5 to 9 pm, so you don't have to take time off work or school.",
+    title: "Evenings, so life carries on",
+    body: "Monday to Saturday, 5 to 9 pm. No time off work or school.",
   },
   {
     title: "No wrong way to begin",
-    body: "You don't need the right words. “I'm not sure this is anything” is a perfectly good first sentence.",
+    body: "“I'm not sure this is anything” is a perfectly good first sentence.",
   },
 ];
 
@@ -80,18 +80,18 @@ export const safePoints = [
 export const visitSteps = [
   {
     title: "Send a message",
-    body: "WhatsApp or call, and we'll find an evening that suits you. You don't need a referral.",
+    body: "WhatsApp or call. We'll find an evening that suits you. No referral needed.",
   },
   {
     title: "Come as you are",
-    body: "Bring old prescriptions or reports if you have them. If you don't, that's fine. A family member or friend is welcome.",
+    body: "Bring old prescriptions or reports if you have them. Family or a friend is welcome.",
   },
   {
     title: "Talk it through",
-    body: "Dr Adnan listens first. He'll ask what's been happening and, for children, about development and school.",
+    body: "Dr Adnan listens first: what's been happening and, for children, development and school.",
   },
   {
     title: "Decide together",
-    body: "You'll leave knowing what's likely going on, what the options are and what happens next. Nothing is decided without you.",
+    body: "You leave knowing what's likely going on and what happens next. Nothing is decided without you.",
   },
 ];

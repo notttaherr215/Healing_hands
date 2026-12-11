@@ -24,7 +24,7 @@ export default function Home() {
           </div>
           <p className="mind-truth">Ugly, honest, human. And far more common than anyone admits.</p>
           <p className="lead">
-            You don&apos;t need a crisis, a diagnosis or the right words to talk about them. A first conversation is enough to start.
+            You don&apos;t need a crisis, a diagnosis or the right words. One conversation is enough to start.
           </p>
           <div className="btns">
             <Link href="/contact/" className="btn btn-primary">Book a first visit</Link>
@@ -49,11 +49,11 @@ export default function Home() {
               <p className="kicker">Say them here</p>
               <h2>One place for your mind</h2>
               <p className="lead">
-                Healing Hands is a mental health hub in Mazgaon: psychiatry, therapy and assessment, family guidance and community
-                programmes, under one roof.
+                A mental health hub in Mazgaon: psychiatry, therapy, assessment, family guidance and community programmes, under one
+                roof.
               </p>
               <p>
-                Founded and led by psychiatrist {doctor.name}. Every plan starts with listening, and is made with you, not for you.
+                Founded and led by psychiatrist {doctor.name}. Every plan starts with listening, and is made with you.
               </p>
               <div className="btns">
                 <Link href="/about/" className="btn btn-navy">How Healing Hands works</Link>
@@ -88,7 +88,7 @@ export default function Home() {
             <div>
               <p className="kicker">The clinic</p>
               <h2>A quiet, private place to talk</h2>
-              <p className="lead">Calm, private, and nobody will rush you.</p>
+              <p className="lead">Calm, private and unhurried.</p>
             </div>
             <div className="safe-art"><CosyCorner /></div>
           </div>

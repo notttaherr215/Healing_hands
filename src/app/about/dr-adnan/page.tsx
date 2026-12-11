@@ -50,9 +50,6 @@ export default function About() {
                 addiction. Most days that means sitting with someone who has been carrying something for a long time, and working out
                 together what would help.
               </p>
-              <p>
-                He involves families when you want that, explains things in plain language, and keeps the plan yours.
-              </p>
             </div>
             <div className="callout">
               <h3>Where to see him</h3>

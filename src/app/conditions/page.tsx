@@ -13,7 +13,7 @@ export default function ConditionsPage() {
     <>
       <PageHeader
         title="Conditions we help with"
-        lead="Short, plain-language guides: what each condition is, common signs, how it is treated here, and what families can do."
+        lead="Plain-language guides: what each condition is, the signs, how it is treated here and what families can do."
         crumbs={[{ href: "/conditions/", label: "Conditions" }]}
       />
       <section className="band">
