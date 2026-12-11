@@ -1,18 +1,11 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Approach, CtaBand, DoctorIntro, FaqList, Locations, OutreachStrip, ServiceCard } from "@/components/Blocks";
-import { community, services } from "@/content/services";
+import { CtaBand, DoctorIntro, FaqList, Locations, OutreachStrip, ServiceCard, VisitSteps } from "@/components/Blocks";
+import { CosyCorner, FlowLine, HeroLine } from "@/components/Art";
+import { services } from "@/content/services";
 import { faqs } from "@/content/faqs";
-import { contact, hospitalAttachments, photos, site, waLink } from "@/content/site";
-
-const who = [
-  { label: "Children", note: "Development, behaviour, learning", href: "/services/child-adolescent-psychiatry/" },
-  { label: "Teenagers", note: "Mood, stress, school, screens", href: "/services/child-adolescent-psychiatry/" },
-  { label: "Adults", note: "Depression, anxiety, OCD and more", href: "/services/adult-psychiatry/" },
-  { label: "Older adults", note: "Memory, mood, sleep", href: "/services/geriatric-psychiatry/" },
-  { label: "Women", note: "Pregnancy, postpartum, PMDD", href: "/services/womens-mental-health/" },
-  { label: "Families", note: "Addiction, caregiving, guidance", href: "/services/addiction-psychiatry/" },
-];
+import { heroFeelings, safePoints, thoughts } from "@/content/home";
+import { contact, photos, waLink } from "@/content/site";
 
 export default function Home() {
   return (
@@ -20,56 +13,96 @@ export default function Home() {
       <section className="hero">
         <div className="wrap">
           <div>
-            <p className="kicker">{site.strapline}</p>
+            <p className="kicker">Healing Hands Clinic, Mazgaon</p>
             <h1>
-              Understanding minds.
-              <span>Nurturing <em>potential.</em></span>
+              Feeling{" "}
+              <span className="rotator" aria-hidden="true">
+                {heroFeelings.map((f) => <span key={f}>{f}</span>)}
+              </span>
+              <span className="sr-only">stuck, not good enough, always on edge, or unlike yourself?</span>
             </h1>
             <p className="lead">
-              Psychiatric and psychological care for children, adolescents, adults and older adults at Healing Hands Clinic, Mazgaon,
-              with Dr Adnan Colombowala.
+              Lots of people put off talking to someone because they&apos;re not sure it&apos;s &ldquo;serious enough&rdquo; yet.
+              You don&apos;t need a crisis, a diagnosis or even the right words. A first conversation is enough to start.
             </p>
-            <ul className="chips">
-              <li>Confidential</li>
-              <li>Family-centred</li>
-              <li>Evidence-based</li>
-              <li>Child & adolescent specialist</li>
-            </ul>
             <div className="btns">
-              <Link href="/contact/" className="btn btn-primary">Book an appointment</Link>
+              <Link href="/contact/" className="btn btn-primary">Book a first visit</Link>
               <a href={waLink("Hello, I would like to book an appointment at Healing Hands Clinic.")} className="btn btn-ghost">
                 WhatsApp {contact.whatsappDisplay}
               </a>
             </div>
+            <ul className="chips">
+              <li>Private and confidential</li>
+              <li>Evenings, Monday to Saturday</li>
+              <li>Children, adults and older adults</li>
+            </ul>
           </div>
-          <figure className="hero-photo">
-            <Image src={photos.clinic.src} width={photos.clinic.width} height={photos.clinic.height} alt={photos.clinic.alt} priority />
-          </figure>
+          <div className="hero-visual"><HeroLine /></div>
         </div>
       </section>
 
-      <section className="band">
+      <section className="band reveal">
         <div className="wrap">
-          <p className="kicker">Who we help</p>
-          <h2>Mental health is an essential part of overall well-being</h2>
-          <p className="lead">
-            Every individual deserves compassionate care, accurate diagnosis and personalised treatment. Our approach combines
-            evidence-based psychiatric treatment, psychological interventions, family guidance and early intervention.
-          </p>
-          <div className="who">
-            {who.map((w) => (
-              <Link key={w.label} href={w.href}><b>{w.label}</b><span>{w.note}</span></Link>
+          <p className="kicker">Sound familiar?</p>
+          <h2>Thoughts people carry for months before they talk to anyone</h2>
+          <p className="lead">If one of these sounds like you, or someone you love, you&apos;re not the only one. It&apos;s worth a conversation.</p>
+          <ul className="thoughts">
+            {thoughts.map((t) => (
+              <li key={t.text}>
+                <Link href={t.href} className="thought">
+                  <span className="thought-text">{t.text}</span>
+                  <span className="thought-label">{t.label}</span>
+                </Link>
+              </li>
             ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="band mist safe reveal">
+        <div className="wrap">
+          <div className="safe-head">
+            <div>
+              <p className="kicker">The clinic</p>
+              <h2>A quiet, private place to talk</h2>
+              <p className="lead">
+                Healing Hands is a small clinic on Matharpakdi Road in Mazgaon. It&apos;s calm, it&apos;s private, and nobody will rush you.
+              </p>
+            </div>
+            <div className="safe-art"><CosyCorner /></div>
+          </div>
+          <div className="safe-body">
+            {/* TODO-DOCTOR: swap in real photos of the entrance, waiting area and consultation room (no people). */}
+            <figure className="safe-photo">
+              <Image src={photos.room.src} width={photos.room.width} height={photos.room.height} alt={photos.room.alt} sizes="(min-width: 900px) 340px, 100vw" />
+              <figcaption>A corner of the consultation room</figcaption>
+            </figure>
+            <ul className="safe-points">
+              {safePoints.map((p) => (
+                <li key={p.title}><h3>{p.title}</h3><p>{p.body}</p></li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
 
-      <section className="band mist">
+      <section className="band visit reveal">
+        <FlowLine />
+        <div className="wrap">
+          <p className="kicker">Your first visit</p>
+          <h2>What happens when you come in</h2>
+          <p className="lead">Here&apos;s what to expect, so there are no surprises. There&apos;s no pressure to decide anything on the day.</p>
+          <VisitSteps />
+          <p className="visit-more"><Link href="/your-visit/">More about your visit, timings and what to bring</Link></p>
+        </div>
+      </section>
+
+      <section className="band mist reveal">
         <div className="wrap">
           <div className="section-head">
             <div>
-              <p className="kicker">Our specialised services</p>
-              <h2>Care for every stage of life</h2>
+              <p className="kicker">How we can help</p>
+              <h2>Care for every age, from first words to later life</h2>
             </div>
             <Link href="/services/" className="btn btn-ghost">All services</Link>
           </div>
@@ -77,66 +110,45 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="band">
+      <section className="band reveal">
+        <div className="wrap"><DoctorIntro /></div>
+      </section>
+
+      <section className="band mist reveal">
         <div className="wrap">
           <div className="section-head">
             <div>
               <p className="kicker">Beyond the clinic</p>
-              <h2>Care that reaches the community</h2>
+              <h2>Out in the community, too</h2>
               <p className="lead" style={{ marginTop: 16 }}>
-                Much of Dr Adnan&apos;s work happens outside the consultation room: awareness camps, community programmes,
-                education for families and teachers, and voluntary work with trusts across south Mumbai.
+                Talks in schools, awareness camps, and time given to local trusts across south Mumbai. Mental health is easier to talk
+                about when it&apos;s talked about everywhere.
               </p>
             </div>
-            <Link href="/community/" className="btn btn-ghost">Our community work</Link>
-          </div>
-          <div className="grid grid-even">
-            {community.map((c) => (
-              <div key={c.title} className="card"><h3>{c.title}</h3><p>{c.body}</p></div>
-            ))}
+            <Link href="/community/" className="btn btn-ghost">Community work</Link>
           </div>
           <OutreachStrip />
-          <div className="alongside">
-            <span>Working alongside</span>
-            <ul className="pills">{hospitalAttachments.map((h) => <li key={h}>{h}</li>)}</ul>
-          </div>
         </div>
       </section>
 
-      <Approach />
-
-      <section className="band">
-        <div className="wrap"><DoctorIntro /></div>
-      </section>
-
-      <section className="band mist">
+      <section className="band reveal">
         <div className="wrap">
           <p className="kicker">Where to find us</p>
-          <h2>Where to see Dr Adnan</h2>
-          <p className="lead" style={{ marginBottom: 48 }}>His own clinic in Mazgaon, every evening except Sunday, and on set days at other centres.</p>
+          <h2>Come and see us</h2>
+          <p className="lead" style={{ marginBottom: 48 }}>At the clinic in Mazgaon every evening except Sunday, and on set days at other centres.</p>
           <Locations />
         </div>
       </section>
 
-      <section className="band">
+      <section className="band mist reveal">
         <div className="wrap grid-2">
           <div>
             <p className="kicker">Questions people ask</p>
             <h2>Before your first visit</h2>
-            <p className="lead">It is normal to feel unsure about seeing a psychiatrist. These answers may help.</p>
-            <Link href="/faqs/" className="btn btn-navy">All FAQs</Link>
+            <p className="lead">It&apos;s normal to feel unsure about seeing a psychiatrist. These might help.</p>
+            <Link href="/faqs/" className="btn btn-navy">All questions</Link>
           </div>
           <FaqList items={faqs.slice(0, 5)} />
-        </div>
-      </section>
-
-      <section className="band mist statement">
-        <div className="wrap">
-          <p className="kicker">Our philosophy</p>
-          <h2>Every individual has the potential to grow, recover and lead a meaningful life</h2>
-          <p className="lead">
-            We aim to create an environment where individuals and families feel heard, understood and supported. {site.closing}
-          </p>
         </div>
       </section>
 

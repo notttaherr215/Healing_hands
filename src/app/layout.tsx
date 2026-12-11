@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { CrisisStrip, Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { Reveal } from "@/components/Reveal";
 import { contact, doctor, locations, site } from "@/content/site";
 
 // Fonts are self-hosted from src/app/fonts (latin subset, variable weight; SIL OFL 1.1), so the
@@ -68,6 +69,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Header />
         <main id="main">{children}</main>
         <Footer />
+        <Reveal />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </body>
     </html>

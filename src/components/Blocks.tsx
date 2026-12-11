@@ -2,7 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Icon } from "./Art";
-import { approachSteps, type Service } from "@/content/services";
+import { type Service } from "@/content/services";
+import { visitSteps } from "@/content/home";
 import { doctor, hospitalAttachments, locations, mapLink, memberships, otherPlaces, photos, waLink } from "@/content/site";
 import type { Faq } from "@/content/faqs";
 import { outreach, type OutreachEvent } from "@/content/outreach";
@@ -39,20 +40,17 @@ export function ServiceCard({ s }: { s: Service }) {
   );
 }
 
-export function Approach({ title = "Our approach to care" }: { title?: string }) {
+export function VisitSteps() {
   return (
-    <section className="band navyband">
-      <div className="wrap">
-        <p className="kicker">How care works here</p>
-        <h2>{title}</h2>
-        <p className="lead">A comprehensive, patient-centred approach, with families involved whenever it helps.</p>
-        <ol className="steps five">
-          {approachSteps.map((s) => (
-            <li key={s.title}><h3>{s.title}</h3><p>{s.body}</p></li>
-          ))}
-        </ol>
-      </div>
-    </section>
+    <ol className="vsteps">
+      {visitSteps.map((s, i) => (
+        <li key={s.title}>
+          <span className="vnum" aria-hidden="true">{i + 1}</span>
+          <h3>{s.title}</h3>
+          <p>{s.body}</p>
+        </li>
+      ))}
+    </ol>
   );
 }
 
@@ -122,7 +120,7 @@ export function FaqList({ items }: { items: Faq[] }) {
   );
 }
 
-export function CtaBand({ title = "Take the first step towards better mental health.", body = "Connect with Healing Hands Clinic for a consultation and personalised care." }: { title?: string; body?: ReactNode }) {
+export function CtaBand({ title = "Whenever you're ready, we're here.", body = "Send a WhatsApp message or call. You don't have to explain everything at once." }: { title?: string; body?: ReactNode }) {
   return (
     <section className="cta">
       <div className="wrap">
@@ -148,14 +146,16 @@ export function DoctorIntro({ full = false }: { full?: boolean }) {
         <Image src={photos.portrait.src} width={photos.portrait.width} height={photos.portrait.height} alt={photos.portrait.alt} />
       </div>
       <div>
-        <p className="kicker">Meet your psychiatrist</p>
+        <p className="kicker">The doctor you&apos;ll see</p>
         <h2>{doctor.name}</h2>
         <p className="quals">{doctor.qualsShort}</p>
-        <p>{doctor.role}</p>
         <p>
-          Dr Adnan Colombowala is a psychiatrist with specialised training in Child and Adolescent Psychiatry and a strong interest in
-          comprehensive mental healthcare across different stages of life. He believes in providing evidence-based, ethical and
-          compassionate psychiatric care.
+          Dr Adnan trained in psychiatry in Belagavi and Mumbai, then did a fellowship in child and adolescent psychiatry at Nair
+          Hospital. Today he sees children, teenagers, adults and older adults at his own clinic in Mazgaon.
+        </p>
+        <p>
+          He believes good psychiatry starts with listening: understanding your life and what you want to change, involving your
+          family when you want that, and explaining every option in plain words.
         </p>
         {!full && (
           <div className="btns"><Link href="/about/" className="btn btn-navy">About Dr Adnan</Link></div>

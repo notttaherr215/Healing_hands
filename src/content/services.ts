@@ -19,7 +19,7 @@ export const services: Service[] = [
   {
     slug: "child-adolescent-psychiatry",
     title: "Child & Adolescent Psychiatry",
-    short: "Assessment and care for emotional, behavioural, developmental and psychological difficulties in children and teenagers.",
+    short: "For children and teenagers who are struggling with feelings, behaviour, school or growing up, and for the parents who worry about them.",
     who: "Children and teenagers, and the parents who worry about them",
     icon: "child",
     lead: "Every child is unique, and every child deserves the opportunity to thrive.",
@@ -43,12 +43,12 @@ export const services: Service[] = [
       "Screen and gaming addiction",
       "Parent management training",
     ],
-    approach: "Our approach emphasises early identification, developmental assessment, family involvement and individualised intervention.",
+    approach: "We look at the whole child, at home and at school, and we work with you as parents at every step.",
   },
   {
     slug: "neurodevelopmental-early-intervention",
     title: "Neurodevelopmental Care & Early Intervention",
-    short: "Developmental assessment, autism and ADHD care, and long-term support for children and their families.",
+    short: "Worried about speech, play, attention or learning? A careful assessment, a clear plan, and help that grows with your child.",
     who: "Families of children with developmental concerns, at any age",
     icon: "puzzle",
     lead: "Early identification can make a meaningful difference in a child's developmental journey.",
@@ -69,12 +69,12 @@ export const services: Service[] = [
       "Functional and adaptive skills support",
       "Guidance on disability certification and available government schemes",
     ],
-    approach: "Our goal is to help every child develop communication, social, emotional, behavioural and functional skills.",
+    approach: "The aim is simple: help your child build the communication, social and everyday skills that matter most to your family.",
   },
   {
     slug: "adult-psychiatry",
     title: "General Adult Psychiatry",
-    short: "Confidential care for depression, anxiety, OCD, bipolar disorder, psychosis, sleep and stress-related conditions.",
+    short: "Low mood, constant worry, panic, OCD, poor sleep, or something you can't quite name yet. Private, one-to-one care.",
     who: "Adults at any stage of life",
     icon: "adult",
     lead: "Mental health difficulties can affect anyone, at any stage of life.",
@@ -93,12 +93,12 @@ export const services: Service[] = [
       "Personality difficulties",
       "Somatic symptom disorders",
     ],
-    approach: "Treatment is individualised and may include medication management, psychotherapy and lifestyle-based interventions.",
+    approach: "Your plan is built around you. It may include medicine, talking therapy, changes to daily routine, or a mix.",
   },
   {
     slug: "addiction-psychiatry",
     title: "Addiction Psychiatry",
-    short: "Non-judgemental help with alcohol, tobacco, substances, gaming, gambling and other behavioural addictions.",
+    short: "Alcohol, tobacco, other substances, gaming or gambling. Help without judgement, for you or someone you love.",
     who: "Anyone worried about their own use, or a family member's",
     icon: "path",
     lead: "Addiction is a treatable health condition, not a personal failure.",
@@ -117,12 +117,12 @@ export const services: Service[] = [
       "Family counselling",
       "Recovery and rehabilitation planning",
     ],
-    approach: "We believe in a non-judgemental, recovery-oriented approach that supports long-term wellness.",
+    approach: "No lectures and no judgement. Just a practical plan for cutting down or stopping, and help to stay on track.",
   },
   {
     slug: "geriatric-psychiatry",
     title: "Geriatric Psychiatry",
-    short: "Care for memory problems, dementia, low mood, anxiety and sleep in older adults, with support for caregivers.",
+    short: "Memory changes, low mood, worry or poor sleep in later life, with time and guidance for the family doing the caring.",
     who: "Older adults and the families who care for them",
     icon: "elder",
     lead: "Mental health and emotional well-being remain important at every age.",
@@ -141,12 +141,12 @@ export const services: Service[] = [
       "Support where elder abuse is a concern",
       "Caregiver counselling, family guidance and support",
     ],
-    approach: "Our focus is to promote dignity, independence and quality of life among older adults.",
+    approach: "The focus is on dignity, independence and good days, for your parent and for you.",
   },
   {
     slug: "womens-mental-health",
     title: "Women's Mental Health",
-    short: "Support through PMDD, pregnancy, the postpartum months and menopause.",
+    short: "Through PMDD, pregnancy, the months after birth and menopause, when feelings can change in ways that take you by surprise.",
     who: "Women at every stage of life",
     icon: "woman",
     lead: "Women's mental health needs can change across different stages of life.",
@@ -162,12 +162,12 @@ export const services: Service[] = [
       "Emotional difficulties during menopause",
       "Stress and adjustment difficulties",
     ],
-    approach: "Our approach recognises the interaction between biological, psychological and social factors affecting women's mental health.",
+    approach: "Hormones, sleep, relationships and pressure all play a part. We look at all of them together, with you.",
   },
   {
     slug: "therapy-counselling",
     title: "Psychological Interventions & Counselling",
-    short: "CBT, DBT, motivational therapy, counselling and family guidance, alongside or instead of medication.",
+    short: "Talking therapies such as CBT and DBT, with or without medicine, shaped around what you want to change.",
     who: "Individuals, parents and families",
     icon: "talk",
     lead: "Medication is not the only component of mental healthcare.",
@@ -190,7 +190,7 @@ export const services: Service[] = [
   {
     slug: "brain-stimulation-treatments",
     title: "ECT, TMS & tDCS",
-    short: "Brain stimulation treatments, considered when other treatments have not helped enough.",
+    short: "Brain stimulation treatments, considered only when other treatment hasn't helped enough, and always explained fully first.",
     who: "Adults for whom these treatments are clinically recommended",
     icon: "wave",
     lead: "Some conditions respond best when standard treatment is combined with brain stimulation.",
@@ -215,13 +215,6 @@ export const services: Service[] = [
 
 export const serviceBySlug = (slug: string) => services.find((s) => s.slug === slug);
 
-export const approachSteps = [
-  { title: "Assessment", body: "Understanding your concerns, history and clinical needs." },
-  { title: "Diagnosis", body: "A comprehensive psychiatric and developmental evaluation." },
-  { title: "Individualised treatment", body: "A treatment plan built around your needs." },
-  { title: "Family involvement", body: "Empowering families and caregivers through education and guidance." },
-  { title: "Follow-up and recovery", body: "Monitoring progress and supporting long-term well-being." },
-];
 
 // Work outside the clinic. Kept factual: no numbers or outcome claims (NMC).
 // TODO-DOCTOR: confirm wording, and add specific programmes, partner organisations and dates.

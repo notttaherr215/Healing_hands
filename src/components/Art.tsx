@@ -1,4 +1,4 @@
-// Brand artwork drawn in SVG so the site needs no image files yet.
+// Brand artwork drawn in SVG, so the site needs no illustration files.
 // TODO: replace <Logo> with the designer's original logo file (public/logo.svg) when available.
 
 export function Logo({ size = 48 }: { size?: number }) {
@@ -12,50 +12,73 @@ export function Logo({ size = 48 }: { size?: number }) {
   );
 }
 
-export function HeroArt() {
+// Hand-drawn line art in the brand colours. Lines carry pathLength="1" so CSS can draw them on
+// (see .draw in globals.css); with reduced motion, or without CSS animation, they simply show.
+
+/** Home hero: a calm profile with a sprout growing from it, inside a soft lime arc. */
+export function HeroLine() {
   return (
-    <svg className="hero-art" viewBox="0 0 400 400" role="img" aria-label="An open hand holding a medical cross, the Healing Hands emblem">
-      <defs>
-        <linearGradient id="palm" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#ffffff" />
-          <stop offset="1" stopColor="#e9edf8" />
-        </linearGradient>
-        <linearGradient id="disc" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#f3f6fc" />
-          <stop offset="1" stopColor="#f2f8e8" />
-        </linearGradient>
-      </defs>
-      <circle cx="200" cy="190" r="172" fill="url(#disc)" />
-      {[150, 112].map((r, i) => (
-        <circle key={r} cx="200" cy="180" r={r} fill="none" stroke="#8dc63f" strokeOpacity={0.28 + i * 0.12} strokeWidth="1.2" strokeDasharray={i === 0 ? "2 7" : undefined} />
-      ))}
-      {/* cross, two offset outlines as on the clinic card */}
-      <g strokeLinejoin="round" fill="none" strokeWidth="7">
-        <path d="M168 92h44v36h36v44h-36v36h-44v-36h-36v-44h36z" stroke="#283777" />
-        <path d="M186 110h44v36h36v44h-36v36h-44v-36h-36v-44h36z" stroke="#8dc63f" />
+    <svg className="line-art hero-line" viewBox="0 0 420 500" fill="none" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path className="halo" d="M60 300 C20 230 60 120 170 96 C250 80 330 120 360 200 C380 260 360 330 300 360" stroke="#eaf4dc" strokeWidth="26" pathLength="1" />
+      <g stroke="#283777" strokeWidth="3">
+        <path
+          className="draw"
+          pathLength="1"
+          d="M232 486 C230 452 236 424 250 404 C258 394 268 388 270 378 C271 370 266 364 260 362 C270 360 276 352 270 346 C266 344 264 341 268 338 C276 334 278 326 270 320 C266 317 268 314 276 312 C288 309 298 306 298 298 C298 292 292 288 288 282 C280 268 272 252 270 240 C268 226 266 210 258 194 C242 156 210 128 172 126 C116 124 80 170 82 236 C84 300 122 338 142 380 C154 408 156 448 150 486"
+        />
+        <path className="draw late" pathLength="1" d="M242 250 C248 256 258 256 263 250" />
+        <path className="draw late" pathLength="1" d="M168 252 C156 256 154 276 168 284" />
       </g>
-      {/* soft shadow under the hand */}
-      <ellipse cx="208" cy="338" rx="112" ry="8" fill="#283777" opacity=".07" />
-      {/* open hand */}
-      <path
-        d="M70 250c26-4 50 2 72 16l34 0c14 0 16 20 0 20h-46 58c18 0 40-14 62-36l26-26c10-10 26 2 16 16l-40 48c-22 26-50 44-86 44H122l-52-22z"
-        fill="url(#palm)"
-        stroke="#283777"
-        strokeOpacity=".22"
-        strokeWidth="2"
-        strokeLinejoin="round"
-      />
-      <path d="M176 286h-46" stroke="#283777" strokeWidth="3" strokeLinecap="round" opacity=".25" />
-      <path d="M252 250l22-22m-6 34l26-26m-10 40l26-26" stroke="#8dc63f" strokeWidth="3.5" strokeLinecap="round" />
+      <g className="sprout" stroke="#8dc63f" strokeWidth="3">
+        <path d="M178 126 C178 98 184 72 198 46" />
+        <path d="M186 86 C166 78 144 82 134 98 C154 106 174 102 186 86Z" />
+        <path d="M192 64 C208 46 236 42 252 52 C238 70 210 74 192 64Z" />
+        <path d="M196 50 C194 34 200 20 212 14 C216 28 210 42 196 50Z" />
+      </g>
     </svg>
   );
 }
 
-export function Wave({ fill = "var(--bg)" }: { fill?: string }) {
+/** A cosy corner: armchair, blanket, cushion, a cup of tea and a lamp. */
+export function CosyCorner() {
   return (
-    <svg className="wave" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0 64C240 10 520 0 760 30s460 70 680 20v50H0z" fill="#8dc63f" />
-      <path d="M0 80C260 34 520 26 760 52s440 54 680 18v30H0z" fill={fill} />
+    <svg className="line-art cosy" viewBox="0 0 520 380" fill="none" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M40 344 C120 332 380 332 480 344" stroke="#d6e2f2" strokeWidth="3" />
+      <g stroke="#283777" strokeWidth="3">
+        <path className="draw" pathLength="1" d="M470 334 L470 120 C470 90 440 78 420 84" />
+        <path className="draw" pathLength="1" d="M396 84 L444 84 L432 108 L408 108 Z M450 334 L490 334" />
+        <path className="draw" pathLength="1" d="M110 300 L110 176 C110 128 138 104 186 104 L276 104 C324 104 352 128 352 176 L352 300" />
+        <path className="draw" pathLength="1" d="M80 216 C80 196 92 186 110 186 C128 186 140 196 140 216 L140 300" />
+        <path className="draw" pathLength="1" d="M382 216 C382 196 370 186 352 186 C334 186 322 196 322 216 L322 300" />
+        <path className="draw" pathLength="1" d="M80 216 L80 300 C80 306 84 310 90 310 L372 310 C378 310 382 306 382 300 L382 216" />
+        <path className="draw" pathLength="1" d="M140 258 C190 248 272 248 322 258" />
+        <path d="M100 310 L94 336 M362 310 L368 336" />
+        <path className="draw" pathLength="1" d="M16 250 L74 250 M26 250 L26 334 M64 250 L64 334" />
+        <path className="draw" pathLength="1" d="M30 250 L30 228 C30 222 58 222 58 228 L58 250 M58 232 C68 232 68 244 58 244" />
+      </g>
+      <g className="sprout" stroke="#8dc63f" strokeWidth="3">
+        <path d="M412 120 L402 140 M420 122 L420 146 M428 120 L438 140" />
+        <path d="M322 212 C330 230 336 262 330 300 L350 304 C356 270 352 236 346 210" />
+        <path d="M332 240 L348 242 M330 270 L350 272" strokeWidth="2" />
+        <path d="M176 248 C166 214 172 176 200 166 C228 158 258 166 266 186 C276 210 272 232 262 248" />
+        <path className="steam" d="M38 212 C32 202 44 196 38 186 M50 212 C44 202 56 196 50 186" />
+      </g>
+    </svg>
+  );
+}
+
+/** A long, loose line that flows behind a section. */
+export function FlowLine({ className = "" }: { className?: string }) {
+  return (
+    <svg className={`flow-line ${className}`} viewBox="0 0 1200 160" preserveAspectRatio="none" fill="none" aria-hidden="true">
+      <path
+        className="draw slow"
+        pathLength="1"
+        d="M-10 120 C140 40 260 40 360 96 C440 140 520 150 600 110 C680 70 700 20 650 18 C600 16 610 92 700 116 C800 142 920 60 1020 70 C1100 78 1160 110 1210 96"
+        stroke="#8dc63f"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+      />
     </svg>
   );
 }

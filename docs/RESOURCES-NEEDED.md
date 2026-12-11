@@ -25,9 +25,29 @@ Everything else is built. The items under "Needed before launch" block going liv
    - **Meet and greet for fellow doctors:** the date, venue and what it was for.
    - **The photo of Dr Adnan with an older gentleman:** who is he, and may we use it? It is kept aside until then.
 
+8a. **Dr Adnan's own story** for the About page, 120 to 200 words, first person. Questions to prompt it:
+   - What first made you want to be a psychiatrist? Was there a moment, a person or a book?
+   - Why children and teenagers in particular?
+   - Why open your own clinic, and why in Mazgaon?
+   - The St Xavier's newsletter remembers you as a reserved, anxious boy at school. Would you be comfortable
+     sharing a little of that, and what helped?
+   - What do you want a nervous person walking in for the first time to know?
+   No patient stories or anything that could identify a patient.
+8b. **Check the new home page lines** about the clinic: one-to-one in a private room, come alone or bring someone,
+   evenings Monday to Saturday, no referral needed. Tell us if any of these isn't right.
+
 ## Good to have
 
-9. **Clinic photos** without patients: the entrance and signboard, the waiting area, the consultation room.
+9. **Clinic photos** (now high priority: the home page leads with the clinic as a safe, calm place, and
+   for now it only has one small detail shot). No people in any of them. Daylight or all lights on, lens wiped,
+   phone held level, landscape unless noted:
+   - The street view: the building and the clinic sign, as a first-time visitor would see it.
+   - The entrance and the frosted-glass door with the logo, door closed and open.
+   - The waiting area from the doorway, showing the seating.
+   - The consultation room from where a patient sits (the desk, the chairs, any plants or books).
+   - The same room from behind the desk, showing the patient chairs.
+   - Two or three close-ups that feel warm: the flower vase, a plant, books, anything for children. Portrait is fine.
+   - Leave out the religious pictures and the poster, as with the desk photo.
 10. **Fees.** Show them, or keep "call for fees"?
 11. **Consultation languages**, for example English, Hindi, Marathi, Urdu or Gujarati.
 12. **Online consultations.** Are they offered, and for whom?
