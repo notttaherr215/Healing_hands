@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
-import { nav, site, helplines } from "@/content/site";
+import { contact, nav, site, helplines, telLink } from "@/content/site";
 import { Logo } from "./Art";
 
 export function CrisisStrip() {
@@ -44,6 +44,12 @@ export function Header() {
               <small>Mental health & neurodevelopmental care</small>
             </span>
           </Link>
+          <a href={telLink(contact.booking)} className="hdr-call" aria-label={`Call ${contact.booking} to book an appointment`}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2" />
+            </svg>
+            <span className="num">{contact.booking}</span>
+          </a>
           <Link href="/contact/" className="btn btn-primary">
             <span className="long">Book an appointment</span>
             <span className="short">Book</span>

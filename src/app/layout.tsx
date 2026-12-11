@@ -28,7 +28,7 @@ const clinicLd = (i: number, id: string) => {
     "@id": `${site.url}/#${id}`,
     name: l.name,
     url: site.url,
-    telephone: contact.phones[0],
+    telephone: contact.booking,
     email: contact.email,
     medicalSpecialty: "Psychiatric",
     address: {
@@ -54,7 +54,7 @@ const jsonLd = {
       medicalSpecialty: "Psychiatric",
       image: `${site.url}/images/dr-adnan-portrait.webp`,
       url: `${site.url}/about/`,
-      telephone: contact.phones[0],
+      telephone: contact.booking,
       worksFor: { "@id": `${site.url}/#mazgaon` },
     },
   ],

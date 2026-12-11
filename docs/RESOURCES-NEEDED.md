@@ -4,9 +4,10 @@ Everything else is built. The items under "Needed before launch" block going liv
 
 ## Needed before launch
 
-1. **MMC registration number** for Dr Adnan. NMC rules require it on the doctor page and in the footer.
-2. **Phone numbers.** Which number takes bookings and which one is on WhatsApp? The site currently shows
-   90679 80717 (booking and WhatsApp) and 99209 80723. Should the flyer's 73875 52533 appear too?
+1. ~~MMC registration number~~ **Not shown on the site** (Taher's decision, 11 Dec 2026). NMC's October 2026
+   advertising guidelines don't require it on a website; it must still be on prescriptions, certificates and receipts.
+2. ~~Phone numbers~~ **Done 11 Dec 2026:** 99209 80723 is the booking line for calls and WhatsApp; 90679 80717 and
+   73875 52533 are listed as other numbers. Please confirm 99209 80723 is on WhatsApp.
 3. **Logo file** from the card designer (Aditi): SVG preferred, otherwise a PNG at least 1000 px wide
    on a transparent background. (The services flyer has the logo, but only as a small photo.)
 4. ~~Photo of Dr Adnan~~ **Received 11 Dec 2026** (desk portrait and clinic-door photo, now on the home and
