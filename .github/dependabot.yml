@@ -13,10 +13,9 @@ updates:
       minor-and-patch:
         update-types: [minor, patch]
     ignore:
-      # Next 16 is a major upgrade; do it deliberately, not via a bot PR.
-      - dependency-name: next
-        update-types: [version-update:semver-major]
-      - dependency-name: eslint-config-next
+      # Major upgrades (Next 16, TypeScript 7, ESLint 10 and so on) can break the build,
+      # so they are done deliberately in their own PR, not by the bot. Security fixes still arrive.
+      - dependency-name: "*"
         update-types: [version-update:semver-major]
   - package-ecosystem: github-actions
     directory: /
