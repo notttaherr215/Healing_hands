@@ -100,7 +100,7 @@ export const helplines = [
 
 export const nav = [
   { href: "/", label: "Home" },
-  { href: "/about/", label: "About Dr Adnan" },
+  { href: "/about/", label: "About" },
   { href: "/services/", label: "Services" },
   { href: "/conditions/", label: "Conditions" },
   { href: "/your-visit/", label: "Your visit" },

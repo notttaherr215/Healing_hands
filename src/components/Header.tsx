@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { nav, site, helplines } from "@/content/site";
 import { Logo } from "./Art";
@@ -20,34 +21,44 @@ export function CrisisStrip() {
   );
 }
 
+// No hidden menu: every section is always visible as a row of tabs ("blades").
+// The logo row scrolls away; the tab row stays pinned to the top of the screen.
 export function Header() {
   const path = usePathname() || "/";
   const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
-  const links = nav.map((n) => (
-    <Link key={n.href} href={n.href} aria-current={isCurrent(n.href) ? "page" : undefined}>
-      {n.label}
-    </Link>
-  ));
+  const row = useRef<HTMLDivElement>(null);
+  // On phones, bring the current section's tab into view without moving the page.
+  useEffect(() => {
+    const r = row.current;
+    const active = r?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (r && active && r.scrollWidth > r.clientWidth) r.scrollLeft = Math.max(0, active.offsetLeft - r.offsetLeft - (r.clientWidth - active.offsetWidth) / 2);
+  }, [path]);
   return (
-    <header className="hdr">
-      <div className="wrap">
-        <Link href="/" className="brand" aria-label={`${site.name}, home`}>
-          <Logo size={50} />
-          <span>
-            <b>Healing Hands</b>
-            <small>Mental health & neurodevelopmental care</small>
-          </span>
-        </Link>
-        <nav className="mainnav" aria-label="Main">{links}</nav>
-        <Link href="/contact/" className="btn btn-primary">Book an appointment</Link>
-        <details className="menu">
-          <summary aria-label="Open menu">Menu</summary>
-          <nav aria-label="Main (mobile)">
-            {links}
-            <Link href="/contact/" className="btn btn-primary">Book an appointment</Link>
-          </nav>
-        </details>
-      </div>
-    </header>
+    <>
+      <header className="hdr">
+        <div className="wrap">
+          <Link href="/" className="brand" aria-label={`${site.name}, home`}>
+            <Logo size={50} />
+            <span>
+              <b>Healing Hands</b>
+              <small>Mental health & neurodevelopmental care</small>
+            </span>
+          </Link>
+          <Link href="/contact/" className="btn btn-primary">
+            <span className="long">Book an appointment</span>
+            <span className="short">Book</span>
+          </Link>
+        </div>
+      </header>
+      <nav className="blades" aria-label="Main">
+        <div className="wrap" ref={row}>
+          {nav.map((n) => (
+            <Link key={n.href} href={n.href} aria-current={isCurrent(n.href) ? "page" : undefined}>
+              {n.label}
+            </Link>
+          ))}
+        </div>
+      </nav>
+    </>
   );
 }

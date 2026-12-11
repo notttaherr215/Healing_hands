@@ -27,7 +27,7 @@
 }
 
 * { box-sizing: border-box; min-width: 0; }
-html { scroll-padding-top: 110px; }
+html { scroll-padding-top: 90px; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 17.5px/1.75 var(--font-body), system-ui, sans-serif; overflow-x: clip; -webkit-font-smoothing: antialiased; }
 h1, h2, h3 { font-family: var(--font-display), system-ui, sans-serif; letter-spacing: -0.02em; line-height: 1.1; text-wrap: balance; margin: 0 0 0.6em; font-weight: 600; color: var(--ink); }
 h1 { font-size: clamp(40px, 5.2vw, 64px); letter-spacing: -0.03em; }
@@ -59,25 +59,28 @@ img, svg { max-width: 100%; }
 .crisis a { color: var(--navy); font-weight: 700; white-space: nowrap; }
 
 /* Header */
-.hdr { position: sticky; top: 0; z-index: 30; background: rgba(255, 255, 255, .92); backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid var(--line); }
-.hdr .wrap { display: flex; align-items: center; gap: 22px; min-height: 84px; }
+.hdr { background: #fff; }
+.hdr .wrap { display: flex; align-items: center; gap: 22px; min-height: 92px; }
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; margin-right: auto; }
 .brand b { font-family: var(--font-display); font-size: 20px; font-weight: 600; color: var(--ink); line-height: 1.1; display: block; }
 .brand small { display: block; color: var(--soft); font-size: 13px; line-height: 1.3; }
-.mainnav { display: flex; gap: 2px; }
-.mainnav a { text-decoration: none; padding: 8px 12px; font-weight: 500; font-size: 15.5px; color: var(--soft); white-space: nowrap; position: relative; transition: color .15s; }
-.mainnav a:hover { color: var(--navy); }
-.mainnav a[aria-current="page"] { color: var(--navy); }
-.mainnav a[aria-current="page"]::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 0; height: 2px; border-radius: 2px; background: var(--lime); }
-.mainnav a[href="/"] { display: none; }
 .hdr .btn { min-height: 46px; padding: 0 22px; font-size: 15.5px; }
-.menu { display: none; }
-.menu summary { list-style: none; cursor: pointer; min-height: 46px; padding: 0 18px; border: 1.5px solid var(--line); border-radius: 999px; display: flex; align-items: center; font-weight: 600; color: var(--navy); }
-.menu summary::-webkit-details-marker { display: none; }
-.menu nav { position: absolute; left: 0; right: 0; top: 100%; background: #fff; border-bottom: 1px solid var(--line); padding: 12px max(6vw, 22px) 24px; display: grid; gap: 0; box-shadow: 0 20px 40px rgba(27, 35, 80, .08); }
-.menu nav a { padding: 14px 4px; text-decoration: none; font-weight: 500; border-bottom: 1px solid var(--line); }
-@media (max-width: 1120px) { .mainnav { display: none; } .menu { display: block; } .hdr > .wrap > .btn { display: none; } .menu nav .btn { display: inline-flex; margin-top: 16px; border: 0; } }
-@media (max-width: 1320px) { .brand small { display: none; } }
+.hdr .btn .short { display: none; }
+@media (max-width: 520px) { .hdr .wrap { min-height: 74px; } .brand small { display: none; } .hdr .btn .long { display: none; } .hdr .btn .short { display: inline; } }
+
+/* Section tabs ("blades"): always visible, evenly spread, pinned while scrolling.
+   On narrow screens the row swipes sideways instead of collapsing into a menu. */
+.blades { position: sticky; top: 0; z-index: 30; background: rgba(255, 255, 255, .94); backdrop-filter: saturate(1.4) blur(10px); border-block: 1px solid var(--line); }
+.blades .wrap { display: flex; justify-content: space-between; gap: 32px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; }
+.blades .wrap::-webkit-scrollbar { display: none; }
+.blades a { flex: none; scroll-snap-align: start; position: relative; padding: 19px 2px 18px; text-decoration: none; font-weight: 500; font-size: 15.5px; color: var(--soft); white-space: nowrap; transition: color .15s; }
+.blades a:hover { color: var(--navy); }
+.blades a[aria-current="page"] { color: var(--navy); font-weight: 600; }
+.blades a[aria-current="page"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; border-radius: 3px 3px 0 0; background: var(--lime); }
+@media (max-width: 960px) { .blades .wrap { gap: 20px; } }
+@media (max-width: 719px) {
+  .blades .wrap { justify-content: flex-start; gap: 28px; padding-inline-end: 72px; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 56px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 56px), transparent); }
+}
 
 /* Hero: white, with a soft tinted disc behind the emblem */
 .hero { background: #fff; }
