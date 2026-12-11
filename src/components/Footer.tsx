@@ -44,6 +44,8 @@ export function Footer() {
             {contact.phones.map((p) => <li key={p}><a href={telLink(p)}>{p}</a></li>)}
             <li><a href={waLink()}>WhatsApp {contact.whatsappDisplay}</a></li>
             <li><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
+            <li><Link href="/families/">For families and carers</Link></li>
+            <li><Link href="/referrals-and-talks/">For doctors, schools and workplaces</Link></li>
             <li><Link href="/community/">Community programmes</Link></li>
             <li><Link href="/privacy/">Privacy notice</Link></li>
           </ul>
