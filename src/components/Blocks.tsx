@@ -1,8 +1,8 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { Icon, Wave } from "./Art";
+import { Icon } from "./Art";
 import { approachSteps, type Service } from "@/content/services";
-import { contact, doctor, hospitalAttachments, locations, mapLink, memberships, waLink } from "@/content/site";
+import { doctor, hospitalAttachments, locations, mapLink, memberships, waLink } from "@/content/site";
 import type { Faq } from "@/content/faqs";
 
 export function PageHeader({ title, lead, crumbs }: { title: string; lead?: string; crumbs?: { href: string; label: string }[] }) {
@@ -20,7 +20,6 @@ export function PageHeader({ title, lead, crumbs }: { title: string; lead?: stri
         <h1>{title}</h1>
         {lead && <p className="lead">{lead}</p>}
       </div>
-      <Wave />
     </section>
   );
 }
@@ -29,9 +28,11 @@ export function ServiceCard({ s }: { s: Service }) {
   return (
     <Link href={`/services/${s.slug}/`} className="card">
       <span className="icon"><Icon name={s.icon} /></span>
-      <h3>{s.title}</h3>
-      <p>{s.short}</p>
-      <span className="more">Learn more</span>
+      <div>
+        <h3>{s.title}</h3>
+        <p>{s.short}</p>
+        <span className="more">Learn more</span>
+      </div>
     </Link>
   );
 }
@@ -43,7 +44,7 @@ export function Approach({ title = "Our approach to care" }: { title?: string })
         <p className="kicker">How care works here</p>
         <h2>{title}</h2>
         <p className="lead">A comprehensive, patient-centred approach, with families involved whenever it helps.</p>
-        <ol className="steps">
+        <ol className="steps five">
           {approachSteps.map((s) => (
             <li key={s.title}><h3>{s.title}</h3><p>{s.body}</p></li>
           ))}
@@ -103,13 +104,15 @@ export function CtaBand({ title = "Take the first step towards better mental hea
   return (
     <section className="cta">
       <div className="wrap">
-        <div>
-          <h2>{title}</h2>
-          <p>{body}</p>
-        </div>
-        <div className="btns">
-          <Link href="/contact/" className="btn btn-navy">Book an appointment</Link>
-          <a href={waLink("Hello, I would like to book an appointment at Healing Hands Clinic.")} className="btn btn-ghost">WhatsApp {contact.whatsappDisplay}</a>
+        <div className="cta-box">
+          <div>
+            <h2>{title}</h2>
+            <p>{body}</p>
+          </div>
+          <div className="btns">
+            <Link href="/contact/" className="btn btn-navy">Book an appointment</Link>
+            <a href={waLink("Hello, I would like to book an appointment at Healing Hands Clinic.")} className="btn btn-ghost">WhatsApp us</a>
+          </div>
         </div>
       </div>
     </section>

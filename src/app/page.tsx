@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { HeroArt, Wave } from "@/components/Art";
+import { HeroArt } from "@/components/Art";
 import { Affiliations, Approach, CtaBand, DoctorIntro, FaqList, Locations, ServiceCard } from "@/components/Blocks";
 import { services } from "@/content/services";
 import { faqs } from "@/content/faqs";
@@ -23,7 +23,7 @@ export default function Home() {
             <p className="kicker">{site.strapline}</p>
             <h1>
               Understanding minds.
-              <span>Nurturing potential.</span>
+              <span>Nurturing <em>potential.</em></span>
             </h1>
             <p className="lead">
               Psychiatric and psychological care for children, adolescents, adults and older adults at Healing Hands Clinic, Mazgaon,
@@ -44,7 +44,6 @@ export default function Home() {
           </div>
           <HeroArt />
         </div>
-        <Wave />
       </section>
 
       <section className="band">
@@ -72,7 +71,7 @@ export default function Home() {
             </div>
             <Link href="/services/" className="btn btn-ghost">All services</Link>
           </div>
-          <div className="grid">{services.map((s) => <ServiceCard key={s.slug} s={s} />)}</div>
+          <div className="grid svc">{services.map((s) => <ServiceCard key={s.slug} s={s} />)}</div>
         </div>
       </section>
 
@@ -106,7 +105,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="band">
+      <section className="band statement">
         <div className="wrap">
           <p className="kicker">Our philosophy</p>
           <h2>Every individual has the potential to grow, recover and lead a meaningful life</h2>

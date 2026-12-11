@@ -8,9 +8,9 @@ export function Footer() {
       <div className="wrap">
         <div>
           <h3>{site.name}</h3>
-          <p style={{ margin: "0 0 6px" }}>{doctor.name}</p>
-          <p style={{ margin: "0 0 6px" }}>{doctor.quals}</p>
-          <p style={{ margin: 0 }}>
+          <p>{doctor.name}</p>
+          <p>{doctor.quals}</p>
+          <p>
             Reg. No.: {doctor.registration || "to be added"}
           </p>
         </div>
@@ -25,8 +25,8 @@ export function Footer() {
         <div>
           <h3>Visit</h3>
           {locations.map((l) => (
-            <p key={l.id} style={{ marginBottom: 14 }}>
-              <b style={{ color: "#fff" }}>{l.name}</b><br />
+            <p key={l.id}>
+              <b>{l.name}</b><br />
               {l.lines.join(", ")}<br />
               {l.hours}
             </p>

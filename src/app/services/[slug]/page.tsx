@@ -21,7 +21,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   if (!s) notFound();
   const isChild = s.slug.startsWith("child") || s.slug.startsWith("neuro");
   const related = faqs.filter((f) => (isChild ? f.tags?.includes("child") : f.tags?.includes("visit"))).slice(0, 4);
-  const others = services.filter((x) => x.slug !== s.slug).slice(0, 3);
+  const others = services.filter((x) => x.slug !== s.slug).slice(0, 4);
 
   return (
     <>
@@ -66,7 +66,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       <section className="band">
         <div className="wrap">
           <h2>Other services</h2>
-          <div className="grid" style={{ marginTop: 20 }}>{others.map((o) => <ServiceCard key={o.slug} s={o} />)}</div>
+          <div className="grid svc" style={{ marginTop: 40 }}>{others.map((o) => <ServiceCard key={o.slug} s={o} />)}</div>
         </div>
       </section>
 

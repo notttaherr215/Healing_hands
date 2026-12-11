@@ -16,33 +16,37 @@ export function HeroArt() {
   return (
     <svg className="hero-art" viewBox="0 0 400 400" role="img" aria-label="An open hand holding a medical cross, the Healing Hands emblem">
       <defs>
-        <radialGradient id="glow" cx="50%" cy="45%" r="55%">
-          <stop offset="0" stopColor="#3b4c98" />
-          <stop offset="1" stopColor="#283777" stopOpacity="0" />
-        </radialGradient>
         <linearGradient id="palm" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#ffffff" />
-          <stop offset="1" stopColor="#dfe5fb" />
+          <stop offset="1" stopColor="#e9edf8" />
+        </linearGradient>
+        <linearGradient id="disc" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#f3f6fc" />
+          <stop offset="1" stopColor="#f2f8e8" />
         </linearGradient>
       </defs>
-      <circle cx="200" cy="190" r="190" fill="url(#glow)" />
-      {[150, 118, 86].map((r, i) => (
-        <circle key={r} cx="200" cy="180" r={r} fill="none" stroke="#8dc63f" strokeOpacity={0.18 + i * 0.1} strokeWidth="1.5" strokeDasharray={i === 0 ? "2 8" : undefined} />
+      <circle cx="200" cy="190" r="172" fill="url(#disc)" />
+      {[150, 112].map((r, i) => (
+        <circle key={r} cx="200" cy="180" r={r} fill="none" stroke="#8dc63f" strokeOpacity={0.28 + i * 0.12} strokeWidth="1.2" strokeDasharray={i === 0 ? "2 7" : undefined} />
       ))}
       {/* cross, two offset outlines as on the clinic card */}
-      <g strokeLinejoin="round" fill="none" strokeWidth="9">
-        <path d="M168 92h44v36h36v44h-36v36h-44v-36h-36v-44h36z" stroke="#ffffff" />
+      <g strokeLinejoin="round" fill="none" strokeWidth="7">
+        <path d="M168 92h44v36h36v44h-36v36h-44v-36h-36v-44h36z" stroke="#283777" />
         <path d="M186 110h44v36h36v44h-36v36h-44v-36h-36v-44h36z" stroke="#8dc63f" />
       </g>
-      {/* shadow under the hand */}
-      <ellipse cx="208" cy="338" rx="118" ry="10" fill="#1c2757" opacity=".6" />
+      {/* soft shadow under the hand */}
+      <ellipse cx="208" cy="338" rx="112" ry="8" fill="#283777" opacity=".07" />
       {/* open hand */}
       <path
         d="M70 250c26-4 50 2 72 16l34 0c14 0 16 20 0 20h-46 58c18 0 40-14 62-36l26-26c10-10 26 2 16 16l-40 48c-22 26-50 44-86 44H122l-52-22z"
         fill="url(#palm)"
+        stroke="#283777"
+        strokeOpacity=".22"
+        strokeWidth="2"
+        strokeLinejoin="round"
       />
-      <path d="M176 286h-46" stroke="#283777" strokeWidth="4" strokeLinecap="round" opacity=".35" />
-      <path d="M252 250l22-22m-6 34l26-26m-10 40l26-26" stroke="#8dc63f" strokeWidth="4" strokeLinecap="round" opacity=".9" />
+      <path d="M176 286h-46" stroke="#283777" strokeWidth="3" strokeLinecap="round" opacity=".25" />
+      <path d="M252 250l22-22m-6 34l26-26m-10 40l26-26" stroke="#8dc63f" strokeWidth="3.5" strokeLinecap="round" />
     </svg>
   );
 }

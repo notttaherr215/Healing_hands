@@ -17,7 +17,7 @@ export default function Services() {
       />
       <section className="band">
         <div className="wrap">
-          <div className="grid">{services.map((s) => <ServiceCard key={s.slug} s={s} />)}</div>
+          <div className="grid svc">{services.map((s) => <ServiceCard key={s.slug} s={s} />)}</div>
         </div>
       </section>
       <Approach />

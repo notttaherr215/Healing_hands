@@ -14,7 +14,7 @@ export function CrisisStrip() {
         <span>
           Free 24×7 support: Tele MANAS <a href={`tel:${tm.tel}`}>14416</a>
         </span>
-        <Link href="/resources/#helplines" style={{ color: "#e4e9fb" }}>More helplines</Link>
+        <Link href="/resources/#helplines">More helplines</Link>
       </div>
     </div>
   );
