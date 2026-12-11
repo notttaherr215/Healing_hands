@@ -15,7 +15,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: `${site.name} | Psychiatrist in Mazgaon, Mumbai | ${doctor.name}`, template: `%s | ${site.name}` },
   description: site.description,
-  openGraph: { title: site.name, description: site.description, type: "website", locale: "en_IN" },
+  // No title or description here: Next.js then uses each page's own, so a shared link to a page previews that page.
+  openGraph: { siteName: site.name, type: "website", locale: "en_IN" },
   alternates: { canonical: "./" },
   robots: site.launched ? { index: true, follow: true } : { index: false, follow: false },
 };
