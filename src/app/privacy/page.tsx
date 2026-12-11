@@ -18,10 +18,10 @@ export default function PrivacyPage() {
           <h2>What this website collects</h2>
           <p>Nothing that identifies you. The site has no accounts, no cookies for tracking and no advertising or analytics trackers.</p>
           <h2>The contact form</h2>
-          <p>The form on the Contact page does not send anything to us. It only prepares a WhatsApp message on your own device. You can read and change the message before you choose to send it. Once sent, your message is handled by WhatsApp and by the clinic as a normal WhatsApp conversation.</p>
+          <p>The form on the Contact page does not send anything to us. It only prepares a WhatsApp message or an email on your own device, from what you choose: your name, an optional phone number, who the appointment is for, first visit or follow-up, the place, days, time and language you prefer, and optionally a service. It never asks for medical details. You can read and change the message before you choose to send it. Once sent, it is handled by WhatsApp or your email provider, and by the clinic as a normal conversation.</p>
           <p>Please do not include medical details in the message; we will discuss those in person.</p>
-          <h2>Calls, WhatsApp and email</h2>
-          <p>When you call, WhatsApp or email us, we use your name and number only to respond to you and to arrange your appointment.</p>
+          <h2>Calls, WhatsApp, email and Instagram</h2>
+          <p>When you call, WhatsApp, email or message us on Instagram, we use your name and contact details only to respond to you and to arrange your appointment. Messages on WhatsApp and Instagram are also subject to Meta&apos;s own terms, so please keep medical details for the consultation.</p>
           <h2>Confidentiality of your care</h2>
           <p>Information you share during consultations is confidential, as required by the Mental Healthcare Act 2017, and is kept in your clinical record.</p>
           <h2>Your rights</h2>
