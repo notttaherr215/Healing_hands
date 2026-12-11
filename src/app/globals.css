@@ -500,3 +500,18 @@ main p a:not(.btn), main .callout a:not(.btn), .pills a { color: var(--navy); te
 .booking .btns { margin-top: 4px; }
 
 .helplines .nums { display: grid; gap: 4px; text-align: right; }
+
+/* Phones: shorter home page. Pillars become compact rows; event cards swipe sideways. */
+@media (max-width: 640px) {
+  .pillars { gap: 10px; margin-top: 28px; }
+  .pillar { display: grid; grid-template-columns: 46px 1fr; column-gap: 16px; row-gap: 2px; align-items: center; padding: 16px 18px; border-radius: 18px; }
+  .pillar .icon { grid-row: 1 / span 2; margin: 0; }
+  .pillar strong { grid-column: 2; font-size: 17.5px; }
+  .pillar span:last-child { grid-column: 2; font-size: 14.5px; line-height: 1.45; }
+}
+@media (max-width: 700px) {
+  .ecards { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+    margin-inline: calc(-1 * max(6vw, 22px)); padding: 0 max(6vw, 22px) 10px; scroll-padding-inline: max(6vw, 22px); scrollbar-width: none; }
+  .ecards::-webkit-scrollbar { display: none; }
+  .ecards > li { flex: 0 0 80%; scroll-snap-align: start; }
+}
