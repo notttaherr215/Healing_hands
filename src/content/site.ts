@@ -79,7 +79,7 @@ export const locations: Location[] = [
 ];
 
 // Other places where patients can see Dr Adnan on set days.
-// TODO-DOCTOR: exact address, pincode and timings for each; more places to add.
+// TODO-DOCTOR: exact address and pincode for each; more places to add.
 export type OtherPlace = { id: string; name: string; lines: string[]; when: string; mapQuery: string };
 
 export const otherPlaces: OtherPlace[] = [
@@ -87,7 +87,7 @@ export const otherPlaces: OtherPlace[] = [
     id: "unity-dongri",
     name: "Unity Diagnostics Centre, Dongri",
     lines: ["Decor Tower, Khadak", "Dongri, Mumbai"],
-    when: "Thursdays (timings to be confirmed)",
+    when: "Thursdays, 4.00 pm to 8.00 pm", // confirmed by Taher, 11 Dec 2026
     mapQuery: "Unity Diagnostics Centre, Decor Tower, Khadak, Dongri, Mumbai",
   },
 ];

@@ -17,7 +17,8 @@ Everything else is built. The items under "Needed before launch" block going liv
    stage fright, sleep problems), plus the new Families and Referrals pages and four new FAQs (PR 9).
 
 7. **Other places Dr Adnan consults:** name, address and days and times for each. Unity Diagnostics
-   Centre, Dongri is in (Thursdays). Please confirm its timings and full address with pincode.
+   Centre, Dongri is in (Thursdays, 4 to 8 pm, confirmed 11 Dec 2026). Still needed: its full address with
+   pincode, and how to book there.
 8. **Community outreach details**, which the site now features prominently: the programmes, camps and
    voluntary work he does, partner trusts and organisations, roughly when and where, and any photos
    without identifiable people. Three events are now on the Community page (received 11 Dec 2026); for those:
