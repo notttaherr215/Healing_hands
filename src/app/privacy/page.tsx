@@ -1,0 +1,36 @@
+import type { Metadata } from "next";
+import { PageHeader } from "@/components/Blocks";
+import { contact, site } from "@/content/site";
+
+export const metadata: Metadata = {
+  title: "Privacy notice",
+  description: "How Healing Hands Clinic handles personal information on this website.",
+};
+
+// TODO-DOCTOR: draft only. Have this reviewed before launch, and update it in Phase 2
+// when appointment requests start being stored (DPDP Act 2023 and Rules 2025).
+export default function PrivacyPage() {
+  return (
+    <>
+      <PageHeader title="Privacy notice" lead="Draft, December 2026. Short version: this website does not collect or store your personal information." crumbs={[{ href: "/privacy/", label: "Privacy" }]} />
+      <section className="band">
+        <div className="wrap" style={{ maxWidth: 820 }}>
+          <h2>What this website collects</h2>
+          <p>Nothing that identifies you. The site has no accounts, no cookies for tracking and no advertising or analytics trackers.</p>
+          <h2>The contact form</h2>
+          <p>The form on the Contact page does not send anything to us. It only prepares a WhatsApp message on your own device. You can read and change the message before you choose to send it. Once sent, your message is handled by WhatsApp and by the clinic as a normal WhatsApp conversation.</p>
+          <p>Please do not include medical details in the message; we will discuss those in person.</p>
+          <h2>Calls, WhatsApp and email</h2>
+          <p>When you call, WhatsApp or email us, we use your name and number only to respond to you and to arrange your appointment.</p>
+          <h2>Confidentiality of your care</h2>
+          <p>Information you share during consultations is confidential, as required by the Mental Healthcare Act 2017, and is kept in your clinical record.</p>
+          <h2>Your rights</h2>
+          <p>Under the Digital Personal Data Protection Act 2023 you can ask what personal data we hold about you, ask us to correct or erase it, and withdraw consent. Contact us at <a href={`mailto:${contact.email}`}>{contact.email}</a>.</p>
+          <h2>Map links</h2>
+          <p>Links to Google Maps open Google&apos;s own service, which has its own privacy policy.</p>
+          <p className="note">{site.name}, Mazgaon, Mumbai.</p>
+        </div>
+      </section>
+    </>
+  );
+}

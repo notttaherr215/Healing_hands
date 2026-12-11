@@ -14,7 +14,9 @@ Supplied by the family, December 2026. Drop this file into the repo as `docs/sou
 ## Contact and locations
 
 - Healing Hands Clinic, Shop No. 5, 88/89 Loonat Manzil, Matharpakdi Road, Near RNZ Service Centre, Mazgaon, Mumbai 400010. Mon to Sat, 5.00 to 9.00 pm.
-- ACI Hospitals, 93/95 August Kranti Road, Kemps Corner, Cumballa Hill, Mumbai 400026. Every Saturday, 4.00 to 6.00 pm.
+- ~~ACI Hospitals, Kemps Corner, Saturdays 4.00 to 6.00 pm~~ REMOVED Dec 2026: Taher says this listing (from the flyer) is not correct. Do not show it.
+- Unity Diagnostics Centre, Decor Tower, Khadak, Dongri, Mumbai. Thursdays (timings to confirm). Added Dec 2026 from Taher.
+- REVIEW: more places where Dr Adnan consults, with days and times, to come from Taher.
 - Phone: +91 9920980723, +91 9067980717, +91 7387752533 (card and flyer differ). REVIEW: which numbers go on the site, and which is WhatsApp?
 - Email: 5352adnan@gmail.com. REVIEW: consider a domain email once the domain is bought.
 - Hospital attachments: Balaji Hospital, Byculla; Siddhachal Hospital, Lalbaug; Unity Trust, Dongri; Saifee Ambulance, Bhendi Bazaar; Chabri Bazaar Trust, Bhendi Bazaar.

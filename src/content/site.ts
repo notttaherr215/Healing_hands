@@ -1,0 +1,139 @@
+// Single source of truth for clinic details. Edit here, not in pages.
+// Items marked TODO-DOCTOR need confirming by Dr Adnan before launch.
+
+export const site = {
+  name: "Healing Hands Clinic",
+  shortName: "Healing Hands",
+  tagline: "Understanding Minds. Nurturing Potential. Transforming Lives.",
+  headline: "Understanding minds. Nurturing potential.",
+  strapline: "Comprehensive Mental Health & Neurodevelopmental Care",
+  closing: "Because healing begins with understanding.",
+  url: "https://healingahand.com", // bought on Cloudflare, 11 Dec 2026
+  // Soft launch: while false, search engines are asked not to index the site (robots.txt and
+  // a noindex tag). Set to true once the registration number is in and Dr Adnan has approved the copy.
+  launched: false,
+  description:
+    "Psychiatric and psychological care for children, adolescents, adults and older adults at Healing Hands Clinic, Mazgaon, Mumbai, with Dr Adnan Colombowala.",
+};
+
+export const doctor = {
+  name: "Dr Adnan Colombowala",
+  shortName: "Dr Adnan",
+  quals: "MBBS, MD (Psychiatry), DNB (Psychiatry), PDF (Child & Adolescent Psychiatry)",
+  qualsShort: "MBBS | MD Psychiatry | DNB Psychiatry | PDF – Child & Adolescent Psychiatry",
+  role: "Consultant Psychiatrist | Child & Adolescent Mental Health Specialist",
+  // TODO-DOCTOR: Maharashtra Medical Council / NMC registration number (required by NMC rules)
+  registration: "",
+};
+
+// Photos supplied by the family (Dec 2026). Optimised copies live in public/images/;
+// full-size originals are kept in the project's shared files (healing-hands/assets/originals/).
+export const photos = {
+  clinic: { src: "/images/dr-adnan-clinic.webp", width: 1046, height: 930, alt: "Dr Adnan Colombowala standing at the door of Healing Hands Clinic, Mazgaon, beside the clinic's logo" },
+  portrait: { src: "/images/dr-adnan-portrait.webp", width: 800, height: 1000, alt: "Dr Adnan Colombowala at his desk in the clinic" },
+};
+
+export const contact = {
+  // TODO-DOCTOR: confirm which number is for bookings and which is WhatsApp.
+  // Card: 9920980723 / 9067980717. Flyer: 7387752533 / 9067980717.
+  phones: ["+91 90679 80717", "+91 99209 80723"],
+  whatsapp: "919067980717",
+  whatsappDisplay: "+91 90679 80717",
+  email: "5352adnan@gmail.com",
+};
+
+export type Location = {
+  id: string;
+  name: string;
+  lines: string[];
+  hours: string;
+  hoursSchema: { days: string[]; opens: string; closes: string };
+  mapQuery: string;
+  directions: string;
+};
+
+// Dr Adnan's own clinic. (An ACI Hospitals, Kemps Corner listing from the flyer was removed in
+// Dec 2026: the family says it is not correct.)
+// Other places where Dr Adnan consults are in otherPlaces below.
+export const locations: Location[] = [
+  {
+    id: "mazgaon",
+    name: "Healing Hands Clinic, Mazgaon",
+    lines: [
+      "Shop No. 5, 88/89 Loonat Manzil",
+      "Matharpakdi Road, near RNZ Service Centre",
+      "Mazgaon, Mumbai 400010",
+    ],
+    hours: "Monday to Saturday, 5.00 pm to 9.00 pm",
+    hoursSchema: {
+      days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      opens: "17:00",
+      closes: "21:00",
+    },
+    mapQuery: "Loonat Manzil, Matharpakdi Road, Mazgaon, Mumbai 400010",
+    directions:
+      "A short taxi or auto ride from Dockyard Road (Harbour line) or Byculla (Central line) stations.", // TODO-DOCTOR: confirm
+  },
+];
+
+// Other places where patients can see Dr Adnan on set days.
+// TODO-DOCTOR: exact address, pincode and timings for each; more places to add.
+export type OtherPlace = { id: string; name: string; lines: string[]; when: string; mapQuery: string };
+
+export const otherPlaces: OtherPlace[] = [
+  {
+    id: "unity-dongri",
+    name: "Unity Diagnostics Centre, Dongri",
+    lines: ["Decor Tower, Khadak", "Dongri, Mumbai"],
+    when: "Thursdays (timings to be confirmed)",
+    mapQuery: "Unity Diagnostics Centre, Decor Tower, Khadak, Dongri, Mumbai",
+  },
+];
+
+// Every place a patient can book, for the contact form.
+export const allPlaces = [...locations.map((l) => l.name), ...otherPlaces.map((o) => o.name)];
+
+export const hospitalAttachments = [
+  "Balaji Hospital, Byculla",
+  "Siddhachal Hospital, Lalbaug",
+  "Unity Trust, Dongri",
+  "Saifee Ambulance, Bhendi Bazaar",
+  "Chabri Bazaar Trust, Bhendi Bazaar",
+];
+
+// TODO-DOCTOR: full name of IAPP, the Cortex advisory committee and role at Unity Foundation
+export const memberships = [
+  "Indian Psychiatric Society (IPS)",
+  "Bombay Psychiatric Society (BPS)",
+  "IAPP",
+  "E Ward Medical Association",
+  "D Ward Medical Association",
+  "Unity Foundation",
+  "Member, Cortex Advisory Committee",
+];
+
+// Verify each number on its official site before launch.
+export const helplines = [
+  { name: "Emergency (police, ambulance, fire)", number: "112", tel: "112", note: "24×7, free" },
+  { name: "Tele MANAS, Government of India", number: "14416 or 1-800-891-4416", tel: "14416", note: "24×7, free, many languages" },
+  { name: "iCall, TISS Mumbai", number: "+91 91529 87821", tel: "+919152987821", note: "Counselling by phone, Mon to Sat, daytime" },
+];
+
+export const nav = [
+  { href: "/about/", label: "About" },
+  { href: "/services/", label: "Services" },
+  { href: "/conditions/", label: "Conditions" },
+  { href: "/community/", label: "Community" },
+  { href: "/your-visit/", label: "Your visit" },
+  { href: "/faqs/", label: "FAQs" },
+  { href: "/resources/", label: "Resources" },
+  { href: "/contact/", label: "Contact" },
+];
+
+export const waLink = (text?: string) =>
+  `https://wa.me/${contact.whatsapp}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
+
+export const mapLink = (q: string) =>
+  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+
+export const telLink = (display: string) => `tel:${display.replace(/[^+\d]/g, "")}`;
