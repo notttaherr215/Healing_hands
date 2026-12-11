@@ -1,23 +1,23 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 
 // Pause control for the looping hero animation (WCAG 2.2.2: anything that moves for more than five
 // seconds needs a way to stop it). Pausing puts the page back in its calm, still layout. It is hidden
 // when the device already asks for reduced motion, because then nothing moves. Nothing is stored.
+//
+// The "motion-paused" class on <html> is the single source of truth: it outlasts a visit to another
+// page, and the button simply reads it.
+const subscribe = (onChange: () => void) => {
+  const watch = new MutationObserver(onChange);
+  watch.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  return () => watch.disconnect();
+};
+const isPaused = () => document.documentElement.classList.contains("motion-paused");
+
 export function MotionToggle() {
-  const [paused, setPaused] = useState(false);
-
-  // The class lives on <html>, so it outlasts a visit to another page; pick it up again on return.
-  useEffect(() => {
-    if (document.documentElement.classList.contains("motion-paused")) setPaused(true);
-  }, []);
-
-  const toggle = () => {
-    const next = !paused;
-    document.documentElement.classList.toggle("motion-paused", next);
-    setPaused(next);
-  };
+  const paused = useSyncExternalStore(subscribe, isPaused, () => false);
+  const toggle = () => document.documentElement.classList.toggle("motion-paused", !paused);
 
   return (
     <button type="button" className="motion-toggle" aria-label="Pause animation" aria-pressed={paused} title={paused ? "Play animation" : "Pause animation"} onClick={toggle}>
