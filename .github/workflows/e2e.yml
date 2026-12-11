@@ -1,0 +1,40 @@
+# Browser smoke test: builds the site, serves it with the production headers (CSP included) and
+# opens every page on a desktop and a phone screen in Chromium. Fails on console errors, CSP
+# blocks, sideways scrolling, serious accessibility issues (axe-core) or a broken booking form.
+name: Smoke test
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: e2e-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      # Test tools live outside the project so they never enter package.json or the lockfile.
+      - name: Install Playwright and axe-core (pinned)
+        run: |
+          npm install --prefix /tmp/e2e --no-save --no-audit --no-fund playwright@1.63.0 axe-core@4.14.1
+          npx --prefix /tmp/e2e playwright install --with-deps chromium
+      - name: Run the smoke test
+        run: node scripts/smoke.mjs out
+        env:
+          NODE_PATH: /tmp/e2e/node_modules
