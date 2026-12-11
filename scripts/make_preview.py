@@ -8,6 +8,8 @@ css = "".join(open(f"{src}/_next/static/css/{f}").read() for f in css_files)
 css = re.sub(r"url\(/_next/static/media/([^)]+)\)", r"url(fonts/\1)", css)
 css += "\n.pvbar{background:#283777;color:#fff;font:500 13.5px/1.4 system-ui,sans-serif;padding:6px max(5vw,18px);text-align:center}\n"
 open(dst + "/site.css", "w").write(css)
+if os.path.isdir(src + "/images"):
+    shutil.copytree(src + "/images", dst + "/images")
 for f in os.listdir(src + "/_next/static/media"):
     shutil.copy(f"{src}/_next/static/media/{f}", f"{dst}/fonts/{f}")
 
@@ -33,8 +35,8 @@ for root, dirs, files in os.walk(src):
             elif path.endswith("/"): out = pre + path[1:] + "index.html"
             else: out = pre + path[1:]
             return f'{attr}="{out}{"#" + frag if frag else ""}"'
-        h = re.sub(r'(href)="(/[^"]*)"', fix, h)
-        h = h.replace("<body>", '<body><div class="pvbar">Preview of the Phase 1 site. Placeholders (photo, logo, registration number) still to come.</div>', 1)
+        h = re.sub(r'(href|src)="(/[^"]*)"', fix, h)
+        h = h.replace("<body>", '<body><div class="pvbar">Preview of the Phase 1 site. Placeholders (logo, registration number) still to come.</div>', 1)
         if rel == "index.html":
             h = h.replace("</title>", '</title><meta name="claude:search" content="Preview of a calm, mobile-first website for a psychiatry clinic, in navy and lime green. Visitors browse services, condition guides, visit information, FAQs and helplines, and can prepare a WhatsApp appointment message. A clinic or healthcare practice website."/>', 1)
         if rel.startswith("contact/"):

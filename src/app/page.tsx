@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { HeroArt } from "@/components/Art";
+import Image from "next/image";
 import { Approach, CtaBand, DoctorIntro, FaqList, Locations, ServiceCard } from "@/components/Blocks";
 import { community, services } from "@/content/services";
 import { faqs } from "@/content/faqs";
-import { contact, hospitalAttachments, site, waLink } from "@/content/site";
+import { contact, hospitalAttachments, photos, site, waLink } from "@/content/site";
 
 const who = [
   { label: "Children", note: "Development, behaviour, learning", href: "/services/child-adolescent-psychiatry/" },
@@ -42,7 +42,9 @@ export default function Home() {
               </a>
             </div>
           </div>
-          <HeroArt />
+          <figure className="hero-photo">
+            <Image src={photos.clinic.src} width={photos.clinic.width} height={photos.clinic.height} alt={photos.clinic.alt} priority />
+          </figure>
         </div>
       </section>
 

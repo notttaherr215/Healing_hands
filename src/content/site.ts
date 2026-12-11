@@ -23,6 +23,13 @@ export const doctor = {
   registration: "",
 };
 
+// Photos supplied by the family (Dec 2026). Optimised copies live in public/images/;
+// full-size originals are kept in the project's shared files (healing-hands/assets/originals/).
+export const photos = {
+  clinic: { src: "/images/dr-adnan-clinic.webp", width: 1046, height: 930, alt: "Dr Adnan Colombowala standing at the door of Healing Hands Clinic, Mazgaon, beside the clinic's logo" },
+  portrait: { src: "/images/dr-adnan-portrait.webp", width: 800, height: 1000, alt: "Dr Adnan Colombowala at his desk in the clinic" },
+};
+
 export const contact = {
   // TODO-DOCTOR: confirm which number is for bookings and which is WhatsApp.
   // Card: 9920980723 / 9067980717. Flyer: 7387752533 / 9067980717.

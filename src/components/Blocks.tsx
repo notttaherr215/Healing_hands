@@ -1,8 +1,9 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Icon } from "./Art";
 import { approachSteps, type Service } from "@/content/services";
-import { doctor, hospitalAttachments, locations, mapLink, memberships, otherPlaces, waLink } from "@/content/site";
+import { doctor, hospitalAttachments, locations, mapLink, memberships, otherPlaces, photos, waLink } from "@/content/site";
 import type { Faq } from "@/content/faqs";
 
 export function PageHeader({ title, lead, crumbs }: { title: string; lead?: string; crumbs?: { href: string; label: string }[] }) {
@@ -142,9 +143,8 @@ export function CtaBand({ title = "Take the first step towards better mental hea
 export function DoctorIntro({ full = false }: { full?: boolean }) {
   return (
     <div className="doc">
-      <div className="portrait" role="img" aria-label={`${doctor.name}, photo to be added`}>
-        <span>AC</span>
-        <small>Photo to be added</small>
+      <div className="portrait">
+        <Image src={photos.portrait.src} width={photos.portrait.width} height={photos.portrait.height} alt={photos.portrait.alt} />
       </div>
       <div>
         <p className="kicker">Meet your psychiatrist</p>
