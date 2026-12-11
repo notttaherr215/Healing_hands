@@ -53,7 +53,7 @@ const jsonLd = {
       description: `${doctor.quals}. ${doctor.role}.`,
       medicalSpecialty: "Psychiatric",
       image: `${site.url}/images/dr-adnan-portrait.webp`,
-      url: `${site.url}/about/`,
+      url: `${site.url}/about/dr-adnan/`,
       telephone: contact.booking,
       worksFor: { "@id": `${site.url}/#mazgaon` },
     },

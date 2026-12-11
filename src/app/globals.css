@@ -237,7 +237,7 @@ a.card:hover { border-color: #d9e9c3; box-shadow: var(--shadow); }
 /* Footer: light, ruled, calm */
 .ftr { background: var(--tint); color: var(--soft); font-size: 15.5px; border-top: 1px solid var(--line); }
 .ftr .wrap { display: grid; gap: 40px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); padding-block: clamp(64px, 8vw, 104px) 36px; }
-.ftr h3 { color: var(--ink); font-size: 16.5px; margin-bottom: 16px; }
+.ftr h2 { color: var(--ink); font-size: 16.5px; line-height: 1.3; margin: 0 0 16px; }
 .ftr p { margin: 0 0 8px; }
 .ftr p + p { margin-top: 18px; }
 .ftr b { color: var(--ink); font-weight: 600; }
@@ -500,3 +500,14 @@ main p a:not(.btn), main .callout a:not(.btn), .pills a { color: var(--navy); te
 .booking .btns { margin-top: 4px; }
 
 .helplines .nums { display: grid; gap: 4px; text-align: right; }
+
+/* Print: clean black-on-white pages (for example "Your first visit"), without navigation or buttons. */
+@media print {
+  .blades, .hdr-call, .hdr .btn, .cta, .cbtns, .btns, .skip, .event-gallery, .line-art { display: none !important; }
+  body { background: #fff; color: #000; font-size: 12pt; }
+  .band, .mist, .phead { background: none !important; padding-block: 12pt !important; }
+  .is-pending { opacity: 1 !important; transform: none !important; }
+  a { color: #000; text-decoration: underline; }
+  .card, .form, .callout { box-shadow: none !important; break-inside: avoid; }
+  h1, h2, h3 { break-after: avoid; }
+}

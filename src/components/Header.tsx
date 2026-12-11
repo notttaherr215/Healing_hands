@@ -3,13 +3,13 @@
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
-import { contact, nav, site, helplines, telLink } from "@/content/site";
+import { contact, nav, helplines, telLink } from "@/content/site";
 import { Logo } from "./Art";
 
 export function CrisisStrip() {
   const tm = helplines[1];
   return (
-    <div className="crisis" role="note" aria-label="Crisis help">
+    <aside className="crisis" aria-label="Crisis help">
       <div className="wrap">
         <span>In immediate danger? Call <a href="tel:112">112</a>.</span>
         <span>
@@ -17,7 +17,7 @@ export function CrisisStrip() {
         </span>
         <Link href="/resources/#helplines">More helplines</Link>
       </div>
-    </div>
+    </aside>
   );
 }
 
@@ -37,11 +37,12 @@ export function Header() {
     <>
       <header className="hdr">
         <div className="wrap">
-          <Link href="/" className="brand" aria-label={`${site.name}, home`}>
+          <Link href="/" className="brand">
             <Logo size={50} />
             <span>
               <b>Healing Hands</b>
               <small>Mental health & neurodevelopmental care</small>
+              <span className="sr-only">, home page</span>
             </span>
           </Link>
           <a href={telLink(contact.booking)} className="hdr-call" aria-label={`Call ${contact.booking} to book an appointment`}>
