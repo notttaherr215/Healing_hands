@@ -5,7 +5,7 @@ import { conditions } from "@/content/conditions";
 
 export const metadata: Metadata = {
   title: "Conditions we help with",
-  description: "Plain-language guides to ADHD, autism, learning disorders, depression, anxiety, OCD, bipolar disorder, schizophrenia, dementia, postpartum depression, PMDD and addiction.",
+  description: "Plain-language guides to ADHD, autism, learning disorders, depression, anxiety, exam stress, sleep problems, OCD, bipolar disorder, schizophrenia, dementia, postpartum depression, PMDD and addiction.",
 };
 
 export default function ConditionsPage() {

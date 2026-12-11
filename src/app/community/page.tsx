@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { CtaBand, OutreachList, PageHeader } from "@/components/Blocks";
 import { community, communityRoles } from "@/content/services";
 import { doctor, hospitalAttachments } from "@/content/site";
@@ -69,7 +70,7 @@ export default function CommunityPage() {
 
       <CtaBand
         title="Invite us to your school, society or workplace"
-        body="We give talks on recognising early signs, supporting children, stress, addiction and caring for older relatives. Call or WhatsApp to plan a camp or talk."
+        body={<>We give talks on recognising early signs, supporting children, stress, addiction and caring for older relatives. <Link href="/referrals-and-talks/#talks">See topics and how to invite us</Link>.</>}
       />
     </>
   );
