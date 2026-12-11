@@ -480,6 +480,11 @@ main p a:not(.btn), main .callout a:not(.btn), .pills a { color: var(--navy); te
 .cbtns-grid .cbtns a { width: 100%; justify-content: center; }
 .contact-grid { display: grid; gap: 56px clamp(48px, 6vw, 96px); align-items: start; }
 @media (min-width: 960px) { .contact-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); } }
+.contact-quick { margin-bottom: 48px; }
+.contact-quick .note { margin: 0 0 12px; }
+.contact-quick .cbtns { margin-top: 0; }
+@media (min-width: 960px) { .contact-quick { display: none; } }
+@media (max-width: 959px) { .contact-side > .cbtns-grid { display: none; } }
 
 /* Event cards (home) and event gallery (community) */
 .ecards { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(18px, 2.4vw, 28px); grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
