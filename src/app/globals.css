@@ -508,7 +508,8 @@ main p a:not(.btn), main .callout a:not(.btn), .pills a { color: var(--navy); te
   .blades, .hdr-call, .hdr .btn, .cta, .cbtns, .btns, .skip, .event-gallery, .line-art { display: none !important; }
   body { background: #fff; color: #000; font-size: 12pt; }
   .band, .mist, .phead { background: none !important; padding-block: 12pt !important; }
-  .is-pending { opacity: 1 !important; transform: none !important; }
+  .reveal.is-pending > .wrap, .reveal.is-pending .settle li { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .mind-stage, .motion-toggle { display: none !important; }
   a { color: #000; text-decoration: underline; }
   .card, .form, .callout { box-shadow: none !important; break-inside: avoid; }
   h1, h2, h3 { break-after: avoid; }
