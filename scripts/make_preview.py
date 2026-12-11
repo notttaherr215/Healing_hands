@@ -6,7 +6,7 @@ shutil.rmtree(dst, ignore_errors=True); os.makedirs(dst + "/fonts")
 css_files = [f for f in os.listdir(src + "/_next/static/css")]
 css = "".join(open(f"{src}/_next/static/css/{f}").read() for f in css_files)
 css = re.sub(r"url\(/_next/static/media/([^)]+)\)", r"url(fonts/\1)", css)
-css += "\n.pvbar{background:#8dc63f;color:#1c2757;font:600 14px/1.4 system-ui,sans-serif;padding:6px max(5vw,18px);text-align:center}\n"
+css += "\n.pvbar{background:#283777;color:#fff;font:500 13.5px/1.4 system-ui,sans-serif;padding:6px max(5vw,18px);text-align:center}\n"
 open(dst + "/site.css", "w").write(css)
 for f in os.listdir(src + "/_next/static/media"):
     shutil.copy(f"{src}/_next/static/media/{f}", f"{dst}/fonts/{f}")
