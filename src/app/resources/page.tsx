@@ -32,6 +32,23 @@ export default function ResourcesPage() {
       </section>
       <section className="band mist">
         <div className="wrap">
+          <h2>Guides for the people around you</h2>
+          <div className="grid grid-even" style={{ marginTop: 28 }}>
+            <Link href="/families/" className="card">
+              <h3>For families and carers</h3>
+              <p>Worried about someone you love? How to bring it up, what to do if they say no, and looking after yourself.</p>
+              <span className="more">Read the guide</span>
+            </Link>
+            <Link href="/referrals-and-talks/" className="card">
+              <h3>For doctors, schools and workplaces</h3>
+              <p>How to refer a patient, how schools can work with us, and how to invite us for a talk or awareness camp.</p>
+              <span className="more">Find out more</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+      <section className="band">
+        <div className="wrap">
           <h2>Guides to common conditions</h2>
           <ul className="pills" style={{ marginTop: 16 }}>
             {conditions.map((c) => (

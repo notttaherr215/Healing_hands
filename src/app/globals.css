@@ -339,3 +339,19 @@ main p a:not(.btn), main .callout a:not(.btn), .pills a { color: var(--navy); te
 
 /* About: placeholder for Dr Adnan's own story */
 .story-placeholder { border-left-style: dashed; }
+
+/* Five-step variant (families page) */
+@media (min-width: 900px) {
+  .vsteps-5 { grid-template-columns: repeat(5, 1fr); gap: 28px; }
+  .vsteps-5::before { right: calc(20% - 30px); }
+}
+.topics { list-style: none; margin: 32px 0 0; padding: 0; display: grid; gap: 0; }
+.topics li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.topics li:first-child { border-top: 1px solid var(--line); }
+.topics b { font-weight: 600; color: var(--ink); }
+.topics span { color: var(--soft); font-size: 15px; text-align: right; }
+@media (max-width: 560px) { .topics li { flex-direction: column; gap: 4px; } .topics span { text-align: left; } }
+@media (min-width: 900px) {
+  .vsteps-3 { grid-template-columns: repeat(3, 1fr); }
+  .vsteps-3::before { right: calc(33.333% - 40px); }
+}

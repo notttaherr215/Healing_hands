@@ -13,7 +13,8 @@ Everything else is built. The items under "Needed before launch" block going liv
    About pages). Higher-resolution originals from the photographer would sharpen them further.
 5. ~~Domain name~~ **Done 11 Dec 2026:** healingahand.com, bought on Cloudflare.
 6. **Dr Adnan's sign-off on the copy.** NMC treats the website as his advertising, so he needs to read
-   and approve every page. The 12 condition guides need a clinical check.
+   and approve every page. The 14 condition guides need a clinical check (two are new: exam stress and
+   stage fright, sleep problems), plus the new Families and Referrals pages and four new FAQs (PR 9).
 
 7. **Other places Dr Adnan consults:** name, address and days and times for each. Unity Diagnostics
    Centre, Dongri is in (Thursdays). Please confirm its timings and full address with pincode.
@@ -48,12 +49,37 @@ Everything else is built. The items under "Needed before launch" block going liv
    - The same room from behind the desk, showing the patient chairs.
    - Two or three close-ups that feel warm: the flower vase, a plant, books, anything for children. Portrait is fine.
    - Leave out the religious pictures and the poster, as with the desk photo.
-10. **Fees.** Show them, or keep "call for fees"?
+10. **Fees.** First visit and follow-up. Show them, or keep "call for fees"? Also how people pay (cash, UPI,
+    card) and whether receipts work for insurance claims.
 11. **Consultation languages**, for example English, Hindi, Marathi, Urdu or Gujarati.
-12. **Online consultations.** Are they offered, and for whom?
+12. **Online consultations.** Are they offered, for whom, and over what (video call, WhatsApp video)?
 13. **Typical length** of a first visit and a follow-up.
 14. **ECT, TMS and tDCS:** where each is given (clinic or which hospital), and does "DCS" on the flyer mean tDCS?
 15. **Full names** for the Cortex advisory committee, and Dr Adnan's role at Unity Foundation.
     (IAPP is the Indian Association of Private Psychiatry; that's on the site now.)
 16. **Google Maps pins** for each location (share links), and Google Business Profile access if it exists.
 17. **Email:** keep the Gmail address, or set up one on the new domain?
+
+## Added 11 Dec 2026 (content-gap review)
+
+The full list, with who supplies what and priorities, is the shared doc "Healing Hands website: what's missing
+and who supplies it". Items new in that review:
+
+18. **Walk-ins or appointments only?** How far ahead do people usually need to book?
+19. **Getting there:** best landmark, steps at the entrance, wheelchair access, parking, and whether Dockyard Road
+    (Harbour line) and Byculla (Central line) are the right stations to suggest.
+20. **The team:** who gives therapy such as CBT and DBT? Is anyone else on the team (psychologist, counsellor,
+    special educator, speech therapist)? Who answers WhatsApp?
+21. **Assessments and certificates** done at the clinic (IQ, learning disability, ADHD, autism), and help with UDID
+    disability certificates or school accommodations.
+22. **Children and teens:** from what age, and whether teenagers can talk alone for part of the visit.
+23. **Hospital attachments:** what "attached to" Balaji, Siddhachal and the trusts means in practice. Can he admit
+    patients there?
+24. **Referrals (new page, PR 9):** how doctors should refer (WhatsApp, letter, email), whether to show a
+    doctor-to-doctor number, and what he sends back to the referring doctor.
+25. **Talks (new page, PR 9):** confirm the seven topics, the languages he speaks in, and any fee or honorarium.
+26. **Camps and programmes** from the last two years: date, place, topic and partner, with photos only if no one
+    is identifiable.
+27. **Accounts (Taher):** WhatsApp Business greeting and away message, clinic Instagram or Facebook links,
+    optional hello@healingahand.com via Cloudflare Email Routing, and a lawyer's read of the privacy notice
+    (DPDP Act 2023).

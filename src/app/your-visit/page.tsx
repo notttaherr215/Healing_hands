@@ -39,6 +39,7 @@ export default function YourVisit() {
             </div>
             {/* TODO-DOCTOR: typical first-visit length, fees, languages, online consultations */}
             <p style={{ marginTop: 16 }}>The first consultation usually takes longer than follow-ups. For fees, please call or WhatsApp the clinic.</p>
+            <p>Coming because you&apos;re worried about someone else? Read our <Link href="/families/">guide for families and carers</Link>.</p>
             <p>Healing Hands is not an emergency service. In an emergency call <a href="tel:112">112</a>.</p>
           </div>
         </div>

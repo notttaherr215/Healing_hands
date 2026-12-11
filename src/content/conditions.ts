@@ -103,6 +103,53 @@ export const conditions: Condition[] = [
     urgent: urgentGeneral,
   },
   {
+    // TODO-DOCTOR: new guide (Dec 2026), needs clinical review before launch.
+    slug: "exam-stress-and-performance-anxiety",
+    name: "Exam stress and stage fright",
+    service: "therapy-counselling",
+    summary: "When nerves before exams, interviews, matches or performances get so strong they get in the way.",
+    what: "A little nervousness before an exam or a performance is normal, and can even sharpen your focus. It becomes a problem when the fear is so strong that you can't prepare, you go blank on the day, you feel unwell for days beforehand, or you start avoiding the situation altogether. It is common in students, and it also affects adults facing interviews, presentations or public speaking. It is not a sign of weakness, and it responds well to help.",
+    signs: [
+      "Going blank in an exam even though you know the material",
+      "Racing heart, nausea, shaky hands or sweating before a test, match or stage",
+      "Not sleeping or eating properly in the run-up",
+      "Putting off study, or studying all night and still feeling it's never enough",
+      "Avoiding presentations, performances or competitions you once enjoyed",
+      "Harsh self-talk, such as \"if I fail this, everything is over\"",
+    ],
+    treatment: "First we try to understand what is driving the fear: pressure, perfectionism, poor sleep, a learning difficulty that hasn't been picked up, or an underlying anxiety or mood problem. Care usually centres on practical skills: calming the body, handling unhelpful thoughts, planning study, and gradual practice. Medicines are considered only when they are likely to help. For children and teenagers we involve parents and, with consent, the school.",
+    families: [
+      "Talk about effort and learning, not only marks and ranks",
+      "Protect sleep, meals and breaks during exam season",
+      "Avoid comparisons with siblings, cousins or classmates",
+      "If reading, writing or maths has always been a struggle, ask us about a learning assessment",
+    ],
+    urgent: "Exam and results time can be a risky period for young people. If someone talks about wanting to die or harm themselves, take it seriously: stay with them, remove anything they could use to hurt themselves, and call 112 or go to the nearest hospital emergency department.",
+  },
+  {
+    // TODO-DOCTOR: new guide (Dec 2026), needs clinical review before launch.
+    slug: "sleep-problems",
+    name: "Sleep problems",
+    service: "adult-psychiatry",
+    summary: "Trouble falling asleep, staying asleep, or waking up tired, night after night.",
+    what: "Everyone sleeps badly sometimes. Ongoing insomnia, lasting weeks or months, is different: it drains energy, mood, memory and patience. It is often linked with stress, anxiety, depression, pain, screen habits, shift work, caffeine or alcohol. Sleep and mental health affect each other both ways, so helping one often helps the other.",
+    signs: [
+      "Taking a long time to fall asleep on most nights",
+      "Waking in the night or too early, and not getting back to sleep",
+      "Feeling unrefreshed, irritable or foggy during the day",
+      "Relying on alcohol or sleeping pills to get to sleep",
+      "Loud snoring or pauses in breathing that others notice",
+    ],
+    treatment: "We look for what is keeping the problem going, including mood, worry, medicines, alcohol, caffeine and daily routine. The first step is usually sleep-focused therapy and habit changes (cognitive behavioural therapy for insomnia). Sleeping pills are used carefully and usually for a short time, because some can cause dependence. If your symptoms suggest a physical sleep disorder such as sleep apnoea, we will suggest the right specialist.",
+    families: [
+      "Keep a regular wake-up time, even on weekends",
+      "Keep screens and work out of bed",
+      "Tell us about snoring, breathing pauses or night-time confusion you notice",
+      "Never share or borrow sleeping pills",
+    ],
+    urgent: "Get help quickly if poor sleep comes with thoughts of suicide, confusion, seeing or hearing things others don't, or a sudden burst of energy with little need for sleep. In an emergency call 112 or go to the nearest hospital emergency department.",
+  },
+  {
     slug: "ocd",
     name: "Obsessive Compulsive Disorder (OCD)",
     service: "adult-psychiatry",
