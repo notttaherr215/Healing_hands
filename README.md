@@ -36,5 +36,6 @@ Build command `npm run build`, output directory `out`, Node 20+. Any static host
 - Final domain (`site.url`), real logo file, Dr Adnan's photo.
 - Where ECT/TMS are given, and whether "DCS" means tDCS.
 - Fees, first-visit length, consultation languages, online consults.
-- Full names for IAPP and Cortex; role at Unity Foundation.
+- Full name for Cortex; role at Unity Foundation.
+- Outreach: ANCIAPP panel topic, dates for the St Xavier's workshop and the doctors' meet and greet.
 - Clinical review of every condition page, and a legal review of the privacy notice.

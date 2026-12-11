@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { CtaBand, PageHeader } from "@/components/Blocks";
+import { CtaBand, OutreachList, PageHeader } from "@/components/Blocks";
 import { community, communityRoles } from "@/content/services";
 import { doctor, hospitalAttachments } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Community outreach",
-  description: "Community programmes, mental health awareness camps, education and voluntary work by Dr Adnan Colombowala and Healing Hands Clinic beyond the clinic in Mumbai.",
+  description: "Community programmes, awareness camps, school workshops, talks and voluntary work by Dr Adnan Colombowala and Healing Hands Clinic beyond the clinic in Mumbai.",
 };
 
 export default function CommunityPage() {
@@ -33,7 +33,23 @@ export default function CommunityPage() {
         </div>
       </section>
 
-      <section className="band mist">
+      <section className="band mist" id="recent">
+        <div className="wrap">
+          <div className="section-head">
+            <div>
+              <p className="kicker">Recent outreach</p>
+              <h2>Talks, workshops and events</h2>
+              <p className="lead" style={{ marginTop: 16 }}>
+                A few recent examples. If your school, society, trust or workplace would like a talk or an awareness camp, we would be glad to hear from you.
+              </p>
+            </div>
+          </div>
+          {/* TODO-DOCTOR: add camps and community programmes as they happen (date, place, topic, partner). Photos only without identifiable patients or students. */}
+          <OutreachList />
+        </div>
+      </section>
+
+      <section className="band">
         <div className="wrap grid-2">
           <div>
             <p className="kicker">Working alongside</p>
@@ -47,21 +63,6 @@ export default function CommunityPage() {
             <ul className="ticks" style={{ gridTemplateColumns: "1fr", marginTop: 24 }}>
               {communityRoles.map((r) => <li key={r}>{r}</li>)}
             </ul>
-          </div>
-        </div>
-      </section>
-
-      <section className="band">
-        <div className="wrap grid-2">
-          <div>
-            <p className="kicker">Recent outreach</p>
-            <h2>Camps, talks and programmes</h2>
-          </div>
-          <div>
-            {/* TODO-DOCTOR: list recent camps and talks (date, place, topic, partner). Photos only without identifiable people. */}
-            <div className="callout">
-              <p>A list of recent camps, talks and programmes, with dates and places, will appear here soon.</p>
-            </div>
           </div>
         </div>
       </section>

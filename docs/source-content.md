@@ -174,12 +174,12 @@ His clinical approach focuses on understanding each individual's unique needs, i
 **Memberships and roles**
 - IPS (Indian Psychiatric Society)
 - BPS (Bombay Psychiatric Society)
-- IAPP
+- IAPP (Indian Association of Private Psychiatry)
 - E Ward Medical Association
 - D Ward Medical Association
 - Unity Foundation
 - Member, Cortex Advisory Committee
-REVIEW: confirm full names for IAPP and Cortex, and Unity Foundation role.
+REVIEW: confirm full name for Cortex, and Unity Foundation role.
 
 **Areas of clinical interest**
 - Child & adolescent: autism, ADHD, specific learning disorders, intellectual developmental disorders, childhood anxiety and depression, behavioural and emotional difficulties, adolescent mental health
@@ -203,3 +203,19 @@ Every individual deserves to be understood. Every child deserves an opportunity 
 ## Call to action
 Take the first step towards better mental health. Connect with Healing Hands Clinic for a consultation and personalised care.
 For psychiatric consultations, child and adolescent mental health assessments and developmental concerns, connect with Healing Hands Clinic, Mazgaon, Mumbai.
+
+## Recent outreach and events (from photos and clippings sent 11 Dec 2026)
+
+- **ANCIAPP 2026, Srinagar, 19–22 November 2026.** 27th Annual National Conference of the Indian Association
+  of Private Psychiatry. Photos show Dr Adnan seated on a panel and at the felicitations. A Hindi newspaper
+  report (Tarunmitra) covers the conference and a session on Gen Z mental health, but does not name Dr Adnan's
+  role, so the site says only that he took part in a panel discussion. REVIEW: panel topic and his role.
+- **"Overcoming Performance Anxiety", St Xavier's Boys' Academy.** Workshop for students organised by the
+  school's Wellness Club and conducted by Dr Adnan, an alumnus (school newsletter "With wellness in mind").
+  Covered the physiology of anxiety, deep breathing, grounding, visualisation and positive self-talk, with
+  questions on exam stress, public speaking and stage fright. The newsletter's praise is not quoted (NMC), and
+  the group photo is not used because it shows students. REVIEW: date.
+- **Meet & greet for fellow doctors.** Hosted by Dr Adnan (event sign: "P P Hall, 5th floor"). REVIEW: date,
+  venue and purpose.
+- **Services flyer** (photo): matches the service list above. It describes Dr Adnan as "Psychiatrist and
+  Therapist" and lists phones 73875 52533 and 90679 80717.

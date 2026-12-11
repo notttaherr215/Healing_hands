@@ -11,4 +11,10 @@ d.save(f"{out}/dr-adnan-portrait.webp", "WEBP", quality=82, method=6)
 # Door: 4:5 crop with the clinic logo and Dr Adnan, head to thighs, stopping above the bin behind the glass
 c = door.crop((44, 80, 1090, 1010)).resize((1046, 930), Image.LANCZOS)
 c.save(f"{out}/dr-adnan-clinic.webp", "WEBP", quality=82, method=6)
+# Meet & greet for fellow doctors: 4:5, Dr Adnan beside the event sign
+m = ImageOps.exif_transpose(Image.open(f"{src}/dr-adnan-meet-and-greet-for-doctors.jpeg")).convert("RGB")
+m.crop((170, 140, 1050, 1240)).resize((720, 900), Image.LANCZOS).save(f"{out}/dr-adnan-doctors-meet.webp", "WEBP", quality=82, method=6)
+# ANCIAPP 2026 panel, Srinagar: 4:5 crop on Dr Adnan only; the other panellists' faces are left out
+p = ImageOps.exif_transpose(Image.open(f"{src}/anciapp-srinagar-panel.jpeg")).convert("RGB")
+p.crop((565, 240, 1125, 940)).save(f"{out}/dr-adnan-anciapp-panel.webp", "WEBP", quality=84, method=6)
 print("ok")

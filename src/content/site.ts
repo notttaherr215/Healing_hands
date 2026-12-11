@@ -101,11 +101,11 @@ export const hospitalAttachments = [
   "Chabri Bazaar Trust, Bhendi Bazaar",
 ];
 
-// TODO-DOCTOR: full name of IAPP, the Cortex advisory committee and role at Unity Foundation
+// TODO-DOCTOR: full name of the Cortex advisory committee and role at Unity Foundation (IAPP confirmed from the ANCIAPP 2026 press coverage)
 export const memberships = [
   "Indian Psychiatric Society (IPS)",
   "Bombay Psychiatric Society (BPS)",
-  "IAPP",
+  "Indian Association of Private Psychiatry (IAPP)",
   "E Ward Medical Association",
   "D Ward Medical Association",
   "Unity Foundation",
