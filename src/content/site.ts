@@ -1,0 +1,118 @@
+// Single source of truth for clinic details. Edit here, not in pages.
+// Items marked TODO-DOCTOR need confirming by Dr Adnan before launch.
+
+export const site = {
+  name: "Healing Hands Clinic",
+  shortName: "Healing Hands",
+  tagline: "Understanding Minds. Nurturing Potential. Transforming Lives.",
+  headline: "Understanding minds. Nurturing potential.",
+  strapline: "Comprehensive Mental Health & Neurodevelopmental Care",
+  closing: "Because healing begins with understanding.",
+  url: "https://www.healinghandsclinic.in", // TODO-DOCTOR: final domain
+  description:
+    "Psychiatric and psychological care for children, adolescents, adults and older adults at Healing Hands Clinic, Mazgaon, Mumbai, with Dr Adnan Colombowala.",
+};
+
+export const doctor = {
+  name: "Dr Adnan Colombowala",
+  shortName: "Dr Adnan",
+  quals: "MBBS, MD (Psychiatry), DNB (Psychiatry), PDF (Child & Adolescent Psychiatry)",
+  qualsShort: "MBBS | MD Psychiatry | DNB Psychiatry | PDF – Child & Adolescent Psychiatry",
+  role: "Consultant Psychiatrist | Child & Adolescent Mental Health Specialist",
+  // TODO-DOCTOR: Maharashtra Medical Council / NMC registration number (required by NMC rules)
+  registration: "",
+};
+
+export const contact = {
+  // TODO-DOCTOR: confirm which number is for bookings and which is WhatsApp.
+  // Card: 9920980723 / 9067980717. Flyer: 7387752533 / 9067980717.
+  phones: ["+91 90679 80717", "+91 99209 80723"],
+  whatsapp: "919067980717",
+  whatsappDisplay: "+91 90679 80717",
+  email: "5352adnan@gmail.com",
+};
+
+export type Location = {
+  id: string;
+  name: string;
+  lines: string[];
+  hours: string;
+  hoursSchema: { days: string[]; opens: string; closes: string };
+  mapQuery: string;
+  directions: string;
+};
+
+export const locations: Location[] = [
+  {
+    id: "mazgaon",
+    name: "Healing Hands Clinic, Mazgaon",
+    lines: [
+      "Shop No. 5, 88/89 Loonat Manzil",
+      "Matharpakdi Road, near RNZ Service Centre",
+      "Mazgaon, Mumbai 400010",
+    ],
+    hours: "Monday to Saturday, 5.00 pm to 9.00 pm",
+    hoursSchema: {
+      days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      opens: "17:00",
+      closes: "21:00",
+    },
+    mapQuery: "Loonat Manzil, Matharpakdi Road, Mazgaon, Mumbai 400010",
+    directions:
+      "A short taxi or auto ride from Dockyard Road (Harbour line) or Byculla (Central line) stations.", // TODO-DOCTOR: confirm
+  },
+  {
+    id: "aci-kemps-corner",
+    name: "ACI Hospitals, Kemps Corner",
+    lines: ["93/95 August Kranti Road", "Kemps Corner, Cumballa Hill", "Mumbai 400026"],
+    hours: "Every Saturday, 4.00 pm to 6.00 pm",
+    hoursSchema: { days: ["Saturday"], opens: "16:00", closes: "18:00" },
+    mapQuery: "ACI Hospitals, August Kranti Road, Kemps Corner, Mumbai 400026",
+    directions: "Near Kemps Corner flyover; Grant Road is the nearest station.",
+  },
+];
+
+export const hospitalAttachments = [
+  "Balaji Hospital, Byculla",
+  "Siddhachal Hospital, Lalbaug",
+  "Unity Trust, Dongri",
+  "Saifee Ambulance, Bhendi Bazaar",
+  "Chabri Bazaar Trust, Bhendi Bazaar",
+];
+
+// TODO-DOCTOR: full name of IAPP, the Cortex advisory committee and role at Unity Foundation
+export const memberships = [
+  "Indian Psychiatric Society (IPS)",
+  "Bombay Psychiatric Society (BPS)",
+  "IAPP",
+  "E Ward Medical Association",
+  "D Ward Medical Association",
+  "Unity Foundation",
+  "Member, Cortex Advisory Committee",
+];
+
+// Verify each number on its official site before launch.
+export const helplines = [
+  { name: "Emergency (police, ambulance, fire)", number: "112", tel: "112", note: "24×7, free" },
+  { name: "Tele MANAS, Government of India", number: "14416 or 1-800-891-4416", tel: "14416", note: "24×7, free, many languages" },
+  { name: "iCall, TISS Mumbai", number: "+91 91529 87821", tel: "+919152987821", note: "Counselling by phone, Mon to Sat, daytime" },
+];
+
+export const nav = [
+  { href: "/", label: "Home" },
+  { href: "/about/", label: "About Dr Adnan" },
+  { href: "/services/", label: "Services" },
+  { href: "/conditions/", label: "Conditions" },
+  { href: "/your-visit/", label: "Your visit" },
+  { href: "/faqs/", label: "FAQs" },
+  { href: "/resources/", label: "Resources" },
+  { href: "/contact/", label: "Contact" },
+];
+
+export const waLink = (text?: string) =>
+  `https://wa.me/${contact.whatsapp}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
+
+export const mapLink = (q: string) =>
+  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+
+export const telLink = (display: string) => `tel:${display.replace(/[^+\d]/g, "")}`;

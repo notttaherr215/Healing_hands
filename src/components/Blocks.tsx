@@ -1,0 +1,142 @@
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { Icon, Wave } from "./Art";
+import { approachSteps, type Service } from "@/content/services";
+import { contact, doctor, hospitalAttachments, locations, mapLink, memberships, waLink } from "@/content/site";
+import type { Faq } from "@/content/faqs";
+
+export function PageHeader({ title, lead, crumbs }: { title: string; lead?: string; crumbs?: { href: string; label: string }[] }) {
+  return (
+    <section className="phead">
+      <div className="wrap">
+        {crumbs && (
+          <nav className="crumbs" aria-label="Breadcrumb">
+            <Link href="/">Home</Link>
+            {crumbs.map((c) => (
+              <span key={c.href}> / <Link href={c.href}>{c.label}</Link></span>
+            ))}
+          </nav>
+        )}
+        <h1>{title}</h1>
+        {lead && <p className="lead">{lead}</p>}
+      </div>
+      <Wave />
+    </section>
+  );
+}
+
+export function ServiceCard({ s }: { s: Service }) {
+  return (
+    <Link href={`/services/${s.slug}/`} className="card">
+      <span className="icon"><Icon name={s.icon} /></span>
+      <h3>{s.title}</h3>
+      <p>{s.short}</p>
+      <span className="more">Learn more</span>
+    </Link>
+  );
+}
+
+export function Approach({ title = "Our approach to care" }: { title?: string }) {
+  return (
+    <section className="band navyband">
+      <div className="wrap">
+        <p className="kicker">How care works here</p>
+        <h2>{title}</h2>
+        <p className="lead">A comprehensive, patient-centred approach, with families involved whenever it helps.</p>
+        <ol className="steps">
+          {approachSteps.map((s) => (
+            <li key={s.title}><h3>{s.title}</h3><p>{s.body}</p></li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+export function Locations() {
+  return (
+    <div className="grid-2">
+      {locations.map((l) => (
+        <div key={l.id} className="card loc">
+          <h3>{l.name}</h3>
+          <p className="hours">{l.hours}</p>
+          <address>{l.lines.map((x) => <span key={x}>{x}<br /></span>)}</address>
+          <p>{l.directions}</p>
+          <div className="btns">
+            <a className="btn btn-ghost" href={mapLink(l.mapQuery)}>Open in Google Maps</a>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export function Affiliations() {
+  return (
+    <div className="affil">
+      <div>
+        <h3>Hospital attachments</h3>
+        <ul className="pills">{hospitalAttachments.map((h) => <li key={h}>{h}</li>)}</ul>
+      </div>
+      <div>
+        <h3>Memberships</h3>
+        <ul className="pills">{memberships.map((m) => <li key={m}>{m}</li>)}</ul>
+      </div>
+    </div>
+  );
+}
+
+export function FaqList({ items }: { items: Faq[] }) {
+  return (
+    <div className="faq">
+      {items.map((f) => (
+        <details key={f.q}>
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </div>
+  );
+}
+
+export function CtaBand({ title = "Take the first step towards better mental health.", body = "Connect with Healing Hands Clinic for a consultation and personalised care." }: { title?: string; body?: ReactNode }) {
+  return (
+    <section className="cta">
+      <div className="wrap">
+        <div>
+          <h2>{title}</h2>
+          <p>{body}</p>
+        </div>
+        <div className="btns">
+          <Link href="/contact/" className="btn btn-navy">Book an appointment</Link>
+          <a href={waLink("Hello, I would like to book an appointment at Healing Hands Clinic.")} className="btn btn-ghost">WhatsApp {contact.whatsappDisplay}</a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function DoctorIntro({ full = false }: { full?: boolean }) {
+  return (
+    <div className="doc">
+      <div className="portrait" role="img" aria-label={`${doctor.name}, photo to be added`}>
+        <span>AC</span>
+        <small>Photo to be added</small>
+      </div>
+      <div>
+        <p className="kicker">Meet your psychiatrist</p>
+        <h2>{doctor.name}</h2>
+        <p className="quals">{doctor.qualsShort}</p>
+        <p>{doctor.role}</p>
+        <p>
+          Dr Adnan Colombowala is a psychiatrist with specialised training in Child and Adolescent Psychiatry and a strong interest in
+          comprehensive mental healthcare across different stages of life. He believes in providing evidence-based, ethical and
+          compassionate psychiatric care.
+        </p>
+        {!full && (
+          <div className="btns"><Link href="/about/" className="btn btn-navy">About Dr Adnan</Link></div>
+        )}
+      </div>
+    </div>
+  );
+}
