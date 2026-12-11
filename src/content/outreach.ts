@@ -13,6 +13,7 @@ export type OutreachEvent = {
   photo?: { src: string; width: number; height: number; alt: string };
   icon?: string; // shown instead of a photo
   iconNote?: string;
+  gallery?: { src: string; width: number; height: number; alt: string; caption?: string }[];
 };
 
 export const outreach: OutreachEvent[] = [
@@ -30,6 +31,22 @@ export const outreach: OutreachEvent[] = [
       height: 700,
       alt: "Dr Adnan Colombowala seated on a panel on stage at ANCIAPP 2026 in Srinagar",
     },
+    gallery: [
+      {
+        src: "/images/anciapp-felicitation.webp",
+        width: 960,
+        height: 720,
+        alt: "Dr Adnan Colombowala presenting a framed memento on stage at ANCIAPP 2026, with fellow psychiatrists",
+        caption: "Presenting mementos on stage",
+      },
+      {
+        src: "/images/anciapp-group.webp",
+        width: 960,
+        height: 720,
+        alt: "Dr Adnan Colombowala with fellow psychiatrists on stage at ANCIAPP 2026 in Srinagar",
+        caption: "With fellow psychiatrists",
+      },
+    ],
   },
   {
     id: "st-xaviers-performance-anxiety",

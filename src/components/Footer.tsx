@@ -1,15 +1,17 @@
 import Link from "next/link";
-import { contact, doctor, locations, otherPlaces, site, telLink, waLink } from "@/content/site";
+import { contact, doctor, locations, otherPlaces, site, telLink } from "@/content/site";
 import { services } from "@/content/services";
+import { ContactButtons } from "./Blocks";
 
 export function Footer() {
   return (
     <footer className="ftr">
       <div className="wrap">
         <div>
-          <h3>{site.name}</h3>
-          <p>{doctor.name}</p>
-          <p>{doctor.quals}</p>
+          <h3>Healing Hands</h3>
+          <p>A mental health hub in Mazgaon, Mumbai.</p>
+          <p>Founder and lead psychiatrist: {doctor.name}, {doctor.quals}</p>
+          <ContactButtons call={false} />
         </div>
         <div>
           <h3>Services</h3>
@@ -38,14 +40,14 @@ export function Footer() {
         <div>
           <h3>Contact</h3>
           <ul>
-            <li>Appointments: <a href={telLink(contact.booking)}>{contact.booking}</a></li>
-            <li><a href={waLink()}>WhatsApp {contact.whatsappDisplay}</a></li>
+            <li>Appointments, call or WhatsApp: <a href={telLink(contact.booking)}>{contact.booking}</a></li>
             <li>Other numbers: {contact.otherPhones.map((p, i) => (
               <span key={p}>{i > 0 && ", "}<a href={telLink(p)}>{p}</a></span>
             ))}</li>
             <li><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
+            <li><Link href="/about/">About Healing Hands</Link></li>
             <li><Link href="/families/">For families and carers</Link></li>
-            <li><Link href="/referrals-and-talks/">For doctors, schools and workplaces</Link></li>
+            <li><Link href="/referrals-and-talks/">Work with us</Link></li>
             <li><Link href="/community/">Community programmes</Link></li>
             <li><Link href="/privacy/">Privacy notice</Link></li>
           </ul>

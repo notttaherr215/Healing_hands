@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { Locations, PageHeader } from "@/components/Blocks";
+import { ContactButtons, Locations, PageHeader } from "@/components/Blocks";
 import { WhatsAppForm } from "@/components/WhatsAppForm";
-import { contact, telLink, waLink } from "@/content/site";
+import { contact, instagramUrl, telLink } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Contact and appointments",
@@ -11,34 +11,37 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
-      <PageHeader title="Contact and appointments" lead="Call, WhatsApp or email to book. You do not need a referral." crumbs={[{ href: "/contact/", label: "Contact" }]} />
+      <PageHeader title="Contact and appointments" lead="Book in a minute. No referral needed." crumbs={[{ href: "/contact/", label: "Contact" }]} />
       <section className="band">
-        <div className="wrap grid-2">
+        <div className="wrap contact-grid">
           <div>
             <h2>Request an appointment</h2>
-            <p>Fill in a few details and we will open WhatsApp with your message ready to send. The clinic will reply to confirm a time.</p>
+            <p>Pick what suits you, then send it on WhatsApp or by email. We&apos;ll reply to confirm a time.</p>
             <WhatsAppForm />
           </div>
           <div>
             <h2>Call or message</h2>
-            <div className="helplines">
+            <div className="cbtns-grid"><ContactButtons /></div>
+            <div className="helplines" style={{ marginTop: 28 }}>
               <div>
                 <span><b>Appointments</b><br /><span className="note">Call or WhatsApp</span></span>
                 <a href={telLink(contact.booking)}>{contact.booking}</a>
               </div>
               <div>
-                <span><b>WhatsApp</b><br /><span className="note">Opens a chat with the booking line</span></span>
-                <a href={waLink("Hello, I would like to book an appointment at Healing Hands Clinic.")}>Chat now</a>
+                <span><b>Other numbers</b></span>
+                <span className="nums">
+                  {contact.otherPhones.map((p) => (
+                    <a key={p} href={telLink(p)}>{p}</a>
+                  ))}
+                </span>
               </div>
-              {contact.otherPhones.map((p) => (
-                <div key={p}>
-                  <span><b>Other number</b></span>
-                  <a href={telLink(p)}>{p}</a>
-                </div>
-              ))}
               <div>
                 <span><b>Email</b></span>
                 <a href={`mailto:${contact.email}`} style={{ fontSize: 16 }}>{contact.email}</a>
+              </div>
+              <div>
+                <span><b>Instagram</b></span>
+                <a href={instagramUrl} target="_blank" rel="noopener noreferrer">@{contact.instagram}</a>
               </div>
             </div>
             <div className="callout" style={{ marginTop: 20 }}>

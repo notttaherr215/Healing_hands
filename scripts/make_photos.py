@@ -20,4 +20,10 @@ p.crop((565, 240, 1125, 940)).save(f"{out}/dr-adnan-anciapp-panel.webp", "WEBP",
 # Consultation room detail (no people): flower vase and bowl on the desk, left of the shelf ornaments and the switchboard
 r = desk.crop((0, 455, 372, 827)).resize((640, 640), Image.LANCZOS)
 r.save(f"{out}/clinic-room-detail.webp", "WEBP", quality=84, method=6)
+# ANCIAPP 2026: Dr Adnan presenting mementos on stage, and the group with fellow psychiatrists (Taher asked
+# for every event photo to be shown, 11 Dec 2026). Fellow doctors at a public conference; captions stay factual.
+f = ImageOps.exif_transpose(Image.open(f"{src}/anciapp-srinagar-felicitation.jpeg")).convert("RGB")
+f.crop((180, 110, 1040, 755)).resize((960, 720), Image.LANCZOS).save(f"{out}/anciapp-felicitation.webp", "WEBP", quality=80, method=6)
+g = ImageOps.exif_transpose(Image.open(f"{src}/anciapp-srinagar-group-with-felicitations.jpeg")).convert("RGB")
+g.crop((120, 250, 1480, 1270)).resize((960, 720), Image.LANCZOS).save(f"{out}/anciapp-group.webp", "WEBP", quality=80, method=6)
 print("ok")

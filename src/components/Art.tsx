@@ -129,6 +129,14 @@ const paths: Record<string, string> = {
   woman: "M24 10a6 6 0 1 0 0 .01M24 22c-7 0-10 8-10 18h20c0-10-3-18-10-18z",
   talk: "M8 12h22v14H18l-6 6v-6H8zM34 18h6v14h-4v5l-5-5h-9",
   wave: "M6 24h8l4-10 6 20 6-16 4 6h8",
+  mail: "M8 13h32v23H8zM8 13l16 13 16-13",
+  instagram: "M15 8h18a7 7 0 0 1 7 7v18a7 7 0 0 1-7 7H15a7 7 0 0 1-7-7V15a7 7 0 0 1 7-7zM24 17a7 7 0 1 0 0 14 7 7 0 1 0 0-14zM33.5 14.5v.01",
+  chat: "M24 8a16 16 0 0 0-13.6 24.4L8 40l7.8-2.3A16 16 0 1 0 24 8z",
+  phone: "M14 8h7l3 8-4 3a20 20 0 0 0 9 9l3-4 8 3v7a4 4 0 0 1-4 4A30 30 0 0 1 10 12a4 4 0 0 1 4-4z",
+  network: "M24 9a4 4 0 1 0 0 .01M11 35a4 4 0 1 0 0 .01M37 35a4 4 0 1 0 0 .01M24 13v9M24 22l-10 10M24 22l10 10",
+  family: "M17 13a5 5 0 1 0 0 .01M32 18a4 4 0 1 0 0 .01M8 40c0-8 4-14 9-14s9 6 9 14M26 40c0-6 3-11 6-11s7 4 7 11",
+  school: "M6 18l18-8 18 8-18 8zM14 22v10c0 3 5 6 10 6s10-3 10-6V22",
+  heart: "M24 40S8 30 8 19a8 8 0 0 1 16-3 8 8 0 0 1 16 3c0 11-16 21-16 21z",
 };
 
 export function Icon({ name, size = 30 }: { name: keyof typeof paths | string; size?: number }) {

@@ -40,8 +40,8 @@ export default function ResourcesPage() {
               <span className="more">Read the guide</span>
             </Link>
             <Link href="/referrals-and-talks/" className="card">
-              <h3>For doctors, schools and workplaces</h3>
-              <p>How to refer a patient, how schools can work with us, and how to invite us for a talk or awareness camp.</p>
+              <h3>Work with us</h3>
+              <p>Refer a patient, join the network as a clinician, or invite us to your school or workplace.</p>
               <span className="more">Find out more</span>
             </Link>
           </div>
