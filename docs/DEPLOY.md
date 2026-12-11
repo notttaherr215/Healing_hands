@@ -1,5 +1,7 @@
 # Deploying to Cloudflare Pages
 
+Live domain: **healingahand.com** (registered with Cloudflare Registrar, 11 Dec 2026).
+
 The site is a static export (`npm run build` writes plain HTML to `out/`), so Cloudflare Pages
 hosts it for free and rebuilds on every push to `main`.
 
@@ -30,8 +32,8 @@ domain**, enter the domain, confirm. Add `www.` too. DNS and HTTPS are set autom
 
 ## 3. After the domain is live
 
-- Set `site.url` in `src/content/site.ts` to the final address (used for the sitemap, canonical links
-  and social previews), commit, and push.
+- `site.url` in `src/content/site.ts` is already `https://healingahand.com` (used for the sitemap,
+  canonical links and social previews).
 - Add a redirect so `www.` goes to the bare domain (Cloudflare, **Rules**, **Redirect Rules**,
   template "Redirect from WWW to root").
 - Submit `https://<domain>/sitemap.xml` in Google Search Console, and create or update the clinic's

@@ -8,7 +8,7 @@ export const site = {
   headline: "Understanding minds. Nurturing potential.",
   strapline: "Comprehensive Mental Health & Neurodevelopmental Care",
   closing: "Because healing begins with understanding.",
-  url: "https://www.healinghandsclinic.in", // TODO-DOCTOR: final domain
+  url: "https://healingahand.com", // bought on Cloudflare, 11 Dec 2026
   description:
     "Psychiatric and psychological care for children, adolescents, adults and older adults at Healing Hands Clinic, Mazgaon, Mumbai, with Dr Adnan Colombowala.",
 };
