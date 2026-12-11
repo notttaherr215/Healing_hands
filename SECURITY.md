@@ -4,7 +4,8 @@ This repository holds the source of the Healing Hands Clinic website (healingaha
 
 - **No secrets in the code.** Keys and passwords (for example, Supabase in Phase 2) go in Cloudflare
   environment variables, never in this repository. CI scans every change for committed secrets (gitleaks)
-  and audits dependencies (`npm audit`).
+  and audits dependencies (`npm audit`). CodeQL scans the code and workflows for security bugs on every
+  change and weekly. Workflow actions are pinned to exact commits.
 - **No patient data** is stored by the site. Phase 1 collects nothing: the booking form only builds a
   WhatsApp message or an email on the visitor's own device, and asks for no clinical details.
 - **No third parties.** No analytics, trackers, ads, embeds or external fonts. WhatsApp, Instagram and
@@ -18,11 +19,16 @@ This repository holds the source of the Healing Hands Clinic website (healingaha
 
 ## Settings that live outside the code (owner's clicks)
 
-GitHub (repository settings):
-- Make the repository private, or keep it public with secret scanning and push protection on.
-- Turn on Dependabot alerts and security updates.
-- Actions: set workflow permissions to "Read repository contents".
-- Protect `main` (require the `build` and `secrets` checks) where the plan allows it.
+GitHub (repository settings). As of 11 Dec 2026 the repository is public, with secret scanning and push
+protection on, Dependabot alerts off and `main` unprotected.
+- Public or private: public is fine for this site (no secrets, no patient data) and keeps branch
+  protection and CodeQL free. On GitHub Free, a private repository loses both.
+- Settings > Advanced Security: turn on **Dependabot alerts** and **Dependabot security updates**.
+- Settings > Branches: protect `main`, require a pull request and the `build`, `secrets` and `analyze`
+  checks, and block force pushes.
+- Settings > Actions > General: workflow permissions **Read repository contents**; untick "Allow GitHub
+  Actions to create and approve pull requests".
+- Settings > General: tick "Automatically delete head branches".
 - Two-factor authentication on the GitHub account.
 
 Cloudflare (healingahand.com zone):
