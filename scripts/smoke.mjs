@@ -83,6 +83,10 @@ for (const vp of [{ name: "desktop", width: 1280, height: 900 }, { name: "phone"
   const page = await browser.newPage();
   await page.addInitScript(() => { window.__opened = []; window.open = (u) => { window.__opened.push(String(u)); return null; }; });
   await page.goto(base + "/contact/", { waitUntil: "networkidle" });
+  // Sending without a name: the error shows, and focus lands on the name field, marked invalid.
+  await page.click("button[value=whatsapp]");
+  const empty = await page.evaluate(() => ({ focus: document.activeElement?.getAttribute("name"), invalid: document.querySelector("input[name=name]")?.getAttribute("aria-invalid"), opened: window.__opened.length }));
+  if (empty.focus !== "name" || empty.invalid !== "true" || empty.opened) problems.push(`booking form: empty name not handled (${JSON.stringify(empty)})`);
   await page.fill("input[name=name]", "Smoke test");
   await page.locator(".place").nth(1).click();
   const days = await page.$$eval(".days input", (els) => els.map((e) => e.value));
@@ -93,10 +97,20 @@ for (const vp of [{ name: "desktop", width: 1280, height: 900 }, { name: "phone"
   await page.close();
 }
 
+// Print: sections held back for the scroll reveal must still print.
+{
+  const page = await browser.newPage();
+  await page.goto(base + "/", { waitUntil: "networkidle" });
+  await page.emulateMedia({ media: "print" });
+  const blank = await page.evaluate(() => [...document.querySelectorAll(".reveal > .wrap")].filter((w) => getComputedStyle(w).opacity !== "1").length);
+  if (blank) problems.push(`print: ${blank} home page section(s) would print blank`);
+  await page.close();
+}
+
 await browser.close();
 server.close();
 if (problems.length) {
   console.error(`smoke: ${problems.length} problem(s)\n` + problems.map((p) => `  - ${p}`).join("\n"));
   process.exit(1);
 }
-console.log(`smoke: ${paths.length} pages x 2 viewports OK, skip link OK, booking form OK`);
+console.log(`smoke: ${paths.length} pages x 2 viewports OK, skip link OK, booking form OK, print OK`);
