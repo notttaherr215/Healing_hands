@@ -1,4 +1,8 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+
+// A 404 should not claim a canonical URL (the layout's "./" would point at /_not-found/).
+export const metadata: Metadata = { title: "Page not found", alternates: { canonical: null } };
 
 export default function NotFound() {
   return (
