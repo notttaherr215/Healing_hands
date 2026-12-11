@@ -66,6 +66,10 @@ img, svg { max-width: 100%; }
 .brand small { display: block; color: var(--soft); font-size: 13px; line-height: 1.3; }
 .hdr .btn { min-height: 46px; padding: 0 22px; font-size: 15.5px; }
 .hdr .btn .short { display: none; }
+.hdr-call { display: inline-flex; align-items: center; gap: 9px; color: var(--navy); font-weight: 600; font-size: 15.5px; text-decoration: none; white-space: nowrap; }
+.hdr-call svg { width: 18px; height: 18px; color: var(--lime-ink); }
+.hdr-call:hover .num { text-decoration: underline; }
+@media (max-width: 720px) { .hdr-call { width: 46px; height: 46px; justify-content: center; border: 1px solid var(--line); border-radius: 50%; } .hdr-call .num { display: none; } .hdr .wrap { gap: 12px; } }
 @media (max-width: 520px) { .hdr .wrap { min-height: 74px; } .brand small { display: none; } .hdr .btn .long { display: none; } .hdr .btn .short { display: inline; } }
 
 /* Section tabs ("blades"): always visible, evenly spread, pinned while scrolling.
@@ -322,7 +326,6 @@ main p a:not(.btn), main .callout a:not(.btn), .pills a { color: var(--navy); te
 .safe-points p { margin: 0; color: var(--soft); font-size: 16.5px; line-height: 1.65; }
 
 /* About: placeholder for Dr Adnan's own story */
-.story-placeholder { border-left-style: dashed; }
 
 /* Landing hero: a line-drawn head, and honest thoughts popping up around it one after another.
    CSS only. With reduced motion, four thoughts simply show. */

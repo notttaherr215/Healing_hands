@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Affiliations, CtaBand, DoctorIntro, PageHeader } from "@/components/Blocks";
-import { doctor } from "@/content/site";
+import Link from "next/link";
+import { doctor, locations, otherPlaces } from "@/content/site";
 
 export const metadata: Metadata = {
   title: `About ${doctor.name}`,
@@ -31,6 +32,10 @@ const interests: [string, string[]][] = [
 ];
 
 export default function About() {
+  // The story section shows only once Dr Adnan has sent his story (see doctor.story in site.ts).
+  // Sections below it swap background so the page keeps alternating white and mist.
+  const hasStory = doctor.story.length > 0;
+  const band = (mist: boolean) => `band${mist === hasStory ? " mist" : ""}`;
   return (
     <>
       <PageHeader title="Meet Dr Adnan" lead={`${doctor.role}, Healing Hands Clinic, Mazgaon`} crumbs={[{ href: "/about/", label: "About Dr Adnan" }]} />
@@ -50,38 +55,30 @@ export default function About() {
               </p>
             </div>
             <div className="callout">
-              <p><b>Registration:</b> {doctor.registration || "Maharashtra Medical Council registration number to be added."}</p>
+              <h3>Where to see him</h3>
+              {locations.map((l) => <p key={l.id}><b>{l.name}</b><br />{l.hours}</p>)}
+              {otherPlaces.map((o) => <p key={o.id}><b>{o.name}</b><br />{o.when}</p>)}
+              <p><Link href="/your-visit/">Directions and what to bring</Link></p>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="band mist story">
-        <div className="wrap grid-2">
-          <div>
-            <p className="kicker">In his own words</p>
-            <h2>Why I started Healing Hands</h2>
-          </div>
-          <div>
-            {/* TODO-DOCTOR: Dr Adnan's own story, in first person, 120 to 200 words. Questions to prompt it:
-                1. What first made you want to be a psychiatrist? Was there a moment, a person or a book?
-                2. Why child and adolescent psychiatry in particular?
-                3. Why open your own clinic, and why in Mazgaon?
-                4. The St Xavier's newsletter recalls you as a reserved, anxious boy at school. Would you be comfortable
-                   sharing a little of that, and what helped you?
-                5. What do you want a nervous person walking in for the first time to know?
-                No patient stories or details that could identify anyone (NMC and Mental Healthcare Act). */}
-            <div className="callout story-placeholder">
-              <p>
-                <b>Dr Adnan&apos;s own story goes here:</b> what drew him to psychiatry, and why he opened a clinic in the
-                neighbourhood. We&apos;re collecting it from him now.
-              </p>
+      {hasStory && (
+        <section className="band mist story">
+          <div className="wrap grid-2">
+            <div>
+              <p className="kicker">In his own words</p>
+              <h2>Why I started Healing Hands</h2>
+            </div>
+            <div>
+              {doctor.story.map((p) => <p key={p}>{p}</p>)}
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
-      <section className="band">
+      <section className={band(false)}>
         <div className="wrap grid-2">
           <div>
             <h2>Academic qualifications</h2>
@@ -99,7 +96,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className="band mist">
+      <section className={band(true)}>
         <div className="wrap">
           <h2>Areas of clinical interest</h2>
           <div className="grid" style={{ marginTop: 20 }}>
@@ -113,7 +110,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className="band">
+      <section className={band(false)}>
         <div className="wrap grid-2">
           <div>
             <p className="kicker">What he believes</p>
@@ -135,7 +132,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className="band mist">
+      <section className={band(true)}>
         <div className="wrap grid-2">
           <div>
             <p className="kicker">Looking ahead</p>
@@ -153,7 +150,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className="band">
+      <section className={band(false)}>
         <div className="wrap"><Affiliations /></div>
       </section>
 

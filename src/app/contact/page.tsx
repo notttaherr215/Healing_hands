@@ -22,16 +22,20 @@ export default function ContactPage() {
           <div>
             <h2>Call or message</h2>
             <div className="helplines">
-              {contact.phones.map((p, i) => (
+              <div>
+                <span><b>Appointments</b><br /><span className="note">Call or WhatsApp</span></span>
+                <a href={telLink(contact.booking)}>{contact.booking}</a>
+              </div>
+              <div>
+                <span><b>WhatsApp</b><br /><span className="note">Opens a chat with the booking line</span></span>
+                <a href={waLink("Hello, I would like to book an appointment at Healing Hands Clinic.")}>Chat now</a>
+              </div>
+              {contact.otherPhones.map((p) => (
                 <div key={p}>
-                  <span><b>{i === 0 ? "Phone and WhatsApp" : "Phone"}</b></span>
+                  <span><b>Other number</b></span>
                   <a href={telLink(p)}>{p}</a>
                 </div>
               ))}
-              <div>
-                <span><b>WhatsApp</b></span>
-                <a href={waLink("Hello, I would like to book an appointment at Healing Hands Clinic.")}>Chat now</a>
-              </div>
               <div>
                 <span><b>Email</b></span>
                 <a href={`mailto:${contact.email}`} style={{ fontSize: 16 }}>{contact.email}</a>

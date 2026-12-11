@@ -10,7 +10,7 @@ export const site = {
   closing: "Because healing begins with understanding.",
   url: "https://healingahand.com", // bought on Cloudflare, 11 Dec 2026
   // Soft launch: while false, search engines are asked not to index the site (robots.txt and
-  // a noindex tag). Set to true once the registration number is in and Dr Adnan has approved the copy.
+  // a noindex tag). Set to true once Dr Adnan has approved the copy.
   launched: false,
   description:
     "Psychiatric and psychological care for children, adolescents, adults and older adults at Healing Hands Clinic, Mazgaon, Mumbai, with Dr Adnan Colombowala.",
@@ -22,8 +22,14 @@ export const doctor = {
   quals: "MBBS, MD (Psychiatry), DNB (Psychiatry), PDF (Child & Adolescent Psychiatry)",
   qualsShort: "MBBS | MD Psychiatry | DNB Psychiatry | PDF – Child & Adolescent Psychiatry",
   role: "Consultant Psychiatrist | Child & Adolescent Mental Health Specialist",
-  // TODO-DOCTOR: Maharashtra Medical Council / NMC registration number (required by NMC rules)
-  registration: "",
+  // Registration number: not shown on the site (Taher's decision, 11 Dec 2026). It must still appear on
+  // prescriptions, certificates and receipts.
+  /**
+   * Dr Adnan's own story for the About page, in first person, 120 to 200 words, one paragraph per item.
+   * The section stays hidden until this has text. Never write it for him.
+   * TODO-DOCTOR: questions to prompt it are in docs/RESOURCES-NEEDED.md (item 8a).
+   */
+  story: [] as string[],
 };
 
 // Photos supplied by the family (Dec 2026). Optimised copies live in public/images/;
@@ -36,13 +42,18 @@ export const photos = {
 };
 
 export const contact = {
-  // TODO-DOCTOR: confirm which number is for bookings and which is WhatsApp.
-  // Card: 9920980723 / 9067980717. Flyer: 7387752533 / 9067980717.
-  phones: ["+91 90679 80717", "+91 99209 80723"],
-  whatsapp: "919067980717",
-  whatsappDisplay: "+91 90679 80717",
+  // Booking line, confirmed by Taher 11 Dec 2026: calls and WhatsApp for appointments.
+  booking: "+91 99209 80723",
+  // Other clinic numbers (from the visiting card and the flyer).
+  otherPhones: ["+91 90679 80717", "+91 73875 52533"],
+  whatsapp: "919920980723",
+  whatsappDisplay: "+91 99209 80723",
+  // TODO: Taher to confirm which email address to show.
   email: "5352adnan@gmail.com",
 };
+
+/** Every number, booking line first. */
+export const allPhones = [contact.booking, ...contact.otherPhones];
 
 export type Location = {
   id: string;

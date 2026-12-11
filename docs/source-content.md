@@ -149,7 +149,7 @@ We believe that every individual has the potential to grow, recover and lead a m
 
 MBBS | MD Psychiatry | DNB Psychiatry | PDF – Child & Adolescent Psychiatry
 Consultant Psychiatrist | Child & Adolescent Mental Health Specialist
-REVIEW: NMC/MMC registration number must be shown on this page and in the footer.
+Registration number: not shown on the site (family decision, 11 Dec 2026).
 REVIEW: "Specialist" wording is fine only because it matches a recognised qualification (PDF Child & Adolescent Psychiatry); keep it tied to that.
 
 Dr Adnan Colombowala is a psychiatrist with specialised training in Child and Adolescent Psychiatry and a strong interest in comprehensive mental healthcare across different stages of life.

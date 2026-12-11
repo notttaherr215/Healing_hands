@@ -10,9 +10,6 @@ export function Footer() {
           <h3>{site.name}</h3>
           <p>{doctor.name}</p>
           <p>{doctor.quals}</p>
-          <p>
-            Reg. No.: {doctor.registration || "to be added"}
-          </p>
         </div>
         <div>
           <h3>Services</h3>
@@ -41,8 +38,11 @@ export function Footer() {
         <div>
           <h3>Contact</h3>
           <ul>
-            {contact.phones.map((p) => <li key={p}><a href={telLink(p)}>{p}</a></li>)}
+            <li>Appointments: <a href={telLink(contact.booking)}>{contact.booking}</a></li>
             <li><a href={waLink()}>WhatsApp {contact.whatsappDisplay}</a></li>
+            <li>Other numbers: {contact.otherPhones.map((p, i) => (
+              <span key={p}>{i > 0 && ", "}<a href={telLink(p)}>{p}</a></span>
+            ))}</li>
             <li><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
             <li><Link href="/families/">For families and carers</Link></li>
             <li><Link href="/referrals-and-talks/">For doctors, schools and workplaces</Link></li>
