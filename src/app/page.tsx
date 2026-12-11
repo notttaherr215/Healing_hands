@@ -1,51 +1,75 @@
 import Link from "next/link";
 import Image from "next/image";
-import { CtaBand, DoctorIntro, FaqList, Locations, OutreachStrip, ServiceCard, VisitSteps } from "@/components/Blocks";
-import { CosyCorner, FlowLine, HeroLine } from "@/components/Art";
+import { CtaBand, FaqList, Locations, OutreachStrip, ServiceCard, VisitSteps } from "@/components/Blocks";
+import { CosyCorner, FlowLine, MindLine } from "@/components/Art";
 import { services } from "@/content/services";
 import { faqs } from "@/content/faqs";
-import { heroFeelings, safePoints, thoughts } from "@/content/home";
-import { contact, photos, waLink } from "@/content/site";
+import { mindThoughts, safePoints, settleWords, thoughts } from "@/content/home";
+import { contact, doctor, photos, waLink } from "@/content/site";
 
 export default function Home() {
   return (
     <>
-      <section className="hero">
+      <section className="mind-hero">
         <div className="wrap">
-          <div>
-            <p className="kicker">Healing Hands Clinic, Mazgaon</p>
-            <h1>
-              Feeling{" "}
-              <span className="rotator" aria-hidden="true">
-                {heroFeelings.map((f) => <span key={f}>{f}</span>)}
-              </span>
-              <span className="sr-only">stuck, not good enough, always on edge, or unlike yourself?</span>
-            </h1>
-            <p className="lead">
-              Lots of people put off talking to someone because they&apos;re not sure it&apos;s &ldquo;serious enough&rdquo; yet.
-              You don&apos;t need a crisis, a diagnosis or even the right words. A first conversation is enough to start.
-            </p>
-            <div className="btns">
-              <Link href="/contact/" className="btn btn-primary">Book a first visit</Link>
-              <a href={waLink("Hello, I would like to book an appointment at Healing Hands Clinic.")} className="btn btn-ghost">
-                WhatsApp {contact.whatsappDisplay}
-              </a>
-            </div>
-            <ul className="chips">
-              <li>Private and confidential</li>
-              <li>Evenings, Monday to Saturday</li>
-              <li>Children, adults and older adults</li>
+          <p className="kicker">Healing Hands Clinic, Mazgaon</p>
+          <h1>The thoughts you never say out loud.</h1>
+          <div className="mind-stage">
+            <div className="mind-art"><MindLine /></div>
+            <ul className="mind-thoughts" aria-label="Thoughts people often keep to themselves">
+              {mindThoughts.map((t, i) => (
+                <li key={t} style={{ animationDelay: `${(1.8 + i * 2.4).toFixed(1)}s` }}>{t}</li>
+              ))}
             </ul>
           </div>
-          <div className="hero-visual"><HeroLine /></div>
+          <p className="mind-truth">Ugly, honest, human. And far more common than anyone admits.</p>
+          <p className="lead">
+            You don&apos;t need a crisis, a diagnosis or the right words to talk about them. A first conversation is enough to start.
+          </p>
+          <div className="btns">
+            <Link href="/contact/" className="btn btn-primary">Book a first visit</Link>
+            <a href={waLink("Hello, I would like to book an appointment at Healing Hands Clinic.")} className="btn btn-ghost">
+              WhatsApp {contact.whatsappDisplay}
+            </a>
+          </div>
         </div>
       </section>
 
-      <section className="band reveal">
+      <section className="band meet reveal">
         <div className="wrap">
-          <p className="kicker">Sound familiar?</p>
-          <h2>Thoughts people carry for months before they talk to anyone</h2>
-          <p className="lead">If one of these sounds like you, or someone you love, you&apos;re not the only one. It&apos;s worth a conversation.</p>
+          <ul className="settle" aria-hidden="true">
+            {settleWords.map((w) => <li key={w}>{w}</li>)}
+          </ul>
+          <p className="settle-line">You don&apos;t have to sort them out on your own.</p>
+          <div className="meet-grid">
+            <figure className="meet-photo">
+              <Image src={photos.portrait.src} width={photos.portrait.width} height={photos.portrait.height} alt={photos.portrait.alt} sizes="(min-width: 900px) 380px, 80vw" />
+            </figure>
+            <div>
+              <p className="kicker">Say them here</p>
+              <h2>Meet Dr Adnan, and a quiet room to talk in</h2>
+              <p className="quals">{doctor.qualsShort}</p>
+              <p className="lead">
+                {doctor.name} is a psychiatrist for children, teenagers and adults, at his own small clinic on Matharpakdi Road in Mazgaon.
+              </p>
+              <p>
+                He listens first. He explains what&apos;s going on in plain words, doesn&apos;t rush you, and works out a plan with you, not
+                for you. The door stays closed, and what you share is confidential.
+              </p>
+              <div className="btns">
+                <Link href="/about/" className="btn btn-navy">Meet Dr Adnan</Link>
+                <Link href="/your-visit/" className="btn btn-ghost">What a first visit is like</Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="band mist reveal">
+        <div className="wrap">
+          <p className="kicker">Find your starting point</p>
+          <h2>Sound like you, or someone you love?</h2>
+          <p className="lead">Each of these opens a short, plain-language guide, so you can read a little before you decide anything.</p>
           <ul className="thoughts">
             {thoughts.map((t) => (
               <li key={t.text}>
@@ -59,7 +83,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="band mist safe reveal">
+      <section className="band safe reveal">
         <div className="wrap">
           <div className="safe-head">
             <div>
@@ -86,7 +110,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="band visit reveal">
+      <section className="band mist visit reveal">
         <FlowLine />
         <div className="wrap">
           <p className="kicker">Your first visit</p>
@@ -97,7 +121,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="band mist reveal">
+      <section className="band reveal">
         <div className="wrap">
           <div className="section-head">
             <div>
@@ -108,10 +132,6 @@ export default function Home() {
           </div>
           <div className="grid svc">{services.map((s) => <ServiceCard key={s.slug} s={s} />)}</div>
         </div>
-      </section>
-
-      <section className="band reveal">
-        <div className="wrap"><DoctorIntro /></div>
       </section>
 
       <section className="band mist reveal">

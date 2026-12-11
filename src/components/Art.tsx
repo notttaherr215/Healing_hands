@@ -39,6 +39,43 @@ export function HeroLine() {
   );
 }
 
+/** Landing hero: a calm profile with a loosely drawn brain, and small sparks where thoughts start. */
+export function MindLine() {
+  return (
+    <svg className="line-art mind-line" viewBox="40 60 300 440" fill="none" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle className="halo" cx="180" cy="230" r="128" stroke="#eef6e3" strokeWidth="22" pathLength="1" />
+      <g stroke="#283777" strokeWidth="3">
+        <path
+          className="draw"
+          pathLength="1"
+          d="M232 486 C230 452 236 424 250 404 C258 394 268 388 270 378 C271 370 266 364 260 362 C270 360 276 352 270 346 C266 344 264 341 268 338 C276 334 278 326 270 320 C266 317 268 314 276 312 C288 309 298 306 298 298 C298 292 292 288 288 282 C280 268 272 252 270 240 C268 226 266 210 258 194 C242 156 210 128 172 126 C116 124 80 170 82 236 C84 300 122 338 142 380 C154 408 156 448 150 486"
+        />
+        <path className="draw late" pathLength="1" d="M242 250 C248 256 258 256 263 250" />
+      </g>
+      <g className="brain" transform="translate(28 34) scale(.8)" stroke="#283777" strokeWidth="3.4">
+        <path
+          className="draw late"
+          pathLength="1"
+          d="M120 230 C104 222 102 198 118 188 C112 170 128 154 148 158 C156 142 180 138 194 150 C208 140 232 146 236 164 C254 166 262 186 252 200 C264 212 258 236 240 238 C236 254 216 262 202 252 C190 264 166 262 160 248 C142 256 122 248 120 230 Z"
+        />
+        <path className="draw late" pathLength="1" d="M150 176 C160 170 172 178 168 190 C166 200 178 206 188 200" />
+        <path className="draw late" pathLength="1" d="M206 166 C200 180 212 190 224 182" />
+        <path className="draw late" pathLength="1" d="M128 208 C148 202 172 210 196 198 C206 194 216 196 222 204" />
+        <path className="draw late" pathLength="1" d="M140 226 C150 222 160 228 158 238" />
+        <path className="draw late" pathLength="1" d="M190 226 C202 218 220 222 220 234" />
+        <path className="draw late" pathLength="1" d="M204 254 C208 266 210 276 206 290" />
+      </g>
+      <g className="sparks" fill="#8dc63f">
+        <circle cx="146" cy="176" r="5" />
+        <circle cx="210" cy="168" r="5" />
+        <circle cx="134" cy="222" r="5" />
+        <circle cx="200" cy="216" r="5" />
+        <circle cx="172" cy="196" r="5" />
+      </g>
+    </svg>
+  );
+}
+
 /** A cosy corner: armchair, blanket, cushion, a cup of tea and a lamp. */
 export function CosyCorner() {
   return (

@@ -1,8 +1,26 @@
 // Home page and first-visit copy. Written to speak to the reader directly.
 // NMC: these are everyday thoughts, not patients' words, and nothing here promises an outcome.
 
-/** The hero's rotating line: "Feeling …?" */
-export const heroFeelings = ["stuck?", "not good enough?", "always on edge?", "unlike yourself?"];
+/**
+ * The hero: thoughts that pop up, one after another, around a line-drawn head.
+ * Raw and honest, but no crisis wording here (safe-messaging), and they are everyday thoughts,
+ * not patients' words. TODO-DOCTOR: happy with each line?
+ */
+export const mindThoughts = [
+  "I'm tired of pretending I'm fine.",
+  "Everyone else seems to have it figured out.",
+  "I'm not lazy. I just can't start.",
+  "My mind won't switch off, even at 3 am.",
+  "Why do I feel empty when nothing is wrong?",
+  "What if they find out I'm not coping?",
+  "I snap at the people I love most.",
+  "I love my baby. Why don't I feel it?",
+  "Just one drink, to take the edge off.",
+  "Am I too much, or not enough?",
+];
+
+/** The same thoughts, settling into a calm line as you scroll on. */
+export const settleWords = ["tired of pretending", "can't switch off", "not coping", "too much", "not enough"];
 
 /** "Does any of this sound familiar?" Thoughts people often carry before they talk to anyone. */
 export const thoughts = [
