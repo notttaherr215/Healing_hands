@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Approach, CtaBand, DoctorIntro, FaqList, Locations, ServiceCard } from "@/components/Blocks";
+import { Approach, CtaBand, DoctorIntro, FaqList, Locations, OutreachStrip, ServiceCard } from "@/components/Blocks";
 import { community, services } from "@/content/services";
 import { faqs } from "@/content/faqs";
 import { contact, hospitalAttachments, photos, site, waLink } from "@/content/site";
@@ -95,6 +95,7 @@ export default function Home() {
               <div key={c.title} className="card"><h3>{c.title}</h3><p>{c.body}</p></div>
             ))}
           </div>
+          <OutreachStrip />
           <div className="alongside">
             <span>Working alongside</span>
             <ul className="pills">{hospitalAttachments.map((h) => <li key={h}>{h}</li>)}</ul>

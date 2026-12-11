@@ -5,6 +5,7 @@ import { Icon } from "./Art";
 import { approachSteps, type Service } from "@/content/services";
 import { doctor, hospitalAttachments, locations, mapLink, memberships, otherPlaces, photos, waLink } from "@/content/site";
 import type { Faq } from "@/content/faqs";
+import { outreach, type OutreachEvent } from "@/content/outreach";
 
 export function PageHeader({ title, lead, crumbs }: { title: string; lead?: string; crumbs?: { href: string; label: string }[] }) {
   return (
@@ -160,6 +161,61 @@ export function DoctorIntro({ full = false }: { full?: boolean }) {
           <div className="btns"><Link href="/about/" className="btn btn-navy">About Dr Adnan</Link></div>
         )}
       </div>
+    </div>
+  );
+}
+
+function EventMedia({ e, sizes }: { e: OutreachEvent; sizes: string }) {
+  if (e.photo) {
+    return <Image src={e.photo.src} width={e.photo.width} height={e.photo.height} alt={e.photo.alt} sizes={sizes} />;
+  }
+  return (
+    <div className="event-icon">
+      <Icon name={e.icon ?? "talk"} size={44} />
+      {e.iconNote && <small>{e.iconNote}</small>}
+    </div>
+  );
+}
+
+const eventMeta = (e: OutreachEvent) => [e.when, e.where].filter(Boolean).join(" · ");
+
+/** Full list of recent outreach and events, used on the community page. */
+export function OutreachList() {
+  return (
+    <ol className="events">
+      {outreach.map((e) => (
+        <li key={e.id} id={e.id} className="event">
+          <figure className={e.photo ? "event-media" : "event-media is-icon"}><EventMedia e={e} sizes="(min-width: 760px) 300px, 100vw" /></figure>
+          <div className="event-text">
+            <span className="tag">{e.kind}</span>
+            <h3>{e.title}</h3>
+            <p className="event-meta">{eventMeta(e)}</p>
+            <p>{e.body}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+/** Compact strip of the same events for the home page. */
+export function OutreachStrip() {
+  return (
+    <div className="recent">
+      <p className="recent-label">Recently</p>
+      <ul className="recent-list">
+        {outreach.map((e) => (
+          <li key={e.id}>
+            <Link href={`/community/#${e.id}`} className="recent-item">
+              <span className="recent-thumb"><EventMedia e={{ ...e, iconNote: undefined }} sizes="96px" /></span>
+              <span className="recent-text">
+                <span className="recent-kind">{e.kind}</span>
+                <strong>{e.title}</strong>
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
