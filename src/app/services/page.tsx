@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Approach, CtaBand, PageHeader, ServiceCard } from "@/components/Blocks";
+import { CtaBand, PageHeader, ServiceCard, VisitSteps } from "@/components/Blocks";
 import { services } from "@/content/services";
 
 export const metadata: Metadata = {
@@ -11,8 +11,8 @@ export default function Services() {
   return (
     <>
       <PageHeader
-        title="Our specialised services"
-        lead="Comprehensive psychiatric and psychological care for children, adolescents, adults and older adults."
+        title="How we can help"
+        lead="Whether it's your child, yourself or a parent you're worried about, here's what we do. Not sure where you fit? Just ask."
         crumbs={[{ href: "/services/", label: "Services" }]}
       />
       <section className="band">
@@ -20,7 +20,13 @@ export default function Services() {
           <div className="grid svc">{services.map((s) => <ServiceCard key={s.slug} s={s} />)}</div>
         </div>
       </section>
-      <Approach />
+      <section className="band mist">
+        <div className="wrap">
+          <p className="kicker">Whatever brings you in</p>
+          <h2>Your first visit, step by step</h2>
+          <VisitSteps />
+        </div>
+      </section>
       <CtaBand />
     </>
   );

@@ -31,6 +31,8 @@ export const doctor = {
 export const photos = {
   clinic: { src: "/images/dr-adnan-clinic.webp", width: 1046, height: 930, alt: "Dr Adnan Colombowala standing at the door of Healing Hands Clinic, Mazgaon, beside the clinic's logo" },
   portrait: { src: "/images/dr-adnan-portrait.webp", width: 800, height: 1000, alt: "Dr Adnan Colombowala at his desk in the clinic" },
+  // TODO-DOCTOR: replace with proper photos of the clinic (entrance, waiting area, consultation room), no people.
+  room: { src: "/images/clinic-room-detail.webp", width: 640, height: 640, alt: "A white flower in a glass vase and a bowl of potpourri on the desk in the consultation room" },
 };
 
 export const contact = {

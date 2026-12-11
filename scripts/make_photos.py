@@ -17,4 +17,7 @@ m.crop((170, 140, 1050, 1240)).resize((720, 900), Image.LANCZOS).save(f"{out}/dr
 # ANCIAPP 2026 panel, Srinagar: 4:5 crop on Dr Adnan only; the other panellists' faces are left out
 p = ImageOps.exif_transpose(Image.open(f"{src}/anciapp-srinagar-panel.jpeg")).convert("RGB")
 p.crop((565, 240, 1125, 940)).save(f"{out}/dr-adnan-anciapp-panel.webp", "WEBP", quality=84, method=6)
+# Consultation room detail (no people): flower vase and bowl on the desk, left of the shelf ornaments and the switchboard
+r = desk.crop((0, 455, 372, 827)).resize((640, 640), Image.LANCZOS)
+r.save(f"{out}/clinic-room-detail.webp", "WEBP", quality=84, method=6)
 print("ok")
