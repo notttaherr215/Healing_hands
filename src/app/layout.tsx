@@ -1,12 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Outfit, Source_Sans_3 } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { CrisisStrip, Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { contact, doctor, locations, site } from "@/content/site";
 
-const display = Outfit({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--font-display" });
-const body = Source_Sans_3({ subsets: ["latin"], weight: ["400", "600", "700"], variable: "--font-body" });
+// Fonts are self-hosted from src/app/fonts (latin subset, variable weight; SIL OFL 1.1), so the
+// build never has to reach Google Fonts. Fetching them at build time failed intermittently in CI.
+const display = localFont({ src: "./fonts/outfit-latin-var.woff2", weight: "500 700", variable: "--font-display", display: "swap" });
+const body = localFont({ src: "./fonts/source-sans-3-latin-var.woff2", weight: "400 700", variable: "--font-body", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
