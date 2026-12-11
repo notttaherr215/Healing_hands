@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { contact, doctor, locations, site, telLink, waLink } from "@/content/site";
+import { contact, doctor, locations, otherPlaces, site, telLink, waLink } from "@/content/site";
 import { services } from "@/content/services";
 
 export function Footer() {
@@ -29,6 +29,12 @@ export function Footer() {
               <b>{l.name}</b><br />
               {l.lines.join(", ")}<br />
               {l.hours}
+            </p>
+          ))}
+          {otherPlaces.map((o) => (
+            <p key={o.id}>
+              <b>{o.name}</b><br />
+              {o.when}
             </p>
           ))}
         </div>

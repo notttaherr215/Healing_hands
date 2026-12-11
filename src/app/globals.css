@@ -234,3 +234,9 @@ main p a:not(.btn), main .callout a:not(.btn), .pills a { color: var(--navy); te
 .svc .icon { flex: none; margin: 0; }
 .svc .card > div { display: flex; flex-direction: column; gap: 10px; height: 100%; }
 @media (max-width: 600px) { .svc .card { flex-direction: column; gap: 16px; } }
+@media (min-width: 640px) { .grid-even { grid-template-columns: repeat(2, 1fr); } }
+.locs { display: grid; gap: clamp(20px, 2.4vw, 32px); grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); align-items: stretch; }
+.loc.soon { background: transparent; border-style: dashed; }
+.alongside { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 48px; }
+.alongside > span { color: var(--soft); font-weight: 600; font-size: 15px; }
+.tag { display: inline-block; align-self: flex-start; margin: 0 0 2px; padding: 4px 12px; border-radius: 999px; background: var(--lime-soft); color: var(--lime-ink); font-size: 13.5px; font-weight: 600; }

@@ -223,8 +223,31 @@ export const approachSteps = [
   { title: "Follow-up and recovery", body: "Monitoring progress and supporting long-term well-being." },
 ];
 
+// Work outside the clinic. Kept factual: no numbers or outcome claims (NMC).
+// TODO-DOCTOR: confirm wording, and add specific programmes, partner organisations and dates.
 export const community = [
-  { title: "Community programmes", body: "Mental health care and screening for communities that find it hard to reach a clinic, working with local trusts and hospitals." },
-  { title: "Mental health awareness camps", body: "Talks and camps for schools, housing societies and workplaces on recognising early signs and seeking help without stigma." },
-  { title: "IEC activities", body: "Information, education and communication material that explains mental health simply, for parents, teachers and families." },
+  {
+    title: "Community programmes",
+    body: "Mental health care and screening taken to communities that find it hard to reach a clinic, working with local trusts and hospitals in south Mumbai.",
+  },
+  {
+    title: "Mental health awareness camps",
+    body: "Camps and talks for schools, housing societies, community centres and workplaces on recognising early signs and seeking help without stigma.",
+  },
+  {
+    title: "Information and education (IEC)",
+    body: "Simple, accurate material on mental health for parents, teachers and families: talks, leaflets and posters.",
+  },
+  {
+    title: "Voluntary work",
+    body: "Time given outside the clinic to charitable trusts and community organisations, so that care reaches people who might otherwise go without it.",
+  },
 ];
+
+export const communityRoles = [
+  "Unity Foundation",
+  "Member, Cortex Advisory Committee",
+  "E Ward Medical Association",
+  "D Ward Medical Association",
+];
+

@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { Icon } from "./Art";
 import { approachSteps, type Service } from "@/content/services";
-import { doctor, hospitalAttachments, locations, mapLink, memberships, waLink } from "@/content/site";
+import { doctor, hospitalAttachments, locations, mapLink, memberships, otherPlaces, waLink } from "@/content/site";
 import type { Faq } from "@/content/faqs";
 
 export function PageHeader({ title, lead, crumbs }: { title: string; lead?: string; crumbs?: { href: string; label: string }[] }) {
@@ -56,18 +56,38 @@ export function Approach({ title = "Our approach to care" }: { title?: string })
 
 export function Locations() {
   return (
-    <div className="grid-2">
+    <div className="locs">
       {locations.map((l) => (
         <div key={l.id} className="card loc">
+          <p className="tag">Dr Adnan&apos;s clinic</p>
           <h3>{l.name}</h3>
           <p className="hours">{l.hours}</p>
           <address>{l.lines.map((x) => <span key={x}>{x}<br /></span>)}</address>
           <p>{l.directions}</p>
-          <div className="btns">
+          <div className="btns" style={{ marginTop: "auto" }}>
             <a className="btn btn-ghost" href={mapLink(l.mapQuery)}>Open in Google Maps</a>
           </div>
         </div>
       ))}
+      {otherPlaces.map((o) => (
+        <div key={o.id} className="card loc">
+          <p className="tag">Also consults here</p>
+          <h3>{o.name}</h3>
+          <p className="hours">{o.when}</p>
+          <address>{o.lines.map((x) => <span key={x}>{x}<br /></span>)}</address>
+          <div className="btns" style={{ marginTop: "auto" }}>
+            <a className="btn btn-ghost" href={mapLink(o.mapQuery)}>Open in Google Maps</a>
+          </div>
+        </div>
+      ))}
+      <div className="card loc soon">
+        <p className="tag">Coming soon</p>
+        <h3>More places to see Dr Adnan</h3>
+        <p>Other places and timings where Dr Adnan sees patients will be listed here soon. Until then, call or WhatsApp the clinic to ask.</p>
+        <div className="btns" style={{ marginTop: "auto" }}>
+          <Link className="btn btn-ghost" href="/contact/">Ask the clinic</Link>
+        </div>
+      </div>
     </div>
   );
 }

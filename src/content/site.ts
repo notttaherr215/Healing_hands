@@ -42,6 +42,9 @@ export type Location = {
   directions: string;
 };
 
+// Dr Adnan's own clinic. (An ACI Hospitals, Kemps Corner listing from the flyer was removed in
+// Dec 2026: the family says it is not correct.)
+// Other places where Dr Adnan consults are in otherPlaces below.
 export const locations: Location[] = [
   {
     id: "mazgaon",
@@ -61,16 +64,24 @@ export const locations: Location[] = [
     directions:
       "A short taxi or auto ride from Dockyard Road (Harbour line) or Byculla (Central line) stations.", // TODO-DOCTOR: confirm
   },
+];
+
+// Other places where patients can see Dr Adnan on set days.
+// TODO-DOCTOR: exact address, pincode and timings for each; more places to add.
+export type OtherPlace = { id: string; name: string; lines: string[]; when: string; mapQuery: string };
+
+export const otherPlaces: OtherPlace[] = [
   {
-    id: "aci-kemps-corner",
-    name: "ACI Hospitals, Kemps Corner",
-    lines: ["93/95 August Kranti Road", "Kemps Corner, Cumballa Hill", "Mumbai 400026"],
-    hours: "Every Saturday, 4.00 pm to 6.00 pm",
-    hoursSchema: { days: ["Saturday"], opens: "16:00", closes: "18:00" },
-    mapQuery: "ACI Hospitals, August Kranti Road, Kemps Corner, Mumbai 400026",
-    directions: "Near Kemps Corner flyover; Grant Road is the nearest station.",
+    id: "unity-dongri",
+    name: "Unity Diagnostics Centre, Dongri",
+    lines: ["Decor Tower, Khadak", "Dongri, Mumbai"],
+    when: "Thursdays (timings to be confirmed)",
+    mapQuery: "Unity Diagnostics Centre, Decor Tower, Khadak, Dongri, Mumbai",
   },
 ];
+
+// Every place a patient can book, for the contact form.
+export const allPlaces = [...locations.map((l) => l.name), ...otherPlaces.map((o) => o.name)];
 
 export const hospitalAttachments = [
   "Balaji Hospital, Byculla",
@@ -99,10 +110,10 @@ export const helplines = [
 ];
 
 export const nav = [
-  { href: "/", label: "Home" },
   { href: "/about/", label: "About" },
   { href: "/services/", label: "Services" },
   { href: "/conditions/", label: "Conditions" },
+  { href: "/community/", label: "Community" },
   { href: "/your-visit/", label: "Your visit" },
   { href: "/faqs/", label: "FAQs" },
   { href: "/resources/", label: "Resources" },

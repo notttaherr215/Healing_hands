@@ -1,40 +1,75 @@
 import type { Metadata } from "next";
 import { CtaBand, PageHeader } from "@/components/Blocks";
-import { community } from "@/content/services";
-import { hospitalAttachments } from "@/content/site";
+import { community, communityRoles } from "@/content/services";
+import { doctor, hospitalAttachments } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: "Community programmes",
-  description: "Mental health awareness camps, community programmes and information, education and communication work by Healing Hands Clinic.",
+  title: "Community outreach",
+  description: "Community programmes, mental health awareness camps, education and voluntary work by Dr Adnan Colombowala and Healing Hands Clinic beyond the clinic in Mumbai.",
 };
 
 export default function CommunityPage() {
   return (
     <>
-      <PageHeader title="Community programmes" lead="Mental healthcare works best when communities understand it. We take awareness and care beyond the clinic." crumbs={[{ href: "/community/", label: "Community" }]} />
+      <PageHeader
+        title="Beyond the clinic"
+        lead={`Mental healthcare works best when whole communities understand it. Much of ${doctor.name}'s work happens outside the consultation room: in camps, schools, trusts and neighbourhoods across south Mumbai.`}
+        crumbs={[{ href: "/community/", label: "Community" }]}
+      />
+
       <section className="band">
         <div className="wrap">
-          <div className="grid">
+          <div className="section-head">
+            <div>
+              <p className="kicker">Our outreach</p>
+              <h2>Taking care and awareness to people</h2>
+            </div>
+          </div>
+          <div className="grid grid-even">
             {community.map((c) => (
               <div key={c.title} className="card"><h3>{c.title}</h3><p>{c.body}</p></div>
             ))}
           </div>
         </div>
       </section>
+
       <section className="band mist">
         <div className="wrap grid-2">
           <div>
-            <h2>Invite us to your school, society or workplace</h2>
-            <p className="lead">We give talks on recognising early signs, supporting children, stress, addiction and caring for older relatives.</p>
-            {/* TODO-DOCTOR: add past camps (dates, places, photos without identifiable patients) */}
+            <p className="kicker">Working alongside</p>
+            <h2>Hospitals and charitable trusts</h2>
+            <p className="lead">Dr Adnan is attached to hospitals and trusts in Byculla, Lalbaug, Dongri and Bhendi Bazaar.</p>
+            <ul className="pills" style={{ marginTop: 24 }}>{hospitalAttachments.map((h) => <li key={h}>{h}</li>)}</ul>
           </div>
           <div>
-            <h3>Working alongside</h3>
-            <ul className="pills">{hospitalAttachments.map((h) => <li key={h}>{h}</li>)}</ul>
+            <p className="kicker">Roles in the community</p>
+            <h2>Committees and associations</h2>
+            <ul className="ticks" style={{ gridTemplateColumns: "1fr", marginTop: 24 }}>
+              {communityRoles.map((r) => <li key={r}>{r}</li>)}
+            </ul>
           </div>
         </div>
       </section>
-      <CtaBand title="Organising a camp or talk?" body="Call or WhatsApp the clinic to discuss dates and topics." />
+
+      <section className="band">
+        <div className="wrap grid-2">
+          <div>
+            <p className="kicker">Recent outreach</p>
+            <h2>Camps, talks and programmes</h2>
+          </div>
+          <div>
+            {/* TODO-DOCTOR: list recent camps and talks (date, place, topic, partner). Photos only without identifiable people. */}
+            <div className="callout">
+              <p>A list of recent camps, talks and programmes, with dates and places, will appear here soon.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <CtaBand
+        title="Invite us to your school, society or workplace"
+        body="We give talks on recognising early signs, supporting children, stress, addiction and caring for older relatives. Call or WhatsApp to plan a camp or talk."
+      />
     </>
   );
 }

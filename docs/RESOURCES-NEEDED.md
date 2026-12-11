@@ -15,16 +15,20 @@ Everything else is built. The items under "Needed before launch" block going liv
 6. **Dr Adnan's sign-off on the copy.** NMC treats the website as his advertising, so he needs to read
    and approve every page. The 12 condition guides need a clinical check.
 
+7. **Other places Dr Adnan consults:** name, address and days and times for each. Unity Diagnostics
+   Centre, Dongri is in (Thursdays). Please confirm its timings and full address with pincode.
+8. **Community outreach details**, which the site now features prominently: the programmes, camps and
+   voluntary work he does, partner trusts and organisations, roughly when and where, and any photos
+   without identifiable people.
+
 ## Good to have
 
-7. **Clinic photos** without patients: the entrance and signboard, the waiting area, the consultation room.
-8. **Fees.** Show them, or keep "call for fees"?
-9. **Consultation languages**, for example English, Hindi, Marathi, Urdu or Gujarati.
-10. **Online consultations.** Are they offered, and for whom?
-11. **Typical length** of a first visit and a follow-up.
-12. **ECT, TMS and tDCS:** where each is given (clinic or which hospital), and does "DCS" on the flyer mean tDCS?
-13. **Full names** for IAPP and the Cortex advisory committee, and Dr Adnan's role at Unity Foundation.
-14. **Community work:** a short list of past camps and talks (dates and places), and photos without
-    identifiable people.
-15. **Google Maps pins** for both locations (share links), and Google Business Profile access if it exists.
-16. **Email:** keep the Gmail address, or set up one on the new domain?
+9. **Clinic photos** without patients: the entrance and signboard, the waiting area, the consultation room.
+10. **Fees.** Show them, or keep "call for fees"?
+11. **Consultation languages**, for example English, Hindi, Marathi, Urdu or Gujarati.
+12. **Online consultations.** Are they offered, and for whom?
+13. **Typical length** of a first visit and a follow-up.
+14. **ECT, TMS and tDCS:** where each is given (clinic or which hospital), and does "DCS" on the flyer mean tDCS?
+15. **Full names** for IAPP and the Cortex advisory committee, and Dr Adnan's role at Unity Foundation.
+16. **Google Maps pins** for each location (share links), and Google Business Profile access if it exists.
+17. **Email:** keep the Gmail address, or set up one on the new domain?

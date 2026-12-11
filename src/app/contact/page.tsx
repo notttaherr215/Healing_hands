@@ -5,7 +5,7 @@ import { contact, telLink, waLink } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Contact and appointments",
-  description: "Book an appointment with Dr Adnan Colombowala at Healing Hands Clinic, Mazgaon, or ACI Hospitals, Kemps Corner. Call or WhatsApp.",
+  description: "Book an appointment with Dr Adnan Colombowala at Healing Hands Clinic, Loonat Manzil, Mazgaon, Mumbai. Call or WhatsApp.",
 };
 
 export default function ContactPage() {

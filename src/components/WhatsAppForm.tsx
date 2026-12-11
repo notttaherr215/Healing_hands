@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
-import { locations, waLink } from "@/content/site";
+import { allPlaces, waLink } from "@/content/site";
 
 // Phase 1: builds a WhatsApp message on the visitor's device. Nothing is stored or sent
 // to a server. Phase 2 replaces this with a stored appointment request (Supabase).
@@ -43,9 +43,9 @@ export function WhatsAppForm() {
       </fieldset>
       <div className="row">
         <label>
-          Location
-          <select name="location" defaultValue={locations[0].name}>
-            {locations.map((l) => <option key={l.id} value={l.name}>{l.name}</option>)}
+          Where would you like to be seen?
+          <select name="location" defaultValue={allPlaces[0]}>
+            {allPlaces.map((p) => <option key={p}>{p}</option>)}
           </select>
         </label>
         <label>

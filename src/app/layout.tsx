@@ -43,7 +43,6 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     clinicLd(0, "mazgaon"),
-    clinicLd(1, "aci-kemps-corner"),
     {
       "@type": "Physician",
       name: doctor.name,
@@ -51,7 +50,7 @@ const jsonLd = {
       medicalSpecialty: "Psychiatric",
       url: `${site.url}/about/`,
       telephone: contact.phones[0],
-      worksFor: [{ "@id": `${site.url}/#mazgaon` }, { "@id": `${site.url}/#aci-kemps-corner` }],
+      worksFor: { "@id": `${site.url}/#mazgaon` },
     },
   ],
 };

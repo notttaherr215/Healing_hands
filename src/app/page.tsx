@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { HeroArt } from "@/components/Art";
-import { Affiliations, Approach, CtaBand, DoctorIntro, FaqList, Locations, ServiceCard } from "@/components/Blocks";
-import { services } from "@/content/services";
+import { Approach, CtaBand, DoctorIntro, FaqList, Locations, ServiceCard } from "@/components/Blocks";
+import { community, services } from "@/content/services";
 import { faqs } from "@/content/faqs";
-import { contact, site, waLink } from "@/content/site";
+import { contact, hospitalAttachments, site, waLink } from "@/content/site";
 
 const who = [
   { label: "Children", note: "Development, behaviour, learning", href: "/services/child-adolescent-psychiatry/" },
@@ -75,6 +75,31 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="band">
+        <div className="wrap">
+          <div className="section-head">
+            <div>
+              <p className="kicker">Beyond the clinic</p>
+              <h2>Care that reaches the community</h2>
+              <p className="lead" style={{ marginTop: 16 }}>
+                Much of Dr Adnan&apos;s work happens outside the consultation room: awareness camps, community programmes,
+                education for families and teachers, and voluntary work with trusts across south Mumbai.
+              </p>
+            </div>
+            <Link href="/community/" className="btn btn-ghost">Our community work</Link>
+          </div>
+          <div className="grid grid-even">
+            {community.map((c) => (
+              <div key={c.title} className="card"><h3>{c.title}</h3><p>{c.body}</p></div>
+            ))}
+          </div>
+          <div className="alongside">
+            <span>Working alongside</span>
+            <ul className="pills">{hospitalAttachments.map((h) => <li key={h}>{h}</li>)}</ul>
+          </div>
+        </div>
+      </section>
+
       <Approach />
 
       <section className="band">
@@ -84,16 +109,13 @@ export default function Home() {
       <section className="band mist">
         <div className="wrap">
           <p className="kicker">Where to find us</p>
-          <h2>Two places to see Dr Adnan</h2>
+          <h2>Where to see Dr Adnan</h2>
+          <p className="lead" style={{ marginBottom: 48 }}>His own clinic in Mazgaon, every evening except Sunday, and on set days at other centres.</p>
           <Locations />
         </div>
       </section>
 
       <section className="band">
-        <div className="wrap"><Affiliations /></div>
-      </section>
-
-      <section className="band mist">
         <div className="wrap grid-2">
           <div>
             <p className="kicker">Questions people ask</p>
@@ -105,7 +127,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="band statement">
+      <section className="band mist statement">
         <div className="wrap">
           <p className="kicker">Our philosophy</p>
           <h2>Every individual has the potential to grow, recover and lead a meaningful life</h2>
