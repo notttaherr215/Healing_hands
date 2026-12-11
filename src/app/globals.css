@@ -403,6 +403,16 @@ main p a:not(.btn), main .callout a:not(.btn), .pills a { color: var(--navy); te
 @media (max-width: 720px) and (prefers-reduced-motion: no-preference) {
   .mind-thoughts li, .mind-thoughts li:nth-child(-n + 4), .mind-thoughts li:nth-child(-n + 2) { animation-name: thought-pop-sm; }
 }
+/* Pause button (MotionToggle.tsx). Paused = the same still layout as reduced motion. */
+.motion-toggle {
+  position: absolute; left: 0; bottom: 0; width: 44px; height: 44px; padding: 0; border-radius: 50%;
+  border: 1px solid var(--line); background: #fff; color: var(--navy); display: grid; place-items: center;
+  cursor: pointer; opacity: .75; transition: opacity .2s ease;
+}
+.motion-toggle:hover, .motion-toggle:focus-visible { opacity: 1; }
+.motion-toggle svg { width: 15px; height: 15px; }
+@media (prefers-reduced-motion: reduce) { .motion-toggle { display: none; } }
+.motion-paused .mind-thoughts li, .motion-paused .mind-line .sparks circle, .motion-paused .cosy .steam, .motion-paused .hero-line .sprout { animation: none !important; }
 
 /* The turn: the same thoughts settle into a calm line as the section scrolls in, then the doctor. */
 .settle { list-style: none; margin: 0 auto; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; max-width: 760px; }
