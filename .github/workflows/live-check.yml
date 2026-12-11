@@ -50,3 +50,15 @@ jobs:
           loc=$(curl -sS -m 20 -o /dev/null -w '%{redirect_url}' http://healingahand.com/ 2>/dev/null || true)
           [[ "$loc" == https://* ]] && echo "OK   http redirects to https" || echo "::warning::http://healingahand.com does not redirect to https (turn on Always Use HTTPS in Cloudflare)"
           exit $fail
+      - name: Domain and email security report (information only, never fails)
+        shell: bash
+        run: |
+          d=healingahand.com
+          echo "SPF:     $(dig +short TXT $d | grep -i 'v=spf1' || echo 'none')"
+          echo "DMARC:   $(dig +short TXT _dmarc.$d | grep -i 'v=dmarc1' || echo 'none')"
+          echo "MX:      $(dig +short MX $d | tr '\n' ' ' || true)"
+          echo "CAA:     $(dig +short CAA $d | tr '\n' ' ' || true)"
+          ds=$(dig +short DS $d @1.1.1.1); echo "DNSSEC:  $([ -n "$ds" ] && echo "on (DS record published)" || echo 'off (no DS record)')"
+          echo "www:     $(curl -sS -m 15 -o /dev/null -w '%{http_code} -> %{redirect_url}' https://www.$d/ 2>&1 || true)"
+          echo "TLS:     $(curl -sS -m 15 -o /dev/null -w 'HTTP/%{http_version}' https://$d/ 2>&1 || true); TLS 1.1 accepted? $(curl -sS -m 15 --tls-max 1.1 -o /dev/null https://$d/ >/dev/null 2>&1 && echo yes || echo no)"
+          echo "HSTS:    $(curl -sS -m 15 -D - -o /dev/null https://$d/ | grep -i '^strict-transport-security' || echo none)"
