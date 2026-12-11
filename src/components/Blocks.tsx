@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { Icon } from "./Art";
 import { type Service } from "@/content/services";
 import { visitSteps } from "@/content/home";
-import { contact, doctor, hospitalAttachments, instagramUrl, locations, mailLink, mapLink, memberships, otherPlaces, photos, telLink, waLink } from "@/content/site";
+import { contact, doctor, hospitalAttachments, instagramUrl, locations, mailLink, mapLink, memberships, otherPlaces, photos, site, telLink, waLink } from "@/content/site";
 import type { Faq } from "@/content/faqs";
 import { outreach, type OutreachEvent } from "@/content/outreach";
 
@@ -15,9 +15,27 @@ export function PageHeader({ title, lead, crumbs }: { title: string; lead?: stri
         {crumbs && (
           <nav className="crumbs" aria-label="Breadcrumb">
             <Link href="/">Home</Link>
-            {crumbs.map((c) => (
-              <span key={c.href}> / <Link href={c.href}>{c.label}</Link></span>
+            {crumbs.map((c, i) => (
+              <span key={c.href}>
+                {" / "}
+                <Link href={c.href} aria-current={i === crumbs.length - 1 ? "page" : undefined}>{c.label}</Link>
+              </span>
             ))}
+            <script
+              type="application/ld+json"
+              dangerouslySetInnerHTML={{
+                __html: JSON.stringify({
+                  "@context": "https://schema.org",
+                  "@type": "BreadcrumbList",
+                  itemListElement: [{ href: "/", label: "Home" }, ...crumbs].map((c, i) => ({
+                    "@type": "ListItem",
+                    position: i + 1,
+                    name: c.label,
+                    item: `${site.url}${c.href}`,
+                  })),
+                }),
+              }}
+            />
           </nav>
         )}
         <h1>{title}</h1>
@@ -169,7 +187,7 @@ export function DoctorIntro({ full = false }: { full?: boolean }) {
   return (
     <div className="doc">
       <div className="portrait">
-        <Image src={photos.portrait.src} width={photos.portrait.width} height={photos.portrait.height} alt={photos.portrait.alt} />
+        <Image src={photos.portrait.src} width={photos.portrait.width} height={photos.portrait.height} alt={photos.portrait.alt} priority={full} />
       </div>
       <div>
         <p className="kicker">The doctor you&apos;ll see</p>
