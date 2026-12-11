@@ -54,3 +54,12 @@ To do:
   `connect-src` in `public/_headers`, and the privacy notice updated, in the same pull request.
 - [ ] **Uptime:** the live check already emails the repository owner if pages.dev goes down or loses its
   headers. Once launched, switch the healingahand.com check in `live-check.yml` from `soft` to `strict`.
+
+## 5. Keep it patched
+
+- [ ] **Next.js 16 before 31 Jan 2027.** Next.js 15 gets security releases only until then
+  ([support policy](https://nextjs.org/support-policy)). PR 23 moves the site to Next.js 16; merge it
+  after the other open PRs.
+- [ ] Dependabot skips major versions on purpose. Check the support policy page when a new Next.js
+  major comes out, and plan the move in its own pull request.
+- [ ] Renew `public/.well-known/security.txt` before its `Expires` date (30 Nov 2027).
