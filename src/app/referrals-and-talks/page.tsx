@@ -2,21 +2,22 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CtaBand, PageHeader } from "@/components/Blocks";
 import { referralSteps, schoolHelp, talkInvite, talkTopics } from "@/content/referrals";
+import { openRoles } from "@/content/hub";
 import { services } from "@/content/services";
-import { locations, waLink } from "@/content/site";
+import { locations, mailLink, waLink } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: "For doctors, schools and workplaces",
-  description: "How to refer a patient to Healing Hands Clinic, how schools can work with us, and how to invite Dr Adnan Colombowala for a mental health talk.",
+  title: "Work with us",
+  description: "Refer a patient, join the Healing Hands network as a clinician, bring us into your school, or invite us for a mental health talk.",
 };
 
 export default function ReferralsPage() {
   return (
     <>
       <PageHeader
-        title="For doctors, schools and workplaces"
-        lead="Good mental healthcare is a team effort. Here's how to refer someone, how schools can work with us, and how to invite us for a talk."
-        crumbs={[{ href: "/referrals-and-talks/", label: "Referrals and talks" }]}
+        title="Work with us"
+        lead="Good mental healthcare is a team effort. Refer a patient, join the network, or bring us into your school or workplace."
+        crumbs={[{ href: "/referrals-and-talks/", label: "Work with us" }]}
       />
 
       <section className="band" id="refer">
@@ -56,7 +57,31 @@ export default function ReferralsPage() {
         </div>
       </section>
 
-      <section className="band mist" id="schools">
+      <section className="band mist" id="join">
+        <div className="wrap grid-2">
+          <div>
+            <p className="kicker">For clinicians</p>
+            <h2>Join the Healing Hands network</h2>
+            <p className="lead">
+              We&apos;re growing, and we&apos;d like to hear from clinicians who listen first and work as a team.
+            </p>
+            <p>Send a short note about your work and how you&apos;d like to be involved: sessions at the clinic, shared care or referrals.</p>
+            <div className="btns" style={{ marginTop: 28 }}>
+              <a className="btn btn-primary" href={mailLink("Working with Healing Hands", "Name:\nRole and qualifications:\nHow I'd like to work with Healing Hands:")}>Email us</a>
+              <a className="btn btn-ghost" href={waLink("Hello, I'm a clinician and would like to work with Healing Hands.")}>WhatsApp</a>
+            </div>
+          </div>
+          <div>
+            <h3>Open to</h3>
+            {/* TODO-DOCTOR: confirm the roles you're open to. */}
+            <ul className="ticks" style={{ gridTemplateColumns: "1fr" }}>
+              {openRoles.map((r) => <li key={r}>{r}</li>)}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section className="band" id="schools">
         <div className="wrap grid-2">
           <div>
             <p className="kicker">For schools and colleges</p>
@@ -73,7 +98,7 @@ export default function ReferralsPage() {
         </div>
       </section>
 
-      <section className="band" id="talks">
+      <section className="band mist" id="talks">
         <div className="wrap grid-2">
           <div>
             <p className="kicker">Talks and awareness camps</p>

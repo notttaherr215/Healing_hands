@@ -85,3 +85,22 @@ and who supplies it". Items new in that review:
 27. **Accounts (Taher):** WhatsApp Business greeting and away message, clinic Instagram or Facebook links,
     optional hello@healingahand.com via Cloudflare Email Routing, and a lawyer's read of the privacy notice
     (DPDP Act 2023).
+
+## Added 11 Dec 2026 (Healing Hands as a hub)
+
+The site now presents Healing Hands as a growing mental health hub, with Dr Adnan as founder and lead
+psychiatrist. Nothing about the team, partners or numbers has been invented, so these need real answers:
+
+28. **Approve the hub wording:** "a mental health hub in Mazgaon", "founder and lead psychiatrist", the five
+    pillars (psychiatric care, therapy and assessment, families and carers, schools and community, doctors'
+    network), the five "how it works" steps and the four promises on the new About page.
+29. **The team, as it grows:** name, role and qualifications of anyone who works with Healing Hands
+    (psychologist, counsellor, special educator, therapist, visiting doctor), with their consent and a photo
+    if they want one. Until then the site names only Dr Adnan.
+30. **Roles he is open to** (Work with us page): clinical psychologists and counsellors, special educators,
+    speech and occupational therapists, fellow psychiatrists for shared care and visiting sessions. Add or
+    remove any, and say whether applications go to the clinic email or WhatsApp.
+31. **Partners and collaborators** he is happy to name: schools, trusts, NGOs, companies, hospitals.
+32. **ANCIAPP stage photos (now on the Community page):** the felicitation and the group photo show other
+    psychiatrists. Check they are fine with being on the site, or tell us to take them down.
+33. **Instagram:** @healing128110 is linked (Taher, 11 Dec 2026). Confirm it is the clinic's public account.

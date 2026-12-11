@@ -18,7 +18,23 @@ export default function CommunityPage() {
         crumbs={[{ href: "/community/", label: "Community" }]}
       />
 
-      <section className="band">
+      <section className="band" id="recent">
+        <div className="wrap">
+          <div className="section-head">
+            <div>
+              <p className="kicker">Events</p>
+              <h2>Talks, workshops and conferences</h2>
+              <p className="lead" style={{ marginTop: 16 }}>
+                A few recent examples. If your school, society, trust or workplace would like a talk or an awareness camp, we would be glad to hear from you.
+              </p>
+            </div>
+          </div>
+          {/* TODO-DOCTOR: add camps and community programmes as they happen (date, place, topic, partner). Photos only without identifiable patients or students. */}
+          <OutreachList />
+        </div>
+      </section>
+
+      <section className="band mist">
         <div className="wrap">
           <div className="section-head">
             <div>
@@ -31,22 +47,6 @@ export default function CommunityPage() {
               <div key={c.title} className="card"><h3>{c.title}</h3><p>{c.body}</p></div>
             ))}
           </div>
-        </div>
-      </section>
-
-      <section className="band mist" id="recent">
-        <div className="wrap">
-          <div className="section-head">
-            <div>
-              <p className="kicker">Recent outreach</p>
-              <h2>Talks, workshops and events</h2>
-              <p className="lead" style={{ marginTop: 16 }}>
-                A few recent examples. If your school, society, trust or workplace would like a talk or an awareness camp, we would be glad to hear from you.
-              </p>
-            </div>
-          </div>
-          {/* TODO-DOCTOR: add camps and community programmes as they happen (date, place, topic, partner). Photos only without identifiable patients or students. */}
-          <OutreachList />
         </div>
       </section>
 

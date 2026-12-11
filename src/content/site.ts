@@ -50,7 +50,12 @@ export const contact = {
   whatsappDisplay: "+91 99209 80723",
   // TODO: Taher to confirm which email address to show.
   email: "5352adnan@gmail.com",
+  instagram: "healing128110", // confirmed by Taher, 11 Dec 2026
 };
+
+export const instagramUrl = `https://www.instagram.com/${contact.instagram}/`;
+export const mailLink = (subject?: string, body?: string) =>
+  `mailto:${contact.email}${subject ? `?subject=${encodeURIComponent(subject)}${body ? `&body=${encodeURIComponent(body)}` : ""}` : ""}`;
 
 /** Every number, booking line first. */
 export const allPhones = [contact.booking, ...contact.otherPhones];

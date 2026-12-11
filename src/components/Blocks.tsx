@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { Icon } from "./Art";
 import { type Service } from "@/content/services";
 import { visitSteps } from "@/content/home";
-import { doctor, hospitalAttachments, locations, mapLink, memberships, otherPlaces, photos, waLink } from "@/content/site";
+import { contact, doctor, hospitalAttachments, instagramUrl, locations, mailLink, mapLink, memberships, otherPlaces, photos, telLink, waLink } from "@/content/site";
 import type { Faq } from "@/content/faqs";
 import { outreach, type OutreachEvent } from "@/content/outreach";
 
@@ -40,6 +40,40 @@ export function ServiceCard({ s }: { s: Service }) {
   );
 }
 
+/** Compact service tiles (icon and name only), for pages that just need the way in. */
+export function ServiceTiles({ items }: { items: Service[] }) {
+  return (
+    <ul className="tiles">
+      {items.map((s) => (
+        <li key={s.slug}>
+          <Link href={`/services/${s.slug}/`} className="tile">
+            <span className="icon"><Icon name={s.icon} size={26} /></span>
+            <span>{s.title}</span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Every way to reach the clinic, as quiet pill buttons. */
+export function ContactButtons({ call = true }: { call?: boolean }) {
+  return (
+    <ul className="cbtns">
+      {call && (
+        <li><a href={telLink(contact.booking)}><Icon name="phone" size={18} /><span>Call</span></a></li>
+      )}
+      <li>
+        <a href={waLink("Hello, I would like to book an appointment at Healing Hands.")}><Icon name="chat" size={18} /><span>WhatsApp</span></a>
+      </li>
+      <li><a href={mailLink("Appointment request")}><Icon name="mail" size={18} /><span>Email</span></a></li>
+      <li>
+        <a href={instagramUrl} target="_blank" rel="noopener noreferrer"><Icon name="instagram" size={18} /><span>Instagram</span></a>
+      </li>
+    </ul>
+  );
+}
+
 export function VisitSteps() {
   return (
     <ol className="vsteps">
@@ -59,7 +93,7 @@ export function Locations() {
     <div className="locs">
       {locations.map((l) => (
         <div key={l.id} className="card loc">
-          <p className="tag">Dr Adnan&apos;s clinic</p>
+          <p className="tag">Our clinic</p>
           <h3>{l.name}</h3>
           <p className="hours">{l.hours}</p>
           <address>{l.lines.map((x) => <span key={x}>{x}<br /></span>)}</address>
@@ -80,14 +114,6 @@ export function Locations() {
           </div>
         </div>
       ))}
-      <div className="card loc soon">
-        <p className="tag">Coming soon</p>
-        <h3>More places to see Dr Adnan</h3>
-        <p>Other places and timings where Dr Adnan sees patients will be listed here soon. Until then, call or WhatsApp the clinic to ask.</p>
-        <div className="btns" style={{ marginTop: "auto" }}>
-          <Link className="btn btn-ghost" href="/contact/">Ask the clinic</Link>
-        </div>
-      </div>
     </div>
   );
 }
@@ -158,7 +184,7 @@ export function DoctorIntro({ full = false }: { full?: boolean }) {
           family when you want that, and explaining every option in plain words.
         </p>
         {!full && (
-          <div className="btns"><Link href="/about/" className="btn btn-navy">About Dr Adnan</Link></div>
+          <div className="btns"><Link href="/about/dr-adnan/" className="btn btn-navy">About Dr Adnan</Link></div>
         )}
       </div>
     </div>
@@ -191,6 +217,18 @@ export function OutreachList() {
             <h3>{e.title}</h3>
             <p className="event-meta">{eventMeta(e)}</p>
             <p>{e.body}</p>
+            {e.gallery && (
+              <ul className="event-gallery">
+                {e.gallery.map((g) => (
+                  <li key={g.src}>
+                    <figure>
+                      <Image src={g.src} width={g.width} height={g.height} alt={g.alt} sizes="(min-width: 760px) 240px, 50vw" />
+                      {g.caption && <figcaption>{g.caption}</figcaption>}
+                    </figure>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
         </li>
       ))}
@@ -198,24 +236,24 @@ export function OutreachList() {
   );
 }
 
-/** Compact strip of the same events for the home page. */
-export function OutreachStrip() {
+/** Events as photo cards, for the home page. */
+export function OutreachCards() {
   return (
-    <div className="recent">
-      <p className="recent-label">Recently</p>
-      <ul className="recent-list">
-        {outreach.map((e) => (
-          <li key={e.id}>
-            <Link href={`/community/#${e.id}`} className="recent-item">
-              <span className="recent-thumb"><EventMedia e={{ ...e, iconNote: undefined }} sizes="96px" /></span>
-              <span className="recent-text">
-                <span className="recent-kind">{e.kind}</span>
-                <strong>{e.title}</strong>
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </div>
+    <ul className="ecards">
+      {outreach.map((e) => (
+        <li key={e.id}>
+          <Link href={`/community/#${e.id}`} className="ecard">
+            <span className={e.photo ? "ecard-media" : "ecard-media is-icon"}>
+              <EventMedia e={{ ...e, iconNote: undefined }} sizes="(min-width: 900px) 360px, 100vw" />
+            </span>
+            <span className="ecard-text">
+              <span className="tag">{e.kind}</span>
+              <strong>{e.title}</strong>
+              <span className="event-meta">{e.when ?? e.where}</span>
+            </span>
+          </Link>
+        </li>
+      ))}
+    </ul>
   );
 }

@@ -1,10 +1,10 @@
 import Link from "next/link";
 import Image from "next/image";
-import { CtaBand, FaqList, Locations, OutreachStrip, ServiceCard, VisitSteps } from "@/components/Blocks";
-import { CosyCorner, FlowLine, MindLine } from "@/components/Art";
+import { CtaBand, Locations, OutreachCards, ServiceTiles, VisitSteps } from "@/components/Blocks";
+import { CosyCorner, FlowLine, Icon, MindLine } from "@/components/Art";
 import { services } from "@/content/services";
-import { faqs } from "@/content/faqs";
-import { mindThoughts, safePoints, settleWords, thoughts } from "@/content/home";
+import { mindThoughts, safePoints, settleWords } from "@/content/home";
+import { pillars } from "@/content/hub";
 import { contact, doctor, photos, waLink } from "@/content/site";
 
 export default function Home() {
@@ -12,7 +12,7 @@ export default function Home() {
     <>
       <section className="mind-hero">
         <div className="wrap">
-          <p className="kicker">Healing Hands Clinic, Mazgaon</p>
+          <p className="kicker">Healing Hands, Mazgaon, Mumbai</p>
           <h1>The thoughts you never say out loud.</h1>
           <div className="mind-stage">
             <div className="mind-art"><MindLine /></div>
@@ -47,18 +47,17 @@ export default function Home() {
             </figure>
             <div>
               <p className="kicker">Say them here</p>
-              <h2>Meet Dr Adnan, and a quiet room to talk in</h2>
-              <p className="quals">{doctor.qualsShort}</p>
+              <h2>One place for your mind</h2>
               <p className="lead">
-                {doctor.name} is a psychiatrist for children, teenagers and adults, at his own small clinic on Matharpakdi Road in Mazgaon.
+                Healing Hands is a mental health hub in Mazgaon: psychiatry, therapy and assessment, family guidance and community
+                programmes, under one roof.
               </p>
               <p>
-                He listens first. He explains what&apos;s going on in plain words, doesn&apos;t rush you, and works out a plan with you, not
-                for you. The door stays closed, and what you share is confidential.
+                Founded and led by psychiatrist {doctor.name}. Every plan starts with listening, and is made with you, not for you.
               </p>
               <div className="btns">
-                <Link href="/about/" className="btn btn-navy">Meet Dr Adnan</Link>
-                <Link href="/your-visit/" className="btn btn-ghost">What a first visit is like</Link>
+                <Link href="/about/" className="btn btn-navy">How Healing Hands works</Link>
+                <Link href="/about/dr-adnan/" className="btn btn-ghost">Meet Dr Adnan</Link>
               </div>
             </div>
           </div>
@@ -67,15 +66,15 @@ export default function Home() {
 
       <section className="band mist reveal">
         <div className="wrap">
-          <p className="kicker">Find your starting point</p>
-          <h2>Sound like you, or someone you love?</h2>
-          <p className="lead">Each of these opens a short, plain-language guide, so you can read a little before you decide anything.</p>
-          <ul className="thoughts">
-            {thoughts.map((t) => (
-              <li key={t.text}>
-                <Link href={t.href} className="thought">
-                  <span className="thought-text">{t.text}</span>
-                  <span className="thought-label">{t.label}</span>
+          <p className="kicker">What we do</p>
+          <h2>Five ways in</h2>
+          <ul className="pillars">
+            {pillars.map((p) => (
+              <li key={p.title}>
+                <Link href={p.href} className="pillar">
+                  <span className="icon"><Icon name={p.icon} size={26} /></span>
+                  <strong>{p.title}</strong>
+                  <span>{p.body}</span>
                 </Link>
               </li>
             ))}
@@ -89,9 +88,7 @@ export default function Home() {
             <div>
               <p className="kicker">The clinic</p>
               <h2>A quiet, private place to talk</h2>
-              <p className="lead">
-                Healing Hands is a small clinic on Matharpakdi Road in Mazgaon. It&apos;s calm, it&apos;s private, and nobody will rush you.
-              </p>
+              <p className="lead">Calm, private, and nobody will rush you.</p>
             </div>
             <div className="safe-art"><CosyCorner /></div>
           </div>
@@ -110,14 +107,17 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="band mist visit reveal">
-        <FlowLine />
+      <section className="band mist reveal">
         <div className="wrap">
-          <p className="kicker">Your first visit</p>
-          <h2>What happens when you come in</h2>
-          <p className="lead">Here&apos;s what to expect, so there are no surprises. There&apos;s no pressure to decide anything on the day.</p>
-          <VisitSteps />
-          <p className="visit-more"><Link href="/your-visit/">More about your visit, timings and what to bring</Link></p>
+          <div className="section-head">
+            <div>
+              <p className="kicker">Beyond the clinic</p>
+              <h2>Out in the community</h2>
+              <p className="lead" style={{ marginTop: 16 }}>Conferences, school workshops and evenings with fellow doctors.</p>
+            </div>
+            <Link href="/community/" className="btn btn-ghost">All events</Link>
+          </div>
+          <OutreachCards />
         </div>
       </section>
 
@@ -126,28 +126,21 @@ export default function Home() {
           <div className="section-head">
             <div>
               <p className="kicker">How we can help</p>
-              <h2>Care for every age, from first words to later life</h2>
+              <h2>Care for every age</h2>
             </div>
             <Link href="/services/" className="btn btn-ghost">All services</Link>
           </div>
-          <div className="grid svc">{services.map((s) => <ServiceCard key={s.slug} s={s} />)}</div>
+          <ServiceTiles items={services} />
         </div>
       </section>
 
-      <section className="band mist reveal">
+      <section className="band mist visit reveal">
+        <FlowLine />
         <div className="wrap">
-          <div className="section-head">
-            <div>
-              <p className="kicker">Beyond the clinic</p>
-              <h2>Out in the community, too</h2>
-              <p className="lead" style={{ marginTop: 16 }}>
-                Talks in schools, awareness camps, and time given to local trusts across south Mumbai. Mental health is easier to talk
-                about when it&apos;s talked about everywhere.
-              </p>
-            </div>
-            <Link href="/community/" className="btn btn-ghost">Community work</Link>
-          </div>
-          <OutreachStrip />
+          <p className="kicker">Your first visit</p>
+          <h2>What happens when you come in</h2>
+          <VisitSteps />
+          <p className="visit-more"><Link href="/your-visit/">Timings, directions and what to bring</Link></p>
         </div>
       </section>
 
@@ -155,20 +148,7 @@ export default function Home() {
         <div className="wrap">
           <p className="kicker">Where to find us</p>
           <h2>Come and see us</h2>
-          <p className="lead" style={{ marginBottom: 48 }}>At the clinic in Mazgaon every evening except Sunday, and on set days at other centres.</p>
-          <Locations />
-        </div>
-      </section>
-
-      <section className="band mist reveal">
-        <div className="wrap grid-2">
-          <div>
-            <p className="kicker">Questions people ask</p>
-            <h2>Before your first visit</h2>
-            <p className="lead">It&apos;s normal to feel unsure about seeing a psychiatrist. These might help.</p>
-            <Link href="/faqs/" className="btn btn-navy">All questions</Link>
-          </div>
-          <FaqList items={faqs.slice(0, 5)} />
+          <div style={{ marginTop: 40 }}><Locations /></div>
         </div>
       </section>
 

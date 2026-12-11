@@ -219,3 +219,10 @@ For psychiatric consultations, child and adolescent mental health assessments an
   venue and purpose.
 - **Services flyer** (photo): matches the service list above. It describes Dr Adnan as "Psychiatrist and
   Therapist" and lists phones 73875 52533 and 90679 80717.
+
+## Hub positioning (Taher, 11 Dec 2026)
+
+Healing Hands is presented as a growing mental health hub, not a one-doctor clinic: Dr Adnan Colombowala is
+founder and lead psychiatrist; other clinicians and doctors can work with it (Work with us page). Hub copy
+(pillars, how it works, promises, open roles) lives in `src/content/hub.ts`. Never invent team members,
+partners or figures; add them only when the clinic supplies them.
