@@ -47,9 +47,11 @@ facts only he can give.
 
 ## 3. Launch (one pull request)
 
-- [ ] Set `launched: true` in `src/content/site.ts`. This removes `noindex` and lets `robots.txt`
-  allow crawling. The pages.dev copies stay noindexed through `public/_headers`.
-- [ ] In `live-check.yml`, switch the healingahand.com check from `soft` to `strict`.
+- [x] Set `launched: true` in `src/content/site.ts` (12 Dec 2026, on Taher's go; Dr Adnan reviews after
+  launch). This removes `noindex` and lets `robots.txt` allow crawling. The pages.dev copies stay
+  noindexed through `public/_headers`.
+- [x] In `live-check.yml`, the healingahand.com check is `strict`, and it now also checks the domain is
+  indexable and robots.txt lists the sitemap.
 - [ ] Merge, then confirm on the live site that `robots.txt` allows crawling and pages no longer carry
   `noindex`.
 

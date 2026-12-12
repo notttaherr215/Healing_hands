@@ -11,7 +11,7 @@ export const site = {
   url: "https://healingahand.com", // bought on Cloudflare, 11 Dec 2026
   // Soft launch: while false, search engines are asked not to index the site (robots.txt and
   // a noindex tag). Set to true once Dr Adnan has approved the copy.
-  launched: false,
+  launched: true, // launched 12 Dec 2026 on Taher's go; Dr Adnan reviews the copy after launch
   // Page titles and the default description lead with the hub, not one doctor.
   title: "Healing Hands | Mental health hub in Mazgaon, Mumbai",
   description:

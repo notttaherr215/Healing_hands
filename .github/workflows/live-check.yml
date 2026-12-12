@@ -1,6 +1,6 @@
 # Live check: every 6 hours, confirm the live site is up and still sends its security headers.
-# A failed run emails the repository owner. The custom domain is checked softly (a warning, not a
-# failure) until it is connected and the site is launched; the pages.dev address must always pass.
+# A failed run emails the repository owner. Since launch (12 Dec 2026) healingahand.com must pass too,
+# must be indexable, and the pages.dev copies must stay noindexed.
 name: Live check
 
 on:
@@ -45,7 +45,12 @@ jobs:
           # pages.dev copies must stay out of search engines.
           curl -sS -m 20 -D - -o /dev/null https://healing-hands-2qu.pages.dev/ | grep -qi '^x-robots-tag: *noindex' \
             && echo "OK   pages.dev is noindex" || { echo "::error::pages.dev is missing X-Robots-Tag: noindex"; fail=1; }
-          check https://healingahand.com/ soft
+          check https://healingahand.com/ strict
+          # Launched: the real domain must be indexable and point crawlers at the sitemap.
+          curl -sS -m 20 -D - -o /dev/null https://healingahand.com/ | grep -qi '^x-robots-tag: *noindex' \
+            && { echo "::error::healingahand.com sends X-Robots-Tag: noindex"; fail=1; } || echo "OK   healingahand.com is indexable"
+          curl -sS -m 20 https://healingahand.com/robots.txt | grep -qi '^sitemap: https://healingahand.com/sitemap.xml' \
+            && echo "OK   robots.txt allows crawling and lists the sitemap" || { echo "::error::robots.txt does not list the sitemap (still disallowing?)"; fail=1; }
           # Plain http must redirect to https on the custom domain.
           loc=$(curl -sS -m 20 -o /dev/null -w '%{redirect_url}' http://healingahand.com/ 2>/dev/null || true)
           [[ "$loc" == https://* ]] && echo "OK   http redirects to https" || echo "::warning::http://healingahand.com does not redirect to https (turn on Always Use HTTPS in Cloudflare)"
