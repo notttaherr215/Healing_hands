@@ -51,6 +51,9 @@ jobs:
             && { echo "::error::healingahand.com sends X-Robots-Tag: noindex"; fail=1; } || echo "OK   healingahand.com is indexable"
           curl -sS -m 20 https://healingahand.com/robots.txt | grep -qi '^sitemap: https://healingahand.com/sitemap.xml' \
             && echo "OK   robots.txt allows crawling and lists the sitemap" || { echo "::error::robots.txt does not list the sitemap (still disallowing?)"; fail=1; }
+          # The sitemap itself must load and list pages.
+          n=$(curl -sS -m 20 https://healingahand.com/sitemap.xml | grep -c '<loc>' || true)
+          [ "${n:-0}" -gt 0 ] && echo "OK   sitemap.xml loads ($n URLs)" || { echo "::error::sitemap.xml missing or empty"; fail=1; }
           # Plain http must redirect to https on the custom domain.
           loc=$(curl -sS -m 20 -o /dev/null -w '%{redirect_url}' http://healingahand.com/ 2>/dev/null || true)
           [[ "$loc" == https://* ]] && echo "OK   http redirects to https" || echo "::warning::http://healingahand.com does not redirect to https (turn on Always Use HTTPS in Cloudflare)"
@@ -64,6 +67,7 @@ jobs:
           echo "MX:      $(dig +short MX $d | tr '\n' ' ' || true)"
           # Cloudflare Email Routing's DKIM key (selector cf2024-1).
           echo "DKIM:    $(dig +short TXT cf2024-1._domainkey.$d | grep -qi 'v=DKIM1' && echo 'cf2024-1 published' || echo 'cf2024-1 missing')"
+          echo "Google:  $(dig +short TXT $d | grep -i 'google-site-verification' >/dev/null && echo 'site-verification TXT found' || echo 'no google-site-verification TXT (fine if Search Console used another method)')"
           echo "CAA:     $(dig +short CAA $d | tr '\n' ' ' || true)"
           ds=$(dig +short DS $d @1.1.1.1); echo "DNSSEC:  $([ -n "$ds" ] && echo "on (DS record published)" || echo 'off (no DS record)')"
           echo "www:     $(curl -sS -m 15 -o /dev/null -w '%{http_code} -> %{redirect_url}' https://www.$d/ 2>&1 || true)"
