@@ -609,3 +609,10 @@ main p a:not(.btn), main .callout a:not(.btn), .pills a { color: var(--navy); te
 .findus { margin-top: clamp(40px, 5vw, 64px); padding-top: 28px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px; }
 .findus p { margin: 0; color: var(--soft); max-width: 46em; }
 .findus b { color: var(--ink); }
+
+/* Dr Adnan's own words: his story's closing line, and his vision quoted on About */
+.story-close { font-family: var(--font-display), sans-serif; font-size: clamp(20px, 2vw, 24px); line-height: 1.35; color: var(--navy); margin-top: 28px; }
+.vision { margin: 24px 0 28px; padding: 4px 0 4px 22px; border-left: 3px solid var(--lime); }
+.vision p { font-family: var(--font-display), sans-serif; font-size: clamp(18px, 1.7vw, 21px); line-height: 1.45; color: var(--ink); margin: 0 0 12px; }
+.vision footer { color: var(--soft); font-size: 15px; }
+@media (min-width: 900px) { .story .grid-2 > div:first-child { position: sticky; top: 100px; align-self: start; } }

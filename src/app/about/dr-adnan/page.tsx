@@ -62,7 +62,7 @@ export default function About() {
       </section>
 
       {hasStory && (
-        <section className="band mist story">
+        <section className="band mist story" id="story">
           <div className="wrap grid-2">
             <div>
               <p className="kicker">In his own words</p>
@@ -70,6 +70,8 @@ export default function About() {
             </div>
             <div>
               {doctor.story.map((p) => <p key={p}>{p}</p>)}
+              <p className="story-close">{doctor.closing}</p>
+              <p className="note">{doctor.name}, founder</p>
             </div>
           </div>
         </section>
@@ -110,44 +112,17 @@ export default function About() {
       <section className={band(false)}>
         <div className="wrap grid-2">
           <div>
-            <p className="kicker">What he believes</p>
-            <h2>Psychiatry is more than a diagnosis and a prescription</h2>
+            <p className="kicker">Looking ahead, in his words</p>
+            <h2>Where Healing Hands is going</h2>
           </div>
           <div>
-            <p>
-              It starts with listening: to what has been happening, to your circumstances, and to what you want to change. Then
-              staying with you over time, rather than handing over a prescription and moving on.
-            </p>
-            <p>
-              With children, he believes the earlier a difficulty is spotted, the more can be done about it, and that parents are the
-              most important part of any plan.
-            </p>
-            <p style={{ margin: 0 }}>
-              Above all, he wants the clinic to be somewhere you can say what&apos;s really going on without feeling judged.
-            </p>
+            {doctor.vision.map((p) => <p key={p}>{p}</p>)}
+            <p className="lead" style={{ margin: 0 }}>{doctor.belief}</p>
           </div>
         </div>
       </section>
 
       <section className={band(true)}>
-        <div className="wrap grid-2">
-          <div>
-            <p className="kicker">Looking ahead</p>
-            <h2>Where Healing Hands is going</h2>
-          </div>
-          <div>
-            <p>
-              In time, Dr Adnan hopes to grow Healing Hands into a place where children with developmental needs, and their families,
-              can find assessment, early help and therapy under one roof, closer to home and easier to reach.
-            </p>
-            <p className="lead" style={{ margin: 0 }}>
-              Everyone deserves to be understood. Every child deserves the chance to find their own way.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section className={band(false)}>
         <div className="wrap"><Affiliations /></div>
       </section>
 

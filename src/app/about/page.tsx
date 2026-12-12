@@ -98,8 +98,20 @@ export default function AboutHub() {
           <div>
             <p className="kicker">Growing</p>
             <h2>A hub built to grow</h2>
+            <blockquote className="vision">
+              <p>
+                &ldquo;I aspire to develop it into a comprehensive mental health and developmental care initiative, with a special focus
+                on children with neurodevelopmental disorders, early intervention, rehabilitation, parental support and inclusive
+                development.&rdquo;
+              </p>
+              <p>
+                &ldquo;{doctor.vision[1]}&rdquo;
+              </p>
+              <footer>{doctor.name}, founder. <Link href="/about/dr-adnan/#story">Why he started Healing Hands</Link></footer>
+            </blockquote>
             <p className="lead">
-              Healing Hands is opening its doors to clinicians who share its way of working, so more people can get the right care in one place.
+              To get there, Healing Hands is opening its doors to clinicians who share its way of working, so more people can get the
+              right care in one place.
             </p>
             <div className="btns">
               <Link href="/referrals-and-talks/#join" className="btn btn-primary">Work with us</Link>
