@@ -71,6 +71,21 @@ export const contact = {
   instagram: "healing128110", // confirmed by Taher, 11 Dec 2026
 };
 
+/**
+ * Public listings for the clinic and Dr Adnan (Google, Justdial, Practo, Bing). Paste each URL once the
+ * listing is claimed and verified (docs/LISTINGS-PACK.md). Filled URLs go into the structured data
+ * (sameAs), which helps search engines tie the listings to this site and tell us apart from other
+ * clinics called "Healing Hands". Nothing here shows reviews or ratings on the site (NMC, Oct 2026).
+ */
+export const listings: { name: string; url: string | null }[] = [
+  { name: "Google Business Profile, Healing Hands Clinic", url: null },
+  { name: "Justdial, Healing Hands Clinic", url: null },
+  { name: "Justdial, Dr Adnan Colombowala", url: null },
+  { name: "Practo, Dr Adnan Colombowala", url: null },
+  { name: "Bing Places, Healing Hands Clinic", url: null },
+];
+export const listingUrls = listings.map((l) => l.url).filter((u): u is string => Boolean(u));
+
 export const instagramUrl = `https://www.instagram.com/${contact.instagram}/`;
 export const mailLink = (subject?: string, body?: string) =>
   `mailto:${contact.email}${subject ? `?subject=${encodeURIComponent(subject)}${body ? `&body=${encodeURIComponent(body)}` : ""}` : ""}`;
@@ -195,5 +210,8 @@ export const waLink = (text?: string) =>
 
 export const mapLink = (q: string) =>
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+
+/** The local phrase used in page titles and descriptions, so searches like "child psychiatrist Mazgaon" match. */
+export const placePhrase = "Mazgaon, Mumbai";
 
 export const telLink = (display: string) => `tel:${display.replace(/[^+\d]/g, "")}`;

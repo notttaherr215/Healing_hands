@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { CtaBand, PageHeader } from "@/components/Blocks";
 import { conditionBySlug, conditions } from "@/content/conditions";
 import { serviceBySlug } from "@/content/services";
-import { helplines } from "@/content/site";
+import { helplines, placePhrase, site } from "@/content/site";
 
 export function generateStaticParams() {
   return conditions.map((c) => ({ slug: c.slug }));
@@ -13,7 +13,8 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const c = conditionBySlug(slug);
-  return c ? { title: c.name, description: c.summary } : {};
+  // "in Mazgaon, Mumbai" in the title is plain fact, not a claim: it helps local searches find the guide.
+  return c ? { title: `${c.name}: help in ${placePhrase}`, description: c.summary } : {};
 }
 
 export default async function ConditionPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -68,6 +69,22 @@ export default async function ConditionPage({ params }: { params: Promise<{ slug
         </div>
       </section>
       <CtaBand />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "MedicalWebPage",
+            name: c.name,
+            url: `${site.url}/conditions/${c.slug}/`,
+            description: c.summary,
+            inLanguage: "en-IN",
+            about: { "@type": "MedicalCondition", name: c.name, signOrSymptom: c.signs.map((s) => ({ "@type": "MedicalSignOrSymptom", name: s })) },
+            audience: { "@type": "PeopleAudience", geographicArea: { "@type": "City", name: "Mumbai" } },
+            publisher: { "@id": `${site.url}/#mazgaon` },
+          }),
+        }}
+      />
     </>
   );
 }

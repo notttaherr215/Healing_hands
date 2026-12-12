@@ -5,7 +5,9 @@ import { CrisisStrip, Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Reveal } from "@/components/Reveal";
 import { MobileBookBar } from "@/components/MobileBookBar";
-import { contact, doctor, instagramUrl, locations, site } from "@/content/site";
+import { contact, doctor, instagramUrl, listingUrls, locations, site } from "@/content/site";
+import { conditions } from "@/content/conditions";
+import { services } from "@/content/services";
 
 // Fonts are self-hosted from src/app/fonts (latin subset, variable weight; SIL OFL 1.1), so the
 // build never has to reach Google Fonts. Fetching them at build time failed intermittently in CI.
@@ -43,7 +45,8 @@ const clinicLd = (i: number, id: string) => {
       addressCountry: "IN",
     },
     openingHoursSpecification: { "@type": "OpeningHoursSpecification", dayOfWeek: l.hoursSchema.days, opens: l.hoursSchema.opens, closes: l.hoursSchema.closes },
-    sameAs: [instagramUrl],
+    sameAs: [instagramUrl, ...listingUrls],
+    availableService: services.map((s) => ({ "@type": "MedicalTherapy", name: s.title, url: `${site.url}/services/${s.slug}/` })),
   };
 };
 
@@ -60,6 +63,8 @@ const jsonLd = {
       url: `${site.url}/about/dr-adnan/`,
       telephone: contact.booking,
       worksFor: { "@id": `${site.url}/#mazgaon` },
+      knowsAbout: conditions.map((c) => c.name),
+      alumniOf: ["BIMS Belagavi", "Nair Hospital, Mumbai"],
     },
   ],
 };

@@ -54,12 +54,12 @@ Dr Adnan at that address later if he wants one. Mention Dongri on the Mazgaon li
 
 ### Reviews: the NMC rules
 
-- **Never ask patients for reviews**, offer anything for one, or post reviews on the website. NMC bars
-  testimonials and solicited reviews.
-- **Reviews that arrive anyway:** reply briefly and never confirm the person is a patient, never mention
-  their condition or treatment (confidentiality, Mental Healthcare Act 2017). A safe reply:
-  "Thank you for taking the time to write. We can't discuss anyone's care here; if there's something we
-  can help with, please call the clinic on +91 99209 80723."
+NMC's 6 Oct 2026 guideline says a doctor "shall not request or share patient testimonials,
+recommendations, endorsements or reviews". So never ask patients for reviews (no link, QR code, card or
+WhatsApp message), never offer anything for one, and never show reviews on the site. Reply to reviews
+that arrive without confirming anyone is a patient. The full allowed / not allowed table and reply
+templates are in `docs/LISTINGS-PACK.md`.
+
 - **Q&A:** answer factual questions (timings, parking, languages) only.
 
 ## 2. Google Search Console (after launch, 10 minutes)
