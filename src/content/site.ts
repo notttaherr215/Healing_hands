@@ -27,11 +27,24 @@ export const doctor = {
   // Registration number: not shown on the site (Taher's decision, 11 Dec 2026). It must still appear on
   // prescriptions, certificates and receipts.
   /**
-   * Dr Adnan's own story for the About page, in first person, 120 to 200 words, one paragraph per item.
-   * The section stays hidden until this has text. Never write it for him.
-   * TODO-DOCTOR: questions to prompt it are in docs/RESOURCES-NEEDED.md (item 8a).
+   * Dr Adnan's own story, "Why I started Healing Hands", in his words (sent by Taher, 12 Dec 2026).
+   * Shown on his profile. Edit only with his OK; never rewrite it in our voice.
    */
-  story: [] as string[],
+  story: [
+    "I started Healing Hands with a simple yet meaningful vision: to make quality mental healthcare accessible, compassionate and comprehensive.",
+    "As a psychiatrist, my clinical experiences have helped me understand that mental health challenges affect not just individuals but entire families. This is particularly evident in children with neurodevelopmental disorders, adolescents experiencing emotional difficulties, individuals struggling with addiction, and older adults facing the challenges of ageing.",
+    "I realised that treatment should go beyond prescribing medication. Every individual deserves to be understood, supported and empowered to achieve their fullest potential.",
+    "Healing Hands was established to create a space where people feel heard, families feel supported, and mental health is approached with dignity, empathy and scientific understanding.",
+    "My growing interest in Child and Adolescent Psychiatry has further strengthened this vision. I believe that early identification, timely intervention, parental guidance and community awareness can significantly change the developmental trajectory of a child.",
+  ] as string[],
+  /** His long-term vision for Healing Hands, in his words (same message). Used on his profile and the About page. */
+  vision: [
+    "My long-term vision for Healing Hands is to build more than a psychiatric practice. I aspire to develop it into a comprehensive mental health and developmental care initiative, with a special focus on children with neurodevelopmental disorders, early intervention, rehabilitation, parental support and inclusive development.",
+    "I envision Healing Hands eventually growing into a charitable trust that can extend these services to children and families who may not otherwise have access to them.",
+  ],
+  /** His closing lines. */
+  belief: "At Healing Hands, we believe that every individual deserves an opportunity to heal, grow and live with dignity.",
+  closing: "Healing is not just about treating an illness. It is about helping people rediscover their potential.",
 };
 
 // Photos supplied by the family (Dec 2026). Optimised copies live in public/images/;

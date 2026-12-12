@@ -226,3 +226,38 @@ Healing Hands is presented as a growing mental health hub, not a one-doctor clin
 founder and lead psychiatrist; other clinicians and doctors can work with it (Work with us page). Hub copy
 (pillars, how it works, promises, open roles) lives in `src/content/hub.ts`. Never invent team members,
 partners or figures; add them only when the clinic supplies them.
+
+## Why I started Healing Hands (Dr Adnan, received 12 Dec 2026)
+
+Dr Adnan's own words, sent by Taher. On the site in `src/content/site.ts` (`doctor.story`, `doctor.vision`,
+`doctor.belief`, `doctor.closing`). Edit only with his OK.
+
+I started Healing Hands with a simple yet meaningful vision: to make quality mental healthcare accessible,
+compassionate and comprehensive.
+
+As a psychiatrist, my clinical experiences have helped me understand that mental health challenges affect not
+just individuals but entire families. This is particularly evident in children with neurodevelopmental
+disorders, adolescents experiencing emotional difficulties, individuals struggling with addiction, and older
+adults facing the challenges of ageing.
+
+I realised that treatment should go beyond prescribing medication. Every individual deserves to be
+understood, supported and empowered to achieve their fullest potential.
+
+Healing Hands was established to create a space where people feel heard, families feel supported, and mental
+health is approached with dignity, empathy and scientific understanding.
+
+My growing interest in Child and Adolescent Psychiatry has further strengthened this vision. I believe that
+early identification, timely intervention, parental guidance and community awareness can significantly change
+the developmental trajectory of a child.
+
+My long-term vision for Healing Hands is to build more than a psychiatric practice. I aspire to develop it
+into a comprehensive mental health and developmental care initiative, with a special focus on children with
+neurodevelopmental disorders, early intervention, rehabilitation, parental support and inclusive development.
+
+I envision Healing Hands eventually growing into a charitable trust that can extend these services to
+children and families who may not otherwise have access to them.
+
+At Healing Hands, we believe that every individual deserves an opportunity to heal, grow and live with dignity.
+
+Healing is not just about treating an illness. It is about helping people rediscover their potential.
+

@@ -28,7 +28,8 @@ Everything else is built. The items under "Needed before launch" block going liv
    - **Meet and greet for fellow doctors:** the date, venue and what it was for.
    - **The photo of Dr Adnan with an older gentleman:** who is he, and may we use it? It is kept aside until then.
 
-8a. **Dr Adnan's own story** for the About page, 120 to 200 words, first person. Questions to prompt it:
+8a. **Received 12 Dec 2026:** "Why I started Healing Hands" and his vision, now on his profile and the About page
+   (`doctor.story`, `doctor.vision` in site.ts). Kept for reference, the questions that prompted it:
    - What first made you want to be a psychiatrist? Was there a moment, a person or a book?
    - Why children and teenagers in particular?
    - Why open your own clinic, and why in Mazgaon?
