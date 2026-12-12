@@ -635,3 +635,15 @@ main p a:not(.btn), main .callout a:not(.btn), .pills a { color: var(--navy); te
 .event-nav a:hover { text-decoration: underline; text-decoration-color: var(--lime); }
 .event h3 a { color: inherit; text-decoration: none; }
 .event h3 a:hover { text-decoration: underline; text-decoration-color: var(--lime); }
+
+/* Hindi and Urdu summary pages. The brand fonts have no Devanagari or Arabic letters, so these use
+   system fonts that do (Noto on Android, the platform's own on iOS and Windows). */
+.lang-hi { font-family: "Noto Sans Devanagari", "Nirmala UI", "Mangal", var(--font-body), sans-serif; }
+.lang-hi h1, .lang-hi h2 { font-family: "Noto Sans Devanagari", "Nirmala UI", "Mangal", var(--font-display), sans-serif; line-height: 1.3; }
+.lang-ur { font-family: "Noto Nastaliq Urdu", "Noto Naskh Arabic", "Urdu Typesetting", "Segoe UI", var(--font-body), sans-serif; line-height: 2; }
+.lang-ur h1, .lang-ur h2 { font-family: "Noto Naskh Arabic", "Segoe UI", var(--font-display), sans-serif; line-height: 1.6; }
+.lang-ur .ticks li { padding-left: 0; padding-right: 34px; }
+.lang-ur .ticks li::before { left: auto; right: 0; }
+.lang-ur .callout { border-left: 0; border-right: 4px solid var(--lime); }
+.langlinks a { margin-inline-end: 14px; }
+.langpage .phead .lead { margin-bottom: 28px; }
