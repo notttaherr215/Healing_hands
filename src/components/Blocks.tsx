@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { Icon } from "./Art";
 import { type Service } from "@/content/services";
 import { visitSteps } from "@/content/home";
-import { contact, doctor, hospitalAttachments, instagramUrl, locations, mailLink, mapLink, memberships, otherPlaces, photos, site, telLink, waLink } from "@/content/site";
+import { contact, doctor, hospitalAttachments, instagramUrl, locations, mailLink, mapLink, memberships, otherPlaces, photos, shownVisitFacts, site, telLink, waLink } from "@/content/site";
 import type { Faq } from "@/content/faqs";
 import { outreach, type OutreachEvent } from "@/content/outreach";
 
@@ -151,6 +151,18 @@ export function Affiliations() {
   );
 }
 
+/** Visit length, online and languages: only the facts Dr Adnan has confirmed. Renders nothing until then. */
+export function VisitFacts() {
+  if (shownVisitFacts.length === 0) return null;
+  return (
+    <dl className="facts">
+      {shownVisitFacts.map((f) => (
+        <div key={f.label}><dt>{f.label}</dt><dd>{f.value}</dd></div>
+      ))}
+    </dl>
+  );
+}
+
 export function FaqList({ items }: { items: Faq[] }) {
   return (
     <div className="faq">
@@ -191,7 +203,8 @@ export function DoctorIntro({ full = false }: { full?: boolean }) {
       </div>
       <div>
         <p className="kicker">The doctor you&apos;ll see</p>
-        <h2>{doctor.name}</h2>
+        {/* On his own profile the page title already names him, so this heading says what he does. */}
+        <h2>{full ? "A psychiatrist for every age" : doctor.name}</h2>
         <p className="quals">{doctor.qualsShort}</p>
         <p>
           Dr Adnan trained in psychiatry in Belagavi and Mumbai, then did a fellowship in child and adolescent psychiatry at Nair
@@ -254,15 +267,19 @@ export function OutreachList() {
   );
 }
 
-/** Events as photo cards, for the home page. */
+/**
+ * Events as photo cards, for the home page. Only events with a photo get a card; the last tile invites
+ * schools and groups in, so the row never shows an empty placeholder (Dec 2026 audit).
+ */
 export function OutreachCards() {
+  const withPhotos = outreach.filter((e) => e.photo);
   return (
     <ul className="ecards">
-      {outreach.map((e) => (
+      {withPhotos.map((e) => (
         <li key={e.id}>
           <Link href={`/community/#${e.id}`} className="ecard">
-            <span className={e.photo ? "ecard-media" : "ecard-media is-icon"}>
-              <EventMedia e={{ ...e, iconNote: undefined }} sizes="(min-width: 900px) 360px, 100vw" />
+            <span className="ecard-media">
+              <EventMedia e={e} sizes="(min-width: 900px) 360px, 100vw" />
             </span>
             <span className="ecard-text">
               <span className="tag">{e.kind}</span>
@@ -272,6 +289,16 @@ export function OutreachCards() {
           </Link>
         </li>
       ))}
+      <li>
+        <Link href="/referrals-and-talks/#talks" className="ecard ecard-invite">
+          <span className="ecard-text">
+            <span className="tag">For schools, workplaces and societies</span>
+            <strong>Bring a talk or workshop to your people</strong>
+            <span>Exam stress, screens and teens, sleep and burnout, caring for older relatives. Tell us who it&apos;s for.</span>
+            <span className="ecard-go">Invite us</span>
+          </span>
+        </Link>
+      </li>
     </ul>
   );
 }

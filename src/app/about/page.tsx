@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Affiliations, CtaBand, PageHeader } from "@/components/Blocks";
+import { CtaBand, PageHeader } from "@/components/Blocks";
 import { Icon } from "@/components/Art";
 import { howItWorks, openRoles, pillars, principles } from "@/content/hub";
-import { doctor, photos } from "@/content/site";
+import { doctor, hospitalAttachments, photos } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "About Healing Hands",
@@ -70,6 +70,10 @@ export default function AboutHub() {
               Dr Adnan founded Healing Hands to be more than one doctor&apos;s practice. He leads clinical care, sets how the hub works,
               and builds its links with schools, hospitals, trusts and fellow doctors.
             </p>
+            <p>
+              Attached to {hospitalAttachments.length} Mumbai hospitals and trusts, and a member of the Indian Psychiatric Society,
+              the Bombay Psychiatric Society and the Indian Association of Private Psychiatry.
+            </p>
             <div className="btns">
               <Link href="/about/dr-adnan/" className="btn btn-navy">Dr Adnan&apos;s profile</Link>
             </div>
@@ -107,14 +111,6 @@ export default function AboutHub() {
               {openRoles.map((r) => <li key={r}>{r}</li>)}
             </ul>
           </div>
-        </div>
-      </section>
-
-      <section className="band mist">
-        <div className="wrap">
-          <p className="kicker">Working alongside</p>
-          <h2>Hospitals, trusts and associations</h2>
-          <Affiliations />
         </div>
       </section>
 

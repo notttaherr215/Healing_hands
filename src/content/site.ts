@@ -12,8 +12,10 @@ export const site = {
   // Soft launch: while false, search engines are asked not to index the site (robots.txt and
   // a noindex tag). Set to true once Dr Adnan has approved the copy.
   launched: false,
+  // Page titles and the default description lead with the hub, not one doctor.
+  title: "Healing Hands | Mental health hub in Mazgaon, Mumbai",
   description:
-    "Psychiatric and psychological care for children, adolescents, adults and older adults at Healing Hands Clinic, Mazgaon, Mumbai, with Dr Adnan Colombowala.",
+    "A mental health hub in Mazgaon, Mumbai: psychiatry, therapy, assessment, family guidance and community programmes for every age. Founded and led by psychiatrist Dr Adnan Colombowala.",
 };
 
 export const doctor = {
@@ -44,11 +46,13 @@ export const photos = {
 export const contact = {
   // Booking line, confirmed by Taher 11 Dec 2026: calls and WhatsApp for appointments.
   booking: "+91 99209 80723",
-  // Other clinic numbers (from the visiting card and the flyer).
+  // Other clinic numbers (from the visiting card and the flyer). Hidden from the site since the Dec 2026
+  // audit, so people see one number to book on. Set showOtherPhones to true to list them again.
   otherPhones: ["+91 90679 80717", "+91 73875 52533"],
+  showOtherPhones: false,
   whatsapp: "919920980723",
   whatsappDisplay: "+91 99209 80723",
-  // TODO: Taher to confirm which email address to show.
+  // TODO: switch to hello@healingahand.com once Cloudflare Email Routing forwards it (steps in docs/EMAIL.md).
   email: "5352adnan@gmail.com",
   instagram: "healing128110", // confirmed by Taher, 11 Dec 2026
 };
@@ -57,8 +61,20 @@ export const instagramUrl = `https://www.instagram.com/${contact.instagram}/`;
 export const mailLink = (subject?: string, body?: string) =>
   `mailto:${contact.email}${subject ? `?subject=${encodeURIComponent(subject)}${body ? `&body=${encodeURIComponent(body)}` : ""}` : ""}`;
 
-/** Every number, booking line first. */
-export const allPhones = [contact.booking, ...contact.otherPhones];
+/** Every number shown on the site, booking line first. */
+export const allPhones = [contact.booking, ...(contact.showOtherPhones ? contact.otherPhones : [])];
+
+/**
+ * First-visit facts people look for before they book. Each one stays hidden until it has a value,
+ * so nothing is guessed. TODO-DOCTOR: answer the questions in docs/RESOURCES-NEEDED.md (item 34).
+ * Write each value as a short phrase. Fees are not listed: they depend on the service (Taher, 12 Dec 2026).
+ */
+export const visitFacts: { label: string; value: string | null }[] = [
+  { label: "First visit", value: null },
+  { label: "Online consultations", value: null },
+  { label: "Languages", value: null },
+];
+export const shownVisitFacts = visitFacts.filter((f): f is { label: string; value: string } => Boolean(f.value));
 
 export type Location = {
   id: string;

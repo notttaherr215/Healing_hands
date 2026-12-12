@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { ContactButtons, Locations, PageHeader } from "@/components/Blocks";
+import { ContactButtons, Locations, PageHeader, VisitFacts } from "@/components/Blocks";
 import { WhatsAppForm } from "@/components/WhatsAppForm";
 import { contact, instagramUrl, telLink } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Contact and appointments",
-  description: "Book an appointment with Dr Adnan Colombowala at Healing Hands Clinic, Loonat Manzil, Mazgaon, Mumbai. Call or WhatsApp.",
+  description: "Book an appointment at Healing Hands, Mazgaon, Mumbai, in a minute. WhatsApp, call or email. No referral needed.",
 };
 
 export default function ContactPage() {
@@ -19,6 +19,7 @@ export default function ContactPage() {
             <div className="contact-quick">
               <p className="note">Prefer to call or message? One tap:</p>
               <div className="cbtns-grid"><ContactButtons /></div>
+            <VisitFacts />
             </div>
             <h2>Request an appointment</h2>
             <p>Pick what suits you, then send it on WhatsApp or by email. We&apos;ll reply to confirm a time.</p>
@@ -27,19 +28,22 @@ export default function ContactPage() {
           <div className="contact-side">
             <h2>Call or message</h2>
             <div className="cbtns-grid"><ContactButtons /></div>
+            <VisitFacts />
             <div className="helplines" style={{ marginTop: 28 }}>
               <div>
                 <span><b>Appointments</b><br /><span className="note">Call or WhatsApp</span></span>
                 <a href={telLink(contact.booking)}>{contact.booking}</a>
               </div>
-              <div>
-                <span><b>Other numbers</b></span>
-                <span className="nums">
-                  {contact.otherPhones.map((p) => (
-                    <a key={p} href={telLink(p)}>{p}</a>
-                  ))}
-                </span>
-              </div>
+              {contact.showOtherPhones && (
+                <div>
+                  <span><b>Other numbers</b></span>
+                  <span className="nums">
+                    {contact.otherPhones.map((p) => (
+                      <a key={p} href={telLink(p)}>{p}</a>
+                    ))}
+                  </span>
+                </div>
+              )}
               <div>
                 <span><b>Email</b></span>
                 <a href={`mailto:${contact.email}`} style={{ fontSize: 16 }}>{contact.email}</a>

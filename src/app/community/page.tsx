@@ -6,7 +6,7 @@ import { doctor, hospitalAttachments } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Community outreach",
-  description: "Community programmes, awareness camps, school workshops, talks and voluntary work by Dr Adnan Colombowala and Healing Hands Clinic beyond the clinic in Mumbai.",
+  description: "Community programmes, awareness camps, school workshops, talks and voluntary work by Healing Hands and its founder, Dr Adnan Colombowala, across Mumbai.",
 };
 
 export default function CommunityPage() {

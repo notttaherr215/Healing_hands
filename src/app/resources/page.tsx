@@ -6,7 +6,7 @@ import { conditions } from "@/content/conditions";
 
 export const metadata: Metadata = {
   title: "Resources and helplines",
-  description: "Free mental health helplines in India, including Tele MANAS 14416, and plain-language guides from Healing Hands Clinic.",
+  description: "Free mental health helplines in India, including Tele MANAS 14416, and plain-language guides from Healing Hands.",
 };
 
 export default function ResourcesPage() {

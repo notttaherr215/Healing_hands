@@ -4,7 +4,7 @@ import { faqs } from "@/content/faqs";
 
 export const metadata: Metadata = {
   title: "Frequently asked questions",
-  description: "Answers to common questions about seeing a psychiatrist at Healing Hands Clinic: confidentiality, children, medicines, fees and more.",
+  description: "Answers to common questions about getting care at Healing Hands: confidentiality, children, medicines, fees and more.",
 };
 
 const faqJsonLd = {
