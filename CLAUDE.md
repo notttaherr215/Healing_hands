@@ -13,5 +13,6 @@ TypeScript, Tailwind v4 + hand-written CSS in `src/app/globals.css`, static expo
 - DPDP Act 2023: collect the minimum; never ask for clinical details in forms. Phase 1 stores nothing.
 - Crisis strip on every page (112, Tele MANAS 14416). Not an emergency service.
 - Mark anything the doctor must confirm with `TODO-DOCTOR`.
-- Run `npm run lint` and `npm run build` before calling work done.
+- Run `npm run lint`, `npm run build` and `npm run check` (checks the built pages) before calling work done.
+  CI also runs `scripts/smoke.mjs` in Chromium (see `.github/workflows/e2e.yml` for the local command).
 - Phase 2 (later): Supabase (Mumbai) appointment requests + private admin; remove `output: "export"` then.

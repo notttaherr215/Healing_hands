@@ -18,6 +18,7 @@ export default function ConditionsPage() {
       />
       <section className="band">
         <div className="wrap">
+          <h2 className="sr-only">All condition guides</h2>
           <div className="grid">
             {conditions.map((c) => (
               <Link key={c.slug} href={`/conditions/${c.slug}/`} className="card">

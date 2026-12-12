@@ -8,13 +8,13 @@ export function Footer() {
     <footer className="ftr">
       <div className="wrap">
         <div>
-          <h3>Healing Hands</h3>
+          <h2>Healing Hands</h2>
           <p>A mental health hub in Mazgaon, Mumbai.</p>
           <p>Founder and lead psychiatrist: {doctor.name}, {doctor.quals}</p>
           <ContactButtons call={false} />
         </div>
         <div>
-          <h3>Services</h3>
+          <h2>Services</h2>
           <ul>
             {services.map((s) => (
               <li key={s.slug}><Link href={`/services/${s.slug}/`}>{s.title}</Link></li>
@@ -22,7 +22,7 @@ export function Footer() {
           </ul>
         </div>
         <div>
-          <h3>Visit</h3>
+          <h2>Visit</h2>
           {locations.map((l) => (
             <p key={l.id}>
               <b>{l.name}</b><br />
@@ -38,7 +38,7 @@ export function Footer() {
           ))}
         </div>
         <div>
-          <h3>Contact</h3>
+          <h2>Contact</h2>
           <ul>
             <li>Appointments, call or WhatsApp: <a href={telLink(contact.booking)}>{contact.booking}</a></li>
             <li>Other numbers: {contact.otherPhones.map((p, i) => (

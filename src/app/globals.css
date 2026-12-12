@@ -99,6 +99,8 @@ img, svg { max-width: 100%; }
 @media (max-width: 820px) { .hero .wrap { grid-template-columns: 1fr; } .hero-visual { max-width: 240px; justify-self: start; order: -1; margin-bottom: -8px; } }
 
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+/* The "Skip to content" link is hidden until a keyboard user tabs to it, then it shows top left. */
+a.sr-only:focus { position: fixed; top: 12px; left: 12px; z-index: 100; width: auto; height: auto; margin: 0; padding: 12px 18px; overflow: visible; clip: auto; white-space: normal; background: var(--navy); color: #fff; border-radius: 12px; font-weight: 700; text-decoration: none; }
 
 /* Line art: lines draw themselves on, leaves fade in after */
 .line-art { display: block; width: 100%; height: auto; overflow: visible; }
@@ -237,7 +239,7 @@ a.card:hover { border-color: #d9e9c3; box-shadow: var(--shadow); }
 /* Footer: light, ruled, calm */
 .ftr { background: var(--tint); color: var(--soft); font-size: 15.5px; border-top: 1px solid var(--line); }
 .ftr .wrap { display: grid; gap: 40px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); padding-block: clamp(64px, 8vw, 104px) 36px; }
-.ftr h3 { color: var(--ink); font-size: 16.5px; margin-bottom: 16px; }
+.ftr h2 { color: var(--ink); font-size: 16.5px; line-height: 1.3; margin: 0 0 16px; }
 .ftr p { margin: 0 0 8px; }
 .ftr p + p { margin-top: 18px; }
 .ftr b { color: var(--ink); font-weight: 600; }
@@ -403,6 +405,18 @@ main p a:not(.btn), main .callout a:not(.btn), .pills a { color: var(--navy); te
 @media (max-width: 720px) and (prefers-reduced-motion: no-preference) {
   .mind-thoughts li, .mind-thoughts li:nth-child(-n + 4), .mind-thoughts li:nth-child(-n + 2) { animation-name: thought-pop-sm; }
 }
+/* Pause button (MotionToggle.tsx). Paused = the same still layout as reduced motion. */
+.motion-toggle {
+  position: absolute; left: 0; bottom: 0; width: 44px; height: 44px; padding: 0; border-radius: 50%;
+  border: 1px solid var(--line); background: #fff; color: var(--navy); display: grid; place-items: center;
+  cursor: pointer; opacity: .75; transition: opacity .2s ease;
+}
+.motion-toggle:hover, .motion-toggle:focus-visible { opacity: 1; }
+.motion-toggle svg { width: 15px; height: 15px; }
+/* Wider screens: just right of the neck, in the gap between the two lower thoughts. Phones: bottom left. */
+@media (min-width: 721px) { .motion-toggle { left: calc(50% + 44px); } }
+@media (prefers-reduced-motion: reduce) { .motion-toggle { display: none; } }
+.motion-paused .mind-thoughts li, .motion-paused .mind-line .sparks circle, .motion-paused .cosy .steam, .motion-paused .hero-line .sprout { animation: none !important; }
 
 /* The turn: the same thoughts settle into a calm line as the section scrolls in, then the doctor. */
 .settle { list-style: none; margin: 0 auto; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; max-width: 760px; }
@@ -447,6 +461,14 @@ main p a:not(.btn), main .callout a:not(.btn), .pills a { color: var(--navy); te
 .pillar .icon { width: 46px; height: 46px; border-radius: 13px; margin-bottom: 8px; }
 .pillar strong { font-family: var(--font-display), sans-serif; font-size: 19px; font-weight: 600; color: var(--ink); line-height: 1.25; }
 .pillar span:last-child { color: var(--soft); font-size: 15.5px; line-height: 1.55; }
+/* Phones: pillars become compact rows (icon left, text right). */
+@media (max-width: 640px) {
+  .pillars { gap: 10px; margin-top: 28px; }
+  .pillar { display: grid; grid-template-columns: 46px 1fr; column-gap: 16px; row-gap: 2px; align-items: center; padding: 16px 18px; border-radius: 18px; }
+  .pillar .icon { grid-row: 1 / span 2; margin: 0; }
+  .pillar strong { grid-column: 2; font-size: 17.5px; }
+  .pillar span:last-child { grid-column: 2; font-size: 14.5px; line-height: 1.45; }
+}
 .principles { list-style: none; margin: 40px 0 0; padding: 0; display: grid; gap: 32px 48px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
 .principles h3 { font-size: 20px; margin: 0 0 8px; padding-top: 18px; border-top: 2px solid var(--lime); }
 .principles p { margin: 0; color: var(--soft); }
@@ -472,6 +494,11 @@ main p a:not(.btn), main .callout a:not(.btn), .pills a { color: var(--navy); te
 .cbtns-grid .cbtns a { width: 100%; justify-content: center; }
 .contact-grid { display: grid; gap: 56px clamp(48px, 6vw, 96px); align-items: start; }
 @media (min-width: 960px) { .contact-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); } }
+.contact-quick { margin-bottom: 48px; }
+.contact-quick .note { margin: 0 0 12px; }
+.contact-quick .cbtns { margin-top: 0; }
+@media (min-width: 960px) { .contact-quick { display: none; } }
+@media (max-width: 959px) { .contact-side > .cbtns-grid { display: none; } }
 
 /* Event cards (home) and event gallery (community) */
 .ecards { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(18px, 2.4vw, 28px); grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
@@ -483,6 +510,13 @@ main p a:not(.btn), main .callout a:not(.btn), .pills a { color: var(--navy); te
 .ecard-text { display: flex; flex-direction: column; gap: 8px; padding: 22px 24px 26px; }
 .ecard-text strong { font-family: var(--font-display), sans-serif; font-size: 20px; font-weight: 600; color: var(--ink); line-height: 1.3; }
 .ecard-text .event-meta { color: var(--soft); font-size: 14.5px; }
+/* Phones: event cards swipe sideways. */
+@media (max-width: 700px) {
+  .ecards { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+    margin-inline: calc(-1 * max(6vw, 22px)); padding: 0 max(6vw, 22px) 10px; scroll-padding-inline: max(6vw, 22px); scrollbar-width: none; }
+  .ecards::-webkit-scrollbar { display: none; }
+  .ecards > li { flex: 0 0 80%; scroll-snap-align: start; }
+}
 .event-gallery { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .event-gallery figure { margin: 0; }
 .event-gallery img { width: 100%; height: auto; display: block; border-radius: 14px; }
@@ -500,3 +534,15 @@ main p a:not(.btn), main .callout a:not(.btn), .pills a { color: var(--navy); te
 .booking .btns { margin-top: 4px; }
 
 .helplines .nums { display: grid; gap: 4px; text-align: right; }
+
+/* Print: clean black-on-white pages (for example "Your first visit"), without navigation or buttons. */
+@media print {
+  .blades, .hdr-call, .hdr .btn, .cta, .cbtns, .btns, .skip, .event-gallery, .line-art { display: none !important; }
+  body { background: #fff; color: #000; font-size: 12pt; }
+  .band, .mist, .phead { background: none !important; padding-block: 12pt !important; }
+  .reveal.is-pending > .wrap, .reveal.is-pending .settle li { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .mind-stage, .motion-toggle { display: none !important; }
+  a { color: #000; text-decoration: underline; }
+  .card, .form, .callout { box-shadow: none !important; break-inside: avoid; }
+  h1, h2, h3 { break-after: avoid; }
+}

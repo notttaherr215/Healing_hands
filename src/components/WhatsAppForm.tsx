@@ -26,6 +26,8 @@ export function WhatsAppForm() {
     const name = String(d.get("name") || "").trim();
     if (!name) {
       setError("Please add a name so we know who to reply to.");
+      // Take keyboard and screen-reader users straight to the field that needs fixing.
+      (form.elements.namedItem("name") as HTMLInputElement | null)?.focus();
       return null;
     }
     setError("");
@@ -60,7 +62,7 @@ export function WhatsAppForm() {
       <div className="row">
         <label>
           Your name
-          <input name="name" autoComplete="name" required />
+          <input name="name" autoComplete="name" required aria-invalid={error ? true : undefined} aria-describedby={error ? "booking-err" : undefined} />
         </label>
         <label>
           <span>Phone <span className="hint">(optional)</span></span>
@@ -95,7 +97,7 @@ export function WhatsAppForm() {
       <fieldset className="radio days">
         <legend>Preferred days <span className="hint">(pick any)</span></legend>
         {days.map((d) => (
-          <label key={d}><input type="checkbox" name="day" value={d} /> {d.slice(0, 3)}</label>
+          <label key={d}><input type="checkbox" name="day" value={d} /> <span aria-hidden="true">{d.slice(0, 3)}</span><span className="sr-only">{d}</span></label>
         ))}
       </fieldset>
 
@@ -126,7 +128,7 @@ export function WhatsAppForm() {
         Please don&apos;t include medical details; we&apos;ll talk about those in person. Nothing is stored here: we only prepare a
         message you can read before sending. <Link href="/privacy/">Privacy notice</Link>.
       </p>
-      {error && <p className="err" role="alert">{error}</p>}
+      {error && <p className="err" id="booking-err" role="alert">{error}</p>}
       <div className="btns">
         <button type="submit" name="via" value="whatsapp" className="btn btn-primary">Send on WhatsApp</button>
         <button type="submit" name="via" value="email" className="btn btn-ghost">Send by email</button>
