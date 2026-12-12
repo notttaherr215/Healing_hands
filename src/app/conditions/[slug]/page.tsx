@@ -22,6 +22,12 @@ export default async function ConditionPage({ params }: { params: Promise<{ slug
   const c = conditionBySlug(slug);
   if (!c) notFound();
   const service = serviceBySlug(c.service);
+  // Related guides: same service first, then neighbours in the list, so every guide links to three others.
+  const i = conditions.findIndex((x) => x.slug === c.slug);
+  const related = [
+    ...conditions.filter((x) => x.service === c.service && x.slug !== c.slug),
+    ...[1, -1, 2, -2].map((d) => conditions[(i + d + conditions.length) % conditions.length]),
+  ].filter((x, k, a) => x.slug !== c.slug && a.findIndex((y) => y.slug === x.slug) === k).slice(0, 3);
 
   return (
     <>
@@ -65,7 +71,14 @@ export default async function ConditionPage({ params }: { params: Promise<{ slug
       </section>
       <section className="band">
         <div className="wrap">
-          <p className="note">This page is general information and not a diagnosis. Signs vary from person to person; a consultation is the right place to discuss your own situation.</p>
+          <h2>Related guides</h2>
+          <ul className="plain">
+            {related.map((r) => (
+              <li key={r.slug}><Link href={`/conditions/${r.slug}/`}>{r.name}</Link>: {r.summary}</li>
+            ))}
+            <li><Link href="/families/">For families and carers</Link>: how to bring it up, and looking after yourself.</li>
+          </ul>
+          <p className="note" style={{ marginTop: 32 }}>This page is general information and not a diagnosis. Signs vary from person to person; a consultation is the right place to discuss your own situation.</p>
         </div>
       </section>
       <CtaBand />

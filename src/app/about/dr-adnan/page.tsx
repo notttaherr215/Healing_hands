@@ -4,7 +4,7 @@ import Link from "next/link";
 import { doctor, locations, otherPlaces } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: `About ${doctor.name}`,
+  title: `${doctor.name}, psychiatrist in Mazgaon, Mumbai`,
   description: `${doctor.name}, ${doctor.quals}. Founder and lead psychiatrist of Healing Hands, Mazgaon, Mumbai.`,
 };
 
