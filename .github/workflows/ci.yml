@@ -1,5 +1,5 @@
-# Checks every pull request and every push to main: lint, a full static build,
-# a dependency audit and a scan for accidentally committed secrets.
+# Checks every pull request and every push to main: lint, a full static build, a check of the
+# built pages, a dependency audit and a scan for accidentally committed secrets.
 name: CI
 
 on:
@@ -29,6 +29,8 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run build
+      - name: Check the built site (links, headings, crisis strip, third parties, NMC wording)
+        run: npm run check
       - name: Audit dependencies (high and critical)
         run: npm audit --audit-level=high
 
