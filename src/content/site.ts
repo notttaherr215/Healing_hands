@@ -65,8 +65,9 @@ export const contact = {
   showOtherPhones: false,
   whatsapp: "919920980723",
   whatsappDisplay: "+91 99209 80723",
-  // TODO: switch to hello@healingahand.com once Cloudflare Email Routing forwards it (steps in docs/EMAIL.md).
-  email: "5352adnan@gmail.com",
+  // Cloudflare Email Routing forwards hello@ to the clinic's private inbox (set up 12 Dec 2026, docs/EMAIL.md).
+  // Keep the private inbox address off the site.
+  email: "hello@healingahand.com",
   instagram: "healing128110", // confirmed by Taher, 11 Dec 2026
 };
 

@@ -1,5 +1,5 @@
 # Security contact for healingahand.com (RFC 9116)
-Contact: mailto:5352adnan@gmail.com
+Contact: mailto:hello@healingahand.com
 Expires: 2027-11-30T23:59:59.000Z
 Preferred-Languages: en, hi
 Canonical: https://healingahand.com/.well-known/security.txt

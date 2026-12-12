@@ -1,8 +1,11 @@
 # hello@healingahand.com (Cloudflare Email Routing)
 
+**Status: live since 12 Dec 2026.** hello@healingahand.com forwards to the clinic's private inbox, and the
+site shows only hello@. The live-check workflow reports the MX, SPF, DKIM and DMARC records every 6 hours.
+
 A clinic address on the clinic's own domain looks far more trustworthy than a Gmail address. Cloudflare
-Email Routing is free. It forwards mail sent to hello@healingahand.com into an existing inbox (for
-example 5352adnan@gmail.com). Taher does these clicks; this repo can't reach the Cloudflare dashboard.
+Email Routing is free. It forwards mail sent to hello@healingahand.com into an existing inbox. Taher does
+these clicks; this repo can't reach the Cloudflare dashboard. The steps below are kept for reference.
 
 Official guide: https://developers.cloudflare.com/email-routing/get-started/enable-email-routing/
 
