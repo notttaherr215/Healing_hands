@@ -59,6 +59,16 @@ export const outreach: OutreachEvent[] = [
     iconNote: "We don't show photos of students.",
   },
   {
+    id: "ashara-mubaraka-medical-camps",
+    kind: "Voluntary medical camp",
+    title: "Ashara Mubaraka medical camps",
+    // From Taher, 12 Dec 2026. TODO-DOCTOR: the years of each camp and his role (for example, the psychiatry
+    // clinic at the camp). Facts only: describe the voluntary work, never offer free care as a reason to book.
+    where: "Chennai and London",
+    body: "Dr Adnan has volunteered as a psychiatrist at the medical camps held during Ashara Mubaraka, where doctors give their time to see and treat attendees without charge.",
+    icon: "heart",
+  },
+  {
     id: "doctors-meet-and-greet",
     kind: "For fellow doctors",
     title: "Meet and greet for fellow doctors",

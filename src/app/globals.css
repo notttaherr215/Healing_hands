@@ -616,3 +616,11 @@ main p a:not(.btn), main .callout a:not(.btn), .pills a { color: var(--navy); te
 .vision p { font-family: var(--font-display), sans-serif; font-size: clamp(18px, 1.7vw, 21px); line-height: 1.45; color: var(--ink); margin: 0 0 12px; }
 .vision footer { color: var(--soft); font-size: 15px; }
 @media (min-width: 900px) { .story .grid-2 > div:first-child { position: sticky; top: 100px; align-self: start; } }
+
+/* Home: at-a-glance facts under the hero (facts only, no patient numbers: NMC) */
+.glance { border-block: 1px solid var(--line); background: #fff; }
+.glance ul { list-style: none; margin: 0; padding: clamp(24px, 3vw, 36px) 0; display: grid; gap: 20px 32px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+.glance li { display: flex; flex-direction: column; gap: 8px; }
+.glance b { font-family: var(--font-display), sans-serif; font-size: clamp(34px, 3.6vw, 46px); font-weight: 700; color: var(--navy); line-height: 1; }
+.glance span { color: var(--soft); font-size: 15.5px; line-height: 1.35; }
+@media (max-width: 719px) { .glance ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

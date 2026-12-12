@@ -138,6 +138,18 @@ export const otherPlaces: OtherPlace[] = [
   },
 ];
 
+/**
+ * The home page's "at a glance" facts. NMC's 2026 advertising guideline (clause 8.1(iii)) forbids
+ * advertising "personal achievements or professional success rates or number of patients treated",
+ * so this shows plain facts only: never patient counts, success rates or rankings.
+ * TODO-DOCTOR: the year he started practising, so "3+" can become "In practice since 20…".
+ */
+export const atAGlance = [
+  { figure: "3+", label: "years in practice as a psychiatrist" },
+  { figure: String(locations.length + otherPlaces.length), label: "places to be seen: Mazgaon and Dongri" },
+  { figure: String(locations[0].hoursSchema.days.length), label: "evenings a week, 5 to 9 pm" },
+];
+
 // Every place a patient can book, for the contact form.
 export const allPlaces = [...locations.map((l) => l.name), ...otherPlaces.map((o) => o.name)];
 

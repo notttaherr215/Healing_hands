@@ -5,7 +5,7 @@ import { CosyCorner, MindLine } from "@/components/Art";
 import { MotionToggle } from "@/components/MotionToggle";
 import { services } from "@/content/services";
 import { mindThoughts, safePoints, settleWords } from "@/content/home";
-import { contact, doctor, locations, mapLink, otherPlaces, photos, waLink } from "@/content/site";
+import { atAGlance, contact, doctor, locations, mapLink, otherPlaces, photos, waLink } from "@/content/site";
 
 export default function Home() {
   return (
@@ -35,6 +35,17 @@ export default function Home() {
             <MotionToggle />
           </div>
           <p className="mind-truth">Ugly, honest, human. And far more common than anyone admits.</p>
+        </div>
+      </section>
+
+      {/* Facts only: NMC forbids advertising patient numbers or achievements (see atAGlance in site.ts). */}
+      <section className="glance" aria-label="Healing Hands at a glance">
+        <div className="wrap">
+          <ul>
+            {[...atAGlance, { figure: String(services.length), label: "specialist services under one roof" }].map((g) => (
+              <li key={g.label}><b>{g.figure}</b><span>{g.label}</span></li>
+            ))}
+          </ul>
         </div>
       </section>
 
