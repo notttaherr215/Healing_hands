@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { CtaBand, FaqList, PageHeader, ServiceCard } from "@/components/Blocks";
 import { serviceBySlug, services } from "@/content/services";
 import { faqs } from "@/content/faqs";
+import { conditions } from "@/content/conditions";
 import { placePhrase } from "@/content/site";
 
 export function generateStaticParams() {
@@ -22,6 +23,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   if (!s) notFound();
   const isChild = s.slug.startsWith("child") || s.slug.startsWith("neuro");
   const related = faqs.filter((f) => (isChild ? f.tags?.includes("child") : f.tags?.includes("visit"))).slice(0, 4);
+  const guides = conditions.filter((c) => c.service === s.slug);
   const others = services.filter((x) => x.slug !== s.slug).slice(0, 4);
 
   return (
@@ -50,6 +52,19 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             {s.extra.map((e) => (
               <div key={e.title} className="card"><h3>{e.title}</h3><p>{e.body}</p></div>
             ))}
+          </div>
+        </section>
+      )}
+
+      {guides.length > 0 && (
+        <section className="band">
+          <div className="wrap">
+            <h2>Guides for this service</h2>
+            <ul className="plain">
+              {guides.map((g) => (
+                <li key={g.slug}><Link href={`/conditions/${g.slug}/`}>{g.name}</Link>: {g.summary}</li>
+              ))}
+            </ul>
           </div>
         </section>
       )}

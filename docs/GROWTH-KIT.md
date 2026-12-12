@@ -70,3 +70,43 @@ medical associations; the hospitals he is attached to. Keep a simple list of who
 6. Each listing: new reviews? Reply within 48 hours with the templates in `LISTINGS-PACK.md`.
 
 Send the screenshots to Claude for the weekly read-out.
+
+## Instagram: 4-week calendar (@healing128110)
+
+Three posts a week (Mon, Wed, Sat) plus stories. Every post points to a page on the site through the bio
+link, so Cloudflare shows Instagram as a referrer. Rules for every post: educational or factual, no
+patients or identifiable people, no reviews or "thank you" messages, no offers or giveaways, no
+"best". The caption ends with the clinic line below. Dr Adnan approves each post.
+
+Clinic line (end of every caption):
+> Healing Hands, Mazgaon, Mumbai. Dr Adnan Colombowala, MBBS, MD, DNB (Psychiatry). Mon to Sat, 5 to 9 pm.
+> Not an emergency service: call 112 or Tele MANAS 14416. Reg. no. ______ (when Dr Adnan decides)
+
+| Week | Mon (carousel) | Wed (single image or reel) | Sat (story + post) |
+| --- | --- | --- | --- |
+| 1 | "5 signs exam stress needs more than a pep talk" (from the exam stress guide) | Clinic door and timings: where to find us | Helplines card: 112, Tele MANAS 14416, iCall |
+| 2 | "ADHD is not bad behaviour": 4 myths and facts | "What happens at a first visit", in 5 steps (from Your visit) | Short read of the week |
+| 3 | "Sleep and your mood": 5 small habits | Thursday clinic at Unity Diagnostics, Dongri | "For parents: how to start the conversation" (Families page) |
+| 4 | "Postpartum blues or depression?" | Hindi and Urdu pages: information in your language | Community: Ashara camp or school talk photo (no faces of students or patients) |
+
+### Caption drafts for week 1
+
+**Mon: 5 signs exam stress needs more than a pep talk**
+Slides: 1) the title. 2) Sleep has gone wrong for weeks. 3) A blank mind in every test, not just one.
+4) Stomach aches or headaches before school. 5) Avoiding study completely. 6) Saying they feel hopeless.
+7) What helps: a plan, sleep, and talking to someone. Read more: link in bio.
+> Board exams are close. Some stress is normal and even useful. When it starts to take over sleep,
+> appetite or mood for weeks, it is worth talking to someone. Our short guide covers the signs and what
+> parents can do: link in bio.
+
+**Wed: Where to find us**
+> Healing Hands is at Shop No. 5, 88/89 Loonat Manzil, Matharpakdi Road, Mazgaon, near RNZ Service
+> Centre. Open Monday to Saturday, 5 to 9 pm. Book by call or WhatsApp on 99209 80723. No referral
+> needed.
+
+**Sat: Helplines**
+> If you or someone you love is in crisis, please don't wait for an appointment. Call 112, or Tele MANAS
+> on 14416: free, 24x7, in many languages. Save these numbers.
+
+Hashtags (use 5 to 8, no "best"): #MentalHealthIndia #MumbaiMentalHealth #Mazgaon #ChildPsychiatry
+#ExamStress #ADHDAwareness #TeleMANAS #SouthMumbai

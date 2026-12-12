@@ -4,7 +4,7 @@ import { WhatsAppForm } from "@/components/WhatsAppForm";
 import { contact, instagramUrl, telLink } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: "Contact and appointments",
+  title: "Book an appointment: psychiatry in Mazgaon, Mumbai",
   description: "Book an appointment at Healing Hands, Mazgaon, Mumbai, in a minute. WhatsApp, call or email. No referral needed.",
 };
 
