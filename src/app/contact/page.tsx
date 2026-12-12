@@ -15,11 +15,16 @@ export default function ContactPage() {
       <section className="band">
         <div className="wrap contact-grid">
           <div>
+            {/* Phones: the quick buttons come first, so nobody has to scroll past the form to call. */}
+            <div className="contact-quick">
+              <p className="note">Prefer to call or message? One tap:</p>
+              <div className="cbtns-grid"><ContactButtons /></div>
+            </div>
             <h2>Request an appointment</h2>
             <p>Pick what suits you, then send it on WhatsApp or by email. We&apos;ll reply to confirm a time.</p>
             <WhatsAppForm />
           </div>
-          <div>
+          <div className="contact-side">
             <h2>Call or message</h2>
             <div className="cbtns-grid"><ContactButtons /></div>
             <div className="helplines" style={{ marginTop: 28 }}>
