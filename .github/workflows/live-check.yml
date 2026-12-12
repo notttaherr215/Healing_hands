@@ -54,9 +54,11 @@ jobs:
         shell: bash
         run: |
           d=healingahand.com
-          echo "SPF:     $(dig +short TXT $d | grep -i 'v=spf1' || echo 'none')"
+          echo "SPF:     $(dig +short TXT $d | grep -i 'v=spf1' || echo 'none') ($(dig +short TXT $d | grep -ci 'v=spf1') record(s); must be 1)"
           echo "DMARC:   $(dig +short TXT _dmarc.$d | grep -i 'v=dmarc1' || echo 'none')"
           echo "MX:      $(dig +short MX $d | tr '\n' ' ' || true)"
+          # Cloudflare Email Routing's DKIM key (selector cf2024-1).
+          echo "DKIM:    $(dig +short TXT cf2024-1._domainkey.$d | grep -qi 'v=DKIM1' && echo 'cf2024-1 published' || echo 'cf2024-1 missing')"
           echo "CAA:     $(dig +short CAA $d | tr '\n' ' ' || true)"
           ds=$(dig +short DS $d @1.1.1.1); echo "DNSSEC:  $([ -n "$ds" ] && echo "on (DS record published)" || echo 'off (no DS record)')"
           echo "www:     $(curl -sS -m 15 -o /dev/null -w '%{http_code} -> %{redirect_url}' https://www.$d/ 2>&1 || true)"

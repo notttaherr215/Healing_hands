@@ -15,7 +15,7 @@ This repository holds the source of the Healing Hands Clinic website (healingaha
   Permissions-Policy that turns off camera, microphone, location and payment. If a third-party service is
   ever added, its domain must be added to the CSP. The pages.dev copies send `X-Robots-Tag: noindex`.
 - **Reporting a problem:** if you find a security issue with the website, please email the clinic at
-  5352adnan@gmail.com rather than opening a public issue.
+  hello@healingahand.com rather than opening a public issue.
 
 ## Settings that live outside the code (owner's clicks)
 

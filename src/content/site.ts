@@ -65,8 +65,9 @@ export const contact = {
   showOtherPhones: false,
   whatsapp: "919920980723",
   whatsappDisplay: "+91 99209 80723",
-  // TODO: switch to hello@healingahand.com once Cloudflare Email Routing forwards it (steps in docs/EMAIL.md).
-  email: "5352adnan@gmail.com",
+  // Cloudflare Email Routing forwards hello@ to the clinic's private inbox (set up 12 Dec 2026, docs/EMAIL.md).
+  // Keep the private inbox address off the site.
+  email: "hello@healingahand.com",
   instagram: "healing128110", // confirmed by Taher, 11 Dec 2026
 };
 
@@ -135,6 +136,18 @@ export const otherPlaces: OtherPlace[] = [
     when: "Thursdays, 4.00 pm to 8.00 pm", // confirmed by Taher, 11 Dec 2026
     mapQuery: "Unity Diagnostics Centre, Decor Tower, Khadak, Dongri, Mumbai",
   },
+];
+
+/**
+ * The home page's "at a glance" facts. NMC's 2026 advertising guideline (clause 8.1(iii)) forbids
+ * advertising "personal achievements or professional success rates or number of patients treated",
+ * so this shows plain facts only: never patient counts, success rates or rankings.
+ * TODO-DOCTOR: the year he started practising, so "3+" can become "In practice since 20…".
+ */
+export const atAGlance = [
+  { figure: "3+", label: "years in practice as a psychiatrist" },
+  { figure: String(locations.length + otherPlaces.length), label: "places to be seen: Mazgaon and Dongri" },
+  { figure: String(locations[0].hoursSchema.days.length), label: "evenings a week, 5 to 9 pm" },
 ];
 
 // Every place a patient can book, for the contact form.

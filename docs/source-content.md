@@ -18,7 +18,7 @@ Supplied by the family, December 2026. Drop this file into the repo as `docs/sou
 - Unity Diagnostics Centre, Decor Tower, Khadak, Dongri, Mumbai. Thursdays, 4 pm to 8 pm (timings confirmed by Taher, 11 Dec 2026).
 - REVIEW: more places where Dr Adnan consults, with days and times, to come from Taher.
 - Phone: +91 9920980723, +91 9067980717, +91 7387752533 (card and flyer differ). REVIEW: which numbers go on the site, and which is WhatsApp?
-- Email: 5352adnan@gmail.com. REVIEW: consider a domain email once the domain is bought.
+- Email: hello@healingahand.com (forwards to the clinic inbox via Cloudflare Email Routing, 12 Dec 2026).
 - Hospital attachments: Balaji Hospital, Byculla; Siddhachal Hospital, Lalbaug; Unity Trust, Dongri; Saifee Ambulance, Bhendi Bazaar; Chabri Bazaar Trust, Bhendi Bazaar.
 
 ## Home / intro

@@ -5,8 +5,11 @@
 # data as small <script> tags; nothing on the site renders user input, so the risk is low. Move to
 # nonces when Phase 2 adds a server. If a third-party service is ever added (analytics, maps embed),
 # its domain must be added here or the browser will block it.
+# The one exception so far: Cloudflare Web Analytics (Dec 2026), which Cloudflare Pages injects itself.
+# Its beacon loads from static.cloudflareinsights.com and reports to cloudflareinsights.com. It sets no
+# cookies and collects no personal data.
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY

@@ -124,4 +124,10 @@ Nothing shows until then, so nothing is guessed.
 36. **Clinic photos:** two or three plain daylight phone photos of the entrance, the waiting area and the
     consultation room, with no people in them. Until then the home page shows the clinic door photo.
 37. **Email (Taher):** set up hello@healingahand.com with Cloudflare Email Routing (steps in docs/EMAIL.md).
+38. **Year he started practising** as a psychiatrist, so the home page's "3+ years in practice" becomes
+    "In practice since 20…". (Patient numbers can't go on the site: NMC 2026 guideline, clause 8.1(iii).)
+39. **Ashara Mubaraka medical camps** (Chennai 2025, London June 2026, from Taher): his role, and whether there's
+    a photo with no patients in it.
+40. **Registration number:** NMC's 2026 guideline (Explanation III) expects it on a doctor's online posts.
+    The family chose to leave it off; please reconsider before launch (see docs/LAUNCH.md).
 

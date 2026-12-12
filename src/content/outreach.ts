@@ -59,6 +59,18 @@ export const outreach: OutreachEvent[] = [
     iconNote: "We don't show photos of students.",
   },
   {
+    id: "ashara-mubaraka-medical-camps",
+    kind: "Voluntary medical camp",
+    title: "Ashara Mubaraka medical camps",
+    // From Taher, 12 Dec 2026: Chennai in 2025 (Ashara Mubaraka 1447H, Muharram 1447 began late June 2025)
+    // and London in June 2026 (1448H). TODO-DOCTOR: his role at the camps. Facts only: describe the
+    // voluntary work, never offer free care as a reason to book.
+    where: "Chennai (1447H) and London (1448H)",
+    when: "June–July 2025 and June 2026",
+    body: "Dr Adnan has volunteered as a psychiatrist at the medical camps held during Ashara Mubaraka, in Chennai in 2025 and in London in June 2026, where doctors give their time to see and treat attendees without charge.",
+    icon: "heart",
+  },
+  {
     id: "doctors-meet-and-greet",
     kind: "For fellow doctors",
     title: "Meet and greet for fellow doctors",
