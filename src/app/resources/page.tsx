@@ -3,6 +3,7 @@ import Link from "next/link";
 import { PageHeader } from "@/components/Blocks";
 import { helplines } from "@/content/site";
 import { conditionBySlug, conditions } from "@/content/conditions";
+import { downloads } from "@/content/downloads";
 
 const shortReads = ["exam-stress-and-performance-anxiety", "adhd", "sleep-problems"]
   .map((s) => conditionBySlug(s))
@@ -79,6 +80,23 @@ export default function ResourcesPage() {
           </ul>
         </div>
       </section>
+      {downloads.length > 0 && (
+        <section className="band mist" id="downloads">
+          <div className="wrap">
+            <h2>Handouts to keep</h2>
+            <div className="grid grid-even" style={{ marginTop: 28 }}>
+              {downloads.map((d) => (
+                <a key={d.file} href={d.file} className="card" download>
+                  <h3>{d.title}</h3>
+                  <p>{d.description}</p>
+                  <span className="note">{d.kind}, {d.size}. Reviewed {d.reviewed}.</span>
+                  <span className="more">Download</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
     </>
   );
 }
