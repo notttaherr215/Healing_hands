@@ -131,3 +131,5 @@ Nothing shows until then, so nothing is guessed.
 40. **Registration number:** NMC's 2026 guideline (Explanation III) expects it on a doctor's online posts.
     The family chose to leave it off; please reconsider before launch (see docs/LAUNCH.md).
 
+41. **Hindi and Urdu pages** (/hi/ and /ur/, Dec 2026): machine-translated summaries. Please have a native
+    speaker (ideally Dr Adnan) read every line, and confirm whether he consults in Urdu and Marathi.
