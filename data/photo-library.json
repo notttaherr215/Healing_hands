@@ -1,0 +1,72 @@
+{
+  "_about": "Ledger of every photo and file taken from the shared Google Drive folder 'Healing Hands website'. The monthly sync compares Drive against this file to find what is new. Never list anything from the 'Do not use' folder. See docs/PHOTO-SYNC.md.",
+  "drive": {
+    "root": "1RmXYN9luJ0iRwZspQzKGqJr3NlfMN9IP",
+    "events": "12WDZevLDZ10e9yM49HKBljKzhPRcw_Gi",
+    "clinic": "1-6X9nTm5DL2yrzQMOjqQhyFcpDEDtTyd",
+    "resources": "1NMqW9I5remgWnvooKREnG9lu3gQ_0ll6",
+    "doNotUse": "1EoBeG2fkjTB8h4Yqwby0t_boy2jh2fID"
+  },
+  "lastChecked": "2026-12-12",
+  "items": [
+    {
+      "driveId": "1u0WJ0ODdsMmzLQEFqAOtFThDMo4FhVwV",
+      "drivePath": "Events/2026-11 ANCIAPP Srinagar/Best/anciapp-srinagar-panel.jpeg",
+      "status": "live",
+      "out": "public/images/dr-adnan-anciapp-panel.webp",
+      "crop": [
+        565,
+        240,
+        1125,
+        940
+      ],
+      "quality": 84,
+      "usedOn": "outreach.ts: anciapp-2026 photo",
+      "note": "Cropped to Dr Adnan only; other panellists left out.",
+      "width": 560,
+      "height": 700
+    },
+    {
+      "driveId": "1QmYxnRIeSKM2Mkd8aJjZqiHnEFwLZCai",
+      "drivePath": "Events/2026-11 ANCIAPP Srinagar/Best/anciapp-srinagar-felicitation.jpeg",
+      "status": "live",
+      "out": "public/images/anciapp-felicitation.webp",
+      "crop": [
+        180,
+        110,
+        1040,
+        755
+      ],
+      "size": [
+        960,
+        720
+      ],
+      "quality": 80,
+      "usedOn": "outreach.ts: anciapp-2026 gallery",
+      "note": "Fellow psychiatrists on stage at a public conference.",
+      "width": 960,
+      "height": 720
+    },
+    {
+      "driveId": "195aRLYo2Z_a36tykNFsh5j6fyISPbaNL",
+      "drivePath": "Events/2026-11 ANCIAPP Srinagar/Best/anciapp-srinagar-group-with-felicitations.jpeg",
+      "status": "live",
+      "out": "public/images/anciapp-group.webp",
+      "crop": [
+        120,
+        250,
+        1480,
+        1270
+      ],
+      "size": [
+        960,
+        720
+      ],
+      "quality": 80,
+      "usedOn": "outreach.ts: anciapp-2026 gallery",
+      "note": "Fellow psychiatrists on stage at a public conference.",
+      "width": 960,
+      "height": 720
+    }
+  ]
+}

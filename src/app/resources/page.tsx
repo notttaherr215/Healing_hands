@@ -3,6 +3,7 @@ import Link from "next/link";
 import { PageHeader } from "@/components/Blocks";
 import { helplines } from "@/content/site";
 import { conditions } from "@/content/conditions";
+import { downloads } from "@/content/downloads";
 
 export const metadata: Metadata = {
   title: "Resources and helplines",
@@ -58,6 +59,23 @@ export default function ResourcesPage() {
           {/* Phase 3: articles section, each reviewed and dated by Dr Adnan */}
         </div>
       </section>
+      {downloads.length > 0 && (
+        <section className="band mist" id="downloads">
+          <div className="wrap">
+            <h2>Handouts to keep</h2>
+            <div className="grid grid-even" style={{ marginTop: 28 }}>
+              {downloads.map((d) => (
+                <a key={d.file} href={d.file} className="card" download>
+                  <h3>{d.title}</h3>
+                  <p>{d.description}</p>
+                  <span className="note">{d.kind}, {d.size}. Reviewed {d.reviewed}.</span>
+                  <span className="more">Download</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
     </>
   );
 }
