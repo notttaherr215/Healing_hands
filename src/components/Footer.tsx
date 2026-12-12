@@ -52,6 +52,10 @@ export function Footer() {
             <li><Link href="/referrals-and-talks/">Work with us</Link></li>
             <li><Link href="/community/">Community programmes</Link></li>
             <li><Link href="/privacy/">Privacy notice</Link></li>
+            <li className="langlinks">
+              <Link href="/hi/" lang="hi" hrefLang="hi">हिन्दी</Link>
+              <Link href="/ur/" lang="ur" hrefLang="ur">اردو</Link>
+            </li>
           </ul>
         </div>
         <div className="legal">
