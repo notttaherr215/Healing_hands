@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { CtaBand, Locations, OutreachCards, ServiceTiles, VisitSteps } from "@/components/Blocks";
 import { CosyCorner, FlowLine, Icon, MindLine } from "@/components/Art";
+import { MotionToggle } from "@/components/MotionToggle";
 import { services } from "@/content/services";
 import { mindThoughts, safePoints, settleWords } from "@/content/home";
 import { pillars } from "@/content/hub";
@@ -21,6 +22,7 @@ export default function Home() {
                 <li key={t} style={{ animationDelay: `${(1.8 + i * 2.4).toFixed(1)}s` }}>{t}</li>
               ))}
             </ul>
+            <MotionToggle />
           </div>
           <p className="mind-truth">Ugly, honest, human. And far more common than anyone admits.</p>
           <p className="lead">
