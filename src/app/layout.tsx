@@ -4,7 +4,7 @@ import "./globals.css";
 import { CrisisStrip, Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Reveal } from "@/components/Reveal";
-import { contact, doctor, locations, site } from "@/content/site";
+import { contact, doctor, instagramUrl, locations, site } from "@/content/site";
 
 // Fonts are self-hosted from src/app/fonts (latin subset, variable weight; SIL OFL 1.1), so the
 // build never has to reach Google Fonts. Fetching them at build time failed intermittently in CI.
@@ -15,7 +15,9 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: `${site.name} | Psychiatrist in Mazgaon, Mumbai | ${doctor.name}`, template: `%s | ${site.name}` },
   description: site.description,
-  openGraph: { title: site.name, description: site.description, type: "website", locale: "en_IN" },
+  // No title or description here: Next.js then uses each page's own, so a shared link to a page previews that page.
+  openGraph: { siteName: site.name, type: "website", locale: "en_IN" },
+  alternates: { canonical: "./" },
   robots: site.launched ? { index: true, follow: true } : { index: false, follow: false },
 };
 
@@ -40,6 +42,7 @@ const clinicLd = (i: number, id: string) => {
       addressCountry: "IN",
     },
     openingHoursSpecification: { "@type": "OpeningHoursSpecification", dayOfWeek: l.hoursSchema.days, opens: l.hoursSchema.opens, closes: l.hoursSchema.closes },
+    sameAs: [instagramUrl],
   };
 };
 
