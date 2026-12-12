@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { CtaBand, OutreachCards, ServiceTiles } from "@/components/Blocks";
@@ -5,7 +6,10 @@ import { CosyCorner, MindLine } from "@/components/Art";
 import { MotionToggle } from "@/components/MotionToggle";
 import { services } from "@/content/services";
 import { mindThoughts, safePoints, settleWords } from "@/content/home";
+import { languageAlternates } from "@/content/languages";
 import { atAGlance, contact, doctor, locations, mapLink, otherPlaces, photos, waLink } from "@/content/site";
+
+export const metadata: Metadata = { alternates: languageAlternates("/") };
 
 export default function Home() {
   return (

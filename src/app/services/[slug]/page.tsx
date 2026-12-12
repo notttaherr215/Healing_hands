@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { CtaBand, FaqList, PageHeader, ServiceCard } from "@/components/Blocks";
 import { serviceBySlug, services } from "@/content/services";
 import { faqs } from "@/content/faqs";
+import { placePhrase } from "@/content/site";
 
 export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
@@ -12,7 +13,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const s = serviceBySlug(slug);
-  return s ? { title: s.title, description: s.short } : {};
+  return s ? { title: `${s.title} in ${placePhrase}`, description: s.short } : {};
 }
 
 export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {

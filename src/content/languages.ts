@@ -94,3 +94,9 @@ export const languagePages: LangPage[] = [
 ];
 
 export const langPage = (code: LangPage["code"]) => languagePages.find((l) => l.code === code)!;
+
+/** hreflang links between the English home page and the Hindi and Urdu summaries. */
+export const languageAlternates = (canonical: string) => ({
+  canonical,
+  languages: { "en-IN": "/", "hi-IN": "/hi/", "ur-IN": "/ur/", "x-default": "/" },
+});
