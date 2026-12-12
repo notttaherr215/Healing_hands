@@ -624,3 +624,14 @@ main p a:not(.btn), main .callout a:not(.btn), .pills a { color: var(--navy); te
 .glance b { font-family: var(--font-display), sans-serif; font-size: clamp(34px, 3.6vw, 46px); font-weight: 700; color: var(--navy); line-height: 1; }
 .glance span { color: var(--soft); font-size: 15.5px; line-height: 1.35; }
 @media (max-width: 719px) { .glance ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* One page per community event */
+.event-page { display: grid; gap: clamp(32px, 5vw, 72px); }
+@media (min-width: 760px) { .event-page { grid-template-columns: 380px minmax(0, 1fr); align-items: start; } }
+.event-page .event-media { margin: 0; }
+.event-page .event-media img { display: block; width: 100%; height: auto; border-radius: 24px; }
+.event-nav { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); }
+.event-nav a { color: var(--navy); font-weight: 600; text-decoration: none; }
+.event-nav a:hover { text-decoration: underline; text-decoration-color: var(--lime); }
+.event h3 a { color: inherit; text-decoration: none; }
+.event h3 a:hover { text-decoration: underline; text-decoration-color: var(--lime); }

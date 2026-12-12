@@ -2,8 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader } from "@/components/Blocks";
 import { helplines } from "@/content/site";
-import { conditions } from "@/content/conditions";
+import { conditionBySlug, conditions } from "@/content/conditions";
 import { downloads } from "@/content/downloads";
+
+const shortReads = ["exam-stress-and-performance-anxiety", "adhd", "sleep-problems"]
+  .map((s) => conditionBySlug(s))
+  .filter((c): c is NonNullable<typeof c> => Boolean(c));
 
 export const metadata: Metadata = {
   title: "Resources and helplines",
@@ -31,6 +35,24 @@ export default function ResourcesPage() {
           </div>
         </div>
       </section>
+      <section className="band" id="read">
+        <div className="wrap">
+          <p className="kicker">Short reads</p>
+          <h2>Five minutes that might help</h2>
+          <p className="lead" style={{ marginTop: 16 }}>Plain-language guides to what people ask us about most. General information, not a diagnosis.</p>
+          {/* Picks from the condition guides. Phase 3: dated articles, each reviewed by Dr Adnan. */}
+          <div className="grid" style={{ marginTop: 28 }}>
+            {shortReads.map((c) => (
+              <Link key={c.slug} href={`/conditions/${c.slug}/`} className="card">
+                <h3>{c.name}</h3>
+                <p>{c.summary}</p>
+                <span className="more">Read the guide</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="band mist">
         <div className="wrap">
           <h2>Guides for the people around you</h2>
@@ -50,13 +72,12 @@ export default function ResourcesPage() {
       </section>
       <section className="band">
         <div className="wrap">
-          <h2>Guides to common conditions</h2>
+          <h2>All condition guides</h2>
           <ul className="pills" style={{ marginTop: 16 }}>
             {conditions.map((c) => (
               <li key={c.slug}><Link href={`/conditions/${c.slug}/`}>{c.name}</Link></li>
             ))}
           </ul>
-          {/* Phase 3: articles section, each reviewed and dated by Dr Adnan */}
         </div>
       </section>
       {downloads.length > 0 && (
