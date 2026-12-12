@@ -3,6 +3,8 @@ import Link from "next/link";
 import { CtaBand, FaqList, Locations, PageHeader, VisitSteps } from "@/components/Blocks";
 import { faqs } from "@/content/faqs";
 
+const onPage = ["Is everything I share kept confidential?", "How long is the first appointment?", "What should I bring?"];
+
 export const metadata: Metadata = {
   title: "Your visit",
   description: "Timings, locations, what to bring and what to expect at your first visit to Healing Hands Clinic, Mazgaon.",
@@ -12,7 +14,7 @@ export const metadata: Metadata = {
 export default function YourVisit() {
   return (
     <>
-      <PageHeader title="Your visit" lead="Feeling nervous before seeing a psychiatrist is completely normal. Here's exactly what to expect, so nothing comes as a surprise." crumbs={[{ href: "/your-visit/", label: "Your visit" }]} />
+      <PageHeader title="Your visit" lead="Nervous about seeing a psychiatrist? That's normal. Here's what to expect, so nothing comes as a surprise." crumbs={[{ href: "/your-visit/", label: "Your visit" }]} />
 
       <section className="band">
         <div className="wrap">
@@ -58,7 +60,8 @@ export default function YourVisit() {
             <h2>Questions about visiting</h2>
             <p>See <Link href="/faqs/">all FAQs</Link> for more.</p>
           </div>
-          <FaqList items={faqs.filter((f) => f.tags?.includes("visit")).slice(0, 6)} />
+          {/* Skip the FAQs this page already answers above (confidentiality, length, what to bring). */}
+          <FaqList items={faqs.filter((f) => f.tags?.includes("visit") && !onPage.includes(f.q)).slice(0, 5)} />
         </div>
       </section>
       <CtaBand />
