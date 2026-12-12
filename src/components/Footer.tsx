@@ -41,9 +41,11 @@ export function Footer() {
           <h2>Contact</h2>
           <ul>
             <li>Appointments, call or WhatsApp: <a href={telLink(contact.booking)}>{contact.booking}</a></li>
-            <li>Other numbers: {contact.otherPhones.map((p, i) => (
-              <span key={p}>{i > 0 && ", "}<a href={telLink(p)}>{p}</a></span>
-            ))}</li>
+            {contact.showOtherPhones && (
+              <li>Other numbers: {contact.otherPhones.map((p, i) => (
+                <span key={p}>{i > 0 && ", "}<a href={telLink(p)}>{p}</a></span>
+              ))}</li>
+            )}
             <li><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
             <li><Link href="/about/">About Healing Hands</Link></li>
             <li><Link href="/families/">For families and carers</Link></li>

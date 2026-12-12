@@ -4,6 +4,7 @@ import "./globals.css";
 import { CrisisStrip, Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Reveal } from "@/components/Reveal";
+import { MobileBookBar } from "@/components/MobileBookBar";
 import { contact, doctor, instagramUrl, locations, site } from "@/content/site";
 
 // Fonts are self-hosted from src/app/fonts (latin subset, variable weight; SIL OFL 1.1), so the
@@ -13,10 +14,10 @@ const body = localFont({ src: "./fonts/source-sans-3-latin-var.woff2", weight: "
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: `${site.name} | Psychiatrist in Mazgaon, Mumbai | ${doctor.name}`, template: `%s | ${site.name}` },
+  title: { default: site.title, template: `%s | ${site.shortName}` },
   description: site.description,
   // No title or description here: Next.js then uses each page's own, so a shared link to a page previews that page.
-  openGraph: { siteName: site.name, type: "website", locale: "en_IN" },
+  openGraph: { siteName: site.shortName, type: "website", locale: "en_IN" },
   alternates: { canonical: "./" },
   robots: site.launched ? { index: true, follow: true } : { index: false, follow: false },
 };
@@ -72,6 +73,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Header />
         <main id="main">{children}</main>
         <Footer />
+        <MobileBookBar />
         <Reveal />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </body>

@@ -5,7 +5,7 @@ import { doctor, locations, otherPlaces } from "@/content/site";
 
 export const metadata: Metadata = {
   title: `About ${doctor.name}`,
-  description: `${doctor.name}, ${doctor.quals}. Consultant psychiatrist at Healing Hands Clinic, Mazgaon, Mumbai.`,
+  description: `${doctor.name}, ${doctor.quals}. Founder and lead psychiatrist of Healing Hands, Mazgaon, Mumbai.`,
 };
 
 const education = [

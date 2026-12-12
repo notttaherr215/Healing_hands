@@ -1,3 +1,8 @@
+import { visitFacts } from "./site";
+
+// A confirmed visit fact (site.ts) replaces the holding answer below.
+const fact = (label: string) => visitFacts.find((f) => f.label === label)?.value;
+
 export type Faq = { q: string; a: string; tags?: string[] };
 
 export const faqs: Faq[] = [
@@ -14,10 +19,10 @@ export const faqs: Faq[] = [
   { q: "From what age do you see children?", a: "We see children from early childhood through adolescence. For developmental concerns such as delayed speech or autism, earlier assessment is better, so there is no need to wait.", tags: ["child"] },
   { q: "Will an assessment label my child?", a: "An assessment is about understanding your child, not labelling them. A clear picture helps you, the school and your child get the right support. We explain every finding in plain language and you decide what to share with the school.", tags: ["child"] },
   { q: "Can you help with disability certificates and school support?", a: "Yes. We guide families on disability certification, government schemes and school accommodations, and can coordinate with schools when it helps your child.", tags: ["child"] },
-  { q: "How long is the first appointment?", a: "The first consultation usually takes longer than follow-ups, as we want to understand the full picture. Developmental assessments for children may need more than one visit.", tags: ["visit"] }, // TODO-DOCTOR: add typical durations
+  { q: "How long is the first appointment?", a: fact("First visit") ?? "The first consultation usually takes longer than follow-ups, as we want to understand the full picture. Developmental assessments for children may need more than one visit.", tags: ["visit"] }, // TODO-DOCTOR: add typical durations
   { q: "What should I bring?", a: "Any previous prescriptions, medical reports, discharge summaries and a list of current medicines. For children, school reports, teachers' notes and any earlier assessments are very helpful.", tags: ["visit"] },
-  { q: "What are the consultation fees?", a: "Please call or WhatsApp the clinic for current fees.", tags: ["visit"] }, // TODO-DOCTOR: show fees or keep as is
-  { q: "Which languages are consultations in?", a: "Consultations are available in English and Hindi. Please ask if you prefer another language.", tags: ["visit"] }, // TODO-DOCTOR: confirm languages (Marathi, Urdu, Gujarati?)
-  { q: "Do you offer online consultations?", a: "Please contact the clinic to ask whether an online consultation is suitable for you. Some assessments, especially for children, are best done in person.", tags: ["visit"] }, // TODO-DOCTOR: confirm teleconsultation
+  { q: "What are the consultation fees?", a: "Fees depend on the service you need. Call or WhatsApp the clinic and we'll tell you before you book.", tags: ["visit"] }, // Fees depend on the service, so none are listed (Taher, 12 Dec 2026).
+  { q: "Which languages are consultations in?", a: fact("Languages") ?? "Consultations are available in English and Hindi. Please ask if you prefer another language.", tags: ["visit"] }, // TODO-DOCTOR: confirm languages (Marathi, Urdu, Gujarati?)
+  { q: "Do you offer online consultations?", a: fact("Online consultations") ?? "Please contact the clinic to ask whether an online consultation is suitable for you. Some assessments, especially for children, are best done in person.", tags: ["visit"] }, // TODO-DOCTOR: confirm teleconsultation
   { q: "What if I need help urgently or at night?", a: "Healing Hands is not an emergency service. If you or someone else is in immediate danger, call 112 or go to the nearest hospital emergency department. For free 24×7 support, call Tele MANAS on 14416." },
 ];

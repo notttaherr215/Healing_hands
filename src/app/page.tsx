@@ -1,12 +1,11 @@
 import Link from "next/link";
 import Image from "next/image";
-import { CtaBand, Locations, OutreachCards, ServiceTiles, VisitSteps } from "@/components/Blocks";
-import { CosyCorner, FlowLine, Icon, MindLine } from "@/components/Art";
+import { CtaBand, OutreachCards, ServiceTiles } from "@/components/Blocks";
+import { CosyCorner, MindLine } from "@/components/Art";
 import { MotionToggle } from "@/components/MotionToggle";
 import { services } from "@/content/services";
 import { mindThoughts, safePoints, settleWords } from "@/content/home";
-import { pillars } from "@/content/hub";
-import { contact, doctor, photos, waLink } from "@/content/site";
+import { contact, doctor, locations, mapLink, otherPlaces, photos, waLink } from "@/content/site";
 
 export default function Home() {
   return (
@@ -15,6 +14,17 @@ export default function Home() {
         <div className="wrap">
           <p className="kicker">Healing Hands, Mazgaon, Mumbai</p>
           <h1>The thoughts you never say out loud.</h1>
+          {/* The offer and both ways to book sit in the first screen, above the art (Dec 2026 audit). */}
+          <p className="lead mind-offer">
+            Psychiatry, therapy and family support for every age. Evenings, Monday to Saturday, in Mazgaon. You don&apos;t need a
+            crisis or the right words to start.
+          </p>
+          <div className="btns">
+            <Link href="/contact/" className="btn btn-primary">Book a first visit</Link>
+            <a href={waLink("Hello, I would like to book an appointment at Healing Hands Clinic.")} className="btn btn-ghost">
+              WhatsApp {contact.whatsappDisplay}
+            </a>
+          </div>
           <div className="mind-stage">
             <div className="mind-art"><MindLine /></div>
             <ul className="mind-thoughts" aria-label="Thoughts people often keep to themselves">
@@ -25,15 +35,6 @@ export default function Home() {
             <MotionToggle />
           </div>
           <p className="mind-truth">Ugly, honest, human. And far more common than anyone admits.</p>
-          <p className="lead">
-            You don&apos;t need a crisis, a diagnosis or the right words. One conversation is enough to start.
-          </p>
-          <div className="btns">
-            <Link href="/contact/" className="btn btn-primary">Book a first visit</Link>
-            <a href={waLink("Hello, I would like to book an appointment at Healing Hands Clinic.")} className="btn btn-ghost">
-              WhatsApp {contact.whatsappDisplay}
-            </a>
-          </div>
         </div>
       </section>
 
@@ -57,30 +58,16 @@ export default function Home() {
               <p>
                 Founded and led by psychiatrist {doctor.name}. Every plan starts with listening, and is made with you.
               </p>
+              <p className="grow-note">
+                <b>Growing:</b> we&apos;re opening our doors to psychologists, special educators and therapists.{" "}
+                <Link href="/referrals-and-talks/#join">Work with us</Link>
+              </p>
               <div className="btns">
                 <Link href="/about/" className="btn btn-navy">How Healing Hands works</Link>
                 <Link href="/about/dr-adnan/" className="btn btn-ghost">Meet Dr Adnan</Link>
               </div>
             </div>
           </div>
-        </div>
-      </section>
-
-      <section className="band mist reveal">
-        <div className="wrap">
-          <p className="kicker">What we do</p>
-          <h2>Five ways in</h2>
-          <ul className="pillars">
-            {pillars.map((p) => (
-              <li key={p.title}>
-                <Link href={p.href} className="pillar">
-                  <span className="icon"><Icon name={p.icon} size={26} /></span>
-                  <strong>{p.title}</strong>
-                  <span>{p.body}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
 
@@ -95,10 +82,10 @@ export default function Home() {
             <div className="safe-art"><CosyCorner /></div>
           </div>
           <div className="safe-body">
-            {/* TODO-DOCTOR: swap in real photos of the entrance, waiting area and consultation room (no people). */}
+            {/* TODO-DOCTOR: add daylight photos of the entrance, waiting area and consultation room (no people). */}
             <figure className="safe-photo">
-              <Image src={photos.room.src} width={photos.room.width} height={photos.room.height} alt={photos.room.alt} sizes="(min-width: 900px) 340px, 100vw" />
-              <figcaption>A corner of the consultation room</figcaption>
+              <Image src={photos.clinic.src} width={photos.clinic.width} height={photos.clinic.height} alt={photos.clinic.alt} sizes="(min-width: 900px) 340px, 100vw" />
+              <figcaption>The clinic door, Loonat Manzil, Mazgaon</figcaption>
             </figure>
             <ul className="safe-points">
               {safePoints.map((p) => (
@@ -106,20 +93,17 @@ export default function Home() {
               ))}
             </ul>
           </div>
-        </div>
-      </section>
-
-      <section className="band mist reveal">
-        <div className="wrap">
-          <div className="section-head">
-            <div>
-              <p className="kicker">Beyond the clinic</p>
-              <h2>Out in the community</h2>
-              <p className="lead" style={{ marginTop: 16 }}>Conferences, school workshops and evenings with fellow doctors.</p>
+          {/* The full address and timings for both places are in the footer and on Your visit. */}
+          <div className="findus">
+            <p>
+              <b>{locations[0].name}</b> · {locations[0].lines.join(", ")} · {locations[0].hours}
+              <br />Also at {otherPlaces[0].name}: {otherPlaces[0].when}
+            </p>
+            <div className="btns">
+              <a className="btn btn-ghost" href={mapLink(locations[0].mapQuery)}>Open in Google Maps</a>
+              <Link href="/your-visit/" className="btn btn-ghost">Your first visit</Link>
             </div>
-            <Link href="/community/" className="btn btn-ghost">All events</Link>
           </div>
-          <OutreachCards />
         </div>
       </section>
 
@@ -136,21 +120,17 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="band mist visit reveal">
-        <FlowLine />
+      <section className="band mist reveal">
         <div className="wrap">
-          <p className="kicker">Your first visit</p>
-          <h2>What happens when you come in</h2>
-          <VisitSteps />
-          <p className="visit-more"><Link href="/your-visit/">Timings, directions and what to bring</Link></p>
-        </div>
-      </section>
-
-      <section className="band reveal">
-        <div className="wrap">
-          <p className="kicker">Where to find us</p>
-          <h2>Come and see us</h2>
-          <div style={{ marginTop: 40 }}><Locations /></div>
+          <div className="section-head">
+            <div>
+              <p className="kicker">Beyond the clinic</p>
+              <h2>Out in the community</h2>
+              <p className="lead" style={{ marginTop: 16 }}>Conferences, school workshops and evenings with fellow doctors.</p>
+            </div>
+            <Link href="/community/" className="btn btn-ghost">All events</Link>
+          </div>
+          <OutreachCards />
         </div>
       </section>
 

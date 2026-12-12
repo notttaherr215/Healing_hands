@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CtaBand, FaqList, Locations, PageHeader, VisitSteps } from "@/components/Blocks";
+import { CtaBand, FaqList, Locations, PageHeader, VisitFacts, VisitSteps } from "@/components/Blocks";
 import { faqs } from "@/content/faqs";
+import { shownVisitFacts } from "@/content/site";
 
 const onPage = ["Is everything I share kept confidential?", "How long is the first appointment?", "What should I bring?"];
 
 export const metadata: Metadata = {
   title: "Your visit",
-  description: "Timings, locations, what to bring and what to expect at your first visit to Healing Hands Clinic, Mazgaon.",
+  description: "Timings, locations, what to bring and what to expect at your first visit to Healing Hands, Mazgaon, Mumbai.",
 };
 
 
@@ -39,8 +40,11 @@ export default function YourVisit() {
             <div className="callout">
               <p><b>Confidentiality.</b> What you share is confidential, as the Mental Healthcare Act 2017 requires. It is shared only with your consent or where the law requires it.</p>
             </div>
-            {/* TODO-DOCTOR: typical first-visit length, fees, languages, online consultations */}
-            <p style={{ marginTop: 16 }}>The first consultation usually takes longer than follow-ups. For fees, please call or WhatsApp the clinic.</p>
+            {/* Visit length, online and languages appear here once filled in visitFacts (site.ts). */}
+            <VisitFacts />
+            {shownVisitFacts.length === 0 && (
+              <p style={{ marginTop: 16 }}>The first consultation usually takes longer than follow-ups. Fees depend on the service: call or WhatsApp and we&apos;ll tell you before you book.</p>
+            )}
             <p>Coming because you&apos;re worried about someone else? Read our <Link href="/families/">guide for families and carers</Link>.</p>
             <p>Healing Hands is not an emergency service. In an emergency call <a href="tel:112">112</a>.</p>
           </div>

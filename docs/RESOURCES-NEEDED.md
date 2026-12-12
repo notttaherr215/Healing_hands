@@ -104,3 +104,23 @@ psychiatrist. Nothing about the team, partners or numbers has been invented, so 
 32. **ANCIAPP stage photos (now on the Community page):** the felicitation and the group photo show other
     psychiatrists. Check they are fine with being on the site, or tell us to take them down.
 33. **Instagram:** @healing128110 is linked (Taher, 11 Dec 2026). Confirm it is the clinic's public account.
+
+## Added 12 Dec 2026 (after the critic's audit)
+
+The site now has hidden spaces for the facts people look for before they book. Fees stay off the site because
+they depend on the service (Taher, 12 Dec 2026). Each one appears on the
+contact page, Your visit and the FAQs as soon as it has an answer (`visitFacts` in `src/content/site.ts`).
+Nothing shows until then, so nothing is guessed.
+
+34. **Before you come:**
+    a. **First visit:** how long does it usually take? And a follow-up?
+    b. **Online consultations:** yes or no? If yes, for whom (follow-ups only, or first visits too), and by
+       what (WhatsApp video, Google Meet)?
+    c. **Languages:** which languages can people see you in? (The booking form offers English, Hindi, Marathi
+       and Urdu.)
+35. **One booking number:** the site now shows only +91 99209 80723. Is WhatsApp active on it? Should the
+    other two numbers (+91 90679 80717, +91 73875 52533) come back anywhere?
+36. **Clinic photos:** two or three plain daylight phone photos of the entrance, the waiting area and the
+    consultation room, with no people in them. Until then the home page shows the clinic door photo.
+37. **Email (Taher):** set up hello@healingahand.com with Cloudflare Email Routing (steps in docs/EMAIL.md).
+
