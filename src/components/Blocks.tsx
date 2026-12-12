@@ -245,7 +245,7 @@ export function OutreachList() {
           <figure className={e.photo ? "event-media" : "event-media is-icon"}><EventMedia e={e} sizes="(min-width: 760px) 300px, 100vw" /></figure>
           <div className="event-text">
             <span className="tag">{e.kind}</span>
-            <h3>{e.title}</h3>
+            <h3><Link href={`/community/${e.id}/`}>{e.title}</Link></h3>
             <p className="event-meta">{eventMeta(e)}</p>
             <p>{e.body}</p>
             {e.gallery && (
@@ -277,7 +277,7 @@ export function OutreachCards() {
     <ul className="ecards">
       {withPhotos.map((e) => (
         <li key={e.id}>
-          <Link href={`/community/#${e.id}`} className="ecard">
+          <Link href={`/community/${e.id}/`} className="ecard">
             <span className="ecard-media">
               <EventMedia e={e} sizes="(min-width: 900px) 360px, 100vw" />
             </span>
