@@ -5,7 +5,7 @@ import { atAGlance } from "@/content/site";
 
 // The home page's "at a glance" strip. The page is built ahead of time, so the HTML carries the
 // figures as they were at build time. In the browser they are worked out again from today's date
-// (the years roll over each January, the patient count grows each month) and count up from zero
+// (the years roll over each January) and count up from zero
 // when the strip scrolls into view. Without JavaScript, or when the visitor prefers reduced motion,
 // the final figures simply show. The numbers are written straight to the page, so React does not
 // re-render 60 times a second.

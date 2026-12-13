@@ -11,7 +11,7 @@ import { services } from "@/content/services";
 
 const places = [
   ...locations.map((l) => ({ name: l.name, when: l.hours, days: l.hoursSchema.days })),
-  ...otherPlaces.map((o) => ({ name: o.name, when: o.when, days: ["Thursday"] })), // TODO: derive days if more places are added
+  ...otherPlaces.map((o) => ({ name: o.name, when: o.when, days: o.days }))
 ];
 const weekdays = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 const times = ["Earlier in the session", "Later in the session", "Any time"];

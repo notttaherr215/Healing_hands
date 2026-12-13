@@ -7,7 +7,7 @@ import { shownVisitFacts } from "@/content/site";
 const onPage = ["Is everything I share kept confidential?", "How long is the first appointment?", "What should I bring?"];
 
 export const metadata: Metadata = {
-  title: "Your visit: timings and directions, Mazgaon and Dongri",
+  title: "Your visit: timings and directions, Mazgaon and four hospitals",
   description: "Timings, locations, what to bring and what to expect at your first visit to Healing Hands, Mazgaon, Mumbai.",
 };
 

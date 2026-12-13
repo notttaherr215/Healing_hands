@@ -43,7 +43,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* See atAGlance in site.ts for the NMC note on the patient count. */}
+      {/* Facts only, no patient counts (NMC): see atAGlance in site.ts. */}
       <section className="glance" aria-label="Healing Hands at a glance">
         <div className="wrap">
           <Glance serviceCount={services.length + 1} />
@@ -105,11 +105,11 @@ export default function Home() {
               ))}
             </ul>
           </div>
-          {/* The full address and timings for both places are in the footer and on Your visit. */}
+          {/* Full addresses and timings for every place are in the footer and on Your visit. */}
           <div className="findus">
             <p>
               <b>{locations[0].name}</b> · {locations[0].lines.join(", ")} · {locations[0].hours}
-              <br />Also at {otherPlaces[0].name}: {otherPlaces[0].when}
+              {otherPlaces.map((o) => <span key={o.id}><br />Also at {o.name}: {o.when}</span>)}
             </p>
             <div className="btns">
               <a className="btn btn-ghost" href={mapLink(locations[0].mapQuery)}>Open in Google Maps</a>

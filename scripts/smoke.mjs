@@ -88,7 +88,7 @@ for (const vp of [{ name: "desktop", width: 1280, height: 900 }, { name: "phone"
   const empty = await page.evaluate(() => ({ focus: document.activeElement?.getAttribute("name"), invalid: document.querySelector("input[name=name]")?.getAttribute("aria-invalid"), opened: window.__opened.length }));
   if (empty.focus !== "name" || empty.invalid !== "true" || empty.opened) problems.push(`booking form: empty name not handled (${JSON.stringify(empty)})`);
   await page.fill("input[name=name]", "Smoke test");
-  await page.locator(".place").nth(1).click();
+  await page.locator(".place", { hasText: "Dongri" }).click();
   const days = await page.$$eval(".days input", (els) => els.map((e) => e.value));
   if (days.join() !== "Thursday") problems.push(`booking form: Dongri shows days [${days}], expected [Thursday]`);
   await page.click("button[value=whatsapp]");
