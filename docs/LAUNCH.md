@@ -31,7 +31,7 @@ facts only he can give.
 - [ ] Clinical check of the condition guides, service pages and the families page.
 - [ ] Hub wording, team, roles and partners: `docs/RESOURCES-NEEDED.md` items 28 to 33.
 - [ ] Visit length, online consultations, languages: item 34 (they appear on the site once filled in).
-- [ ] Year he started practising (turns "3+" into "In practice since 20…"), dates and roles for the
+- [ ] Year he started practising (turns "7+" into "In practice since 20…"), dates and roles for the
   outreach events, including the Ashara Mubaraka camps.
 - [ ] Consent from the psychiatrists in the ANCIAPP stage photos (item 32).
 - [ ] Privacy notice read by someone who knows the DPDP Act 2023 and Rules 2025.

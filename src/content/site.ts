@@ -154,13 +154,15 @@ export const otherPlaces: OtherPlace[] = [
 ];
 
 /**
- * The home page's "at a glance" facts. NMC's 2026 advertising guideline (clause 8.1(iii)) forbids
- * advertising "personal achievements or professional success rates or number of patients treated",
- * so this shows plain facts only: never patient counts, success rates or rankings.
- * TODO-DOCTOR: the year he started practising, so "3+" can become "In practice since 20…".
+ * The home page's "at a glance" facts.
+ * NMC's 2026 advertising guideline (clause 8.1(iii)) forbids advertising "personal achievements or
+ * professional success rates or number of patients treated". Taher asked on 13 Dec 2026 to show
+ * 7+ years and 25,000+ patients seen in the last 7 years, knowing this risk.
+ * TODO-DOCTOR: Dr Adnan to confirm both figures and that he accepts the patient count under NMC 8.1(iii).
  */
 export const atAGlance = [
-  { figure: "3+", label: "years in practice as a psychiatrist" },
+  { figure: "7+", label: "years in practice as a psychiatrist" },
+  { figure: "25,000+", label: "patients seen in the last 7 years" },
   { figure: String(locations.length + otherPlaces.length), label: "places to be seen: Mazgaon and Dongri" },
   { figure: String(locations[0].hoursSchema.days.length), label: "evenings a week, 5 to 9 pm" },
 ];
