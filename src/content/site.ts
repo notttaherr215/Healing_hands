@@ -115,8 +115,7 @@ export type Location = {
   directions: string;
 };
 
-// Dr Adnan's own clinic. (An ACI Hospitals, Kemps Corner listing from the flyer was removed in
-// Dec 2026: the family says it is not correct.)
+// Dr Adnan's own clinic.
 // Other places where Dr Adnan consults are in otherPlaces below.
 export const locations: Location[] = [
   {
@@ -139,44 +138,60 @@ export const locations: Location[] = [
   },
 ];
 
-// Other places where patients can see Dr Adnan on set days.
-// TODO-DOCTOR: exact address and pincode for each; more places to add.
-export type OtherPlace = { id: string; name: string; lines: string[]; when: string; mapQuery: string };
+// Hospitals where patients can see Dr Adnan on set days (Taher, 13 Dec 2026). `days` drives the
+// day choices in the booking form. ACI Cumballa Hill Hospital was taken off in Dec 2026 and put
+// back on 13 Dec 2026 with Saturday 4 to 5 pm, on Taher's word.
+// TODO-DOCTOR: confirm each place's name, timings and Google Maps pin (mapQuery is a search, not a pin).
+export type OtherPlace = { id: string; name: string; lines: string[]; when: string; days: string[]; mapQuery: string };
 
 export const otherPlaces: OtherPlace[] = [
+  {
+    id: "bhabha-bandra",
+    name: "K. B. Bhabha Hospital, Bandra",
+    lines: ["R. K. Patkar Marg", "Bandra West, Mumbai"],
+    when: "Monday to Saturday, 9.00 am to 12.00 noon",
+    days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    mapQuery: "K B Bhabha Hospital, Bandra West, Mumbai",
+  },
   {
     id: "unity-dongri",
     name: "Unity Diagnostics Centre, Dongri",
     lines: ["Decor Tower, Khadak", "Dongri, Mumbai"],
-    when: "Thursdays, 4.00 pm to 8.00 pm", // confirmed by Taher, 11 Dec 2026
+    when: "Thursdays, 4.00 pm to 5.00 pm",
+    days: ["Thursday"],
     mapQuery: "Unity Diagnostics Centre, Decor Tower, Khadak, Dongri, Mumbai",
+  },
+  {
+    id: "noor-mohammad-ali-road",
+    name: "Noor Hospital, Mohammad Ali Road",
+    lines: ["Mohammad Ali Road", "Mumbai"],
+    when: "Saturdays, 10.00 am to 11.00 am",
+    days: ["Saturday"],
+    mapQuery: "Noor Hospital, Mohammed Ali Road, Mumbai",
+  },
+  {
+    id: "aci-kemps-corner",
+    name: "ACI Cumballa Hill Hospital, Kemps Corner",
+    lines: ["August Kranti Marg, Kemps Corner", "Mumbai"],
+    when: "Saturdays, 4.00 pm to 5.00 pm",
+    days: ["Saturday"],
+    mapQuery: "ACI Cumballa Hill Hospital, Kemps Corner, Mumbai",
   },
 ];
 
 /**
- * The home page's "at a glance" facts. The years and the patient count grow on their own, so the
- * page stays current between rebuilds (the browser recalculates them on each visit).
- * NMC's 2026 advertising guideline (clause 8.1(iii)) forbids advertising "personal achievements or
- * professional success rates or number of patients treated". Taher asked on 13 Dec 2026 to show
- * the years and the patient count, knowing this risk.
- * TODO-DOCTOR: Dr Adnan to confirm the start year, the patient count and the monthly figure, and
- * that he accepts the patient count under NMC 8.1(iii). Re-base `patients` from real records once a year.
+ * The home page's "at a glance" facts. The years roll over on their own each January (the browser
+ * recalculates them on each visit). No patient counts: NMC's 2026 advertising guideline (clause
+ * 8.1(iii)) forbids advertising the "number of patients treated", and Taher removed it on 13 Dec 2026.
+ * TODO-DOCTOR: confirm the start year.
  */
 export const practice = {
   /** 2026 minus 7: "7+" in 2026, "8+" from 1 January 2027. */
   startYear: 2019,
-  /** 25,000 patients seen by December 2026 (Taher, 13 Dec 2026), then at least 200 more a month. */
-  patients: { base: 25000, asOf: { year: 2026, month: 12 }, perMonth: 200 },
 };
 
 export function yearsInPractice(now = new Date()) {
   return now.getFullYear() - practice.startYear;
-}
-
-export function patientsSeen(now = new Date()) {
-  const { base, asOf, perMonth } = practice.patients;
-  const months = (now.getFullYear() - asOf.year) * 12 + (now.getMonth() + 1 - asOf.month);
-  return base + Math.max(0, months) * perMonth;
 }
 
 export type GlanceFact = { id: string; value: number; plus?: boolean; label: string };
@@ -185,8 +200,7 @@ export type GlanceFact = { id: string; value: number; plus?: boolean; label: str
 export function atAGlance(now = new Date(), serviceCount = 0): GlanceFact[] {
   return [
     { id: "years", value: yearsInPractice(now), plus: true, label: "years in practice as a psychiatrist" },
-    { id: "patients", value: patientsSeen(now), plus: true, label: `patients seen since ${practice.startYear}` },
-    { id: "places", value: locations.length + otherPlaces.length, label: "places to be seen: Mazgaon and Dongri" },
+    { id: "places", value: locations.length + otherPlaces.length, label: "places to see him, from Mazgaon to Bandra" },
     { id: "days", value: 7, label: "days a week, with Sundays on request" },
     { id: "services", value: serviceCount, label: "services, from child psychiatry to community programmes" },
   ];

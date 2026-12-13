@@ -6,7 +6,6 @@ import { contact, doctor, locations, mapLink, otherPlaces, telLink, waLink } fro
 // numbers and hours stay in step with the English site.
 export function LanguagePage({ l }: { l: LangPage }) {
   const clinic = locations[0];
-  const dongri = otherPlaces[0];
   return (
     <div lang={l.code} dir={l.dir} className={`langpage lang-${l.code}`}>
       <section className="phead">
@@ -36,7 +35,9 @@ export function LanguagePage({ l }: { l: LangPage }) {
               {l.clinicHours}
             </p>
             <p><a href={mapLink(clinic.mapQuery)}>Google Maps</a></p>
-            <p>{l.dongri}<br /><a href={mapLink(dongri.mapQuery)}>Google Maps</a></p>
+            {otherPlaces.map((o) => (
+              <p key={o.id}>{l.places[o.id]}<br /><a href={mapLink(o.mapQuery)}>Google Maps</a></p>
+            ))}
             <h2 style={{ marginTop: 36 }}>{l.bookHeading}</h2>
             <p>{l.book}</p>
             <p><bdi dir="ltr">{contact.booking}</bdi> · <bdi dir="ltr">{contact.email}</bdi></p>

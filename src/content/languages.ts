@@ -19,7 +19,8 @@ export type LangPage = {
   doctorName: string;
   whereHeading: string;
   clinicHours: string;
-  dongri: string;
+  /** One line per hospital in otherPlaces (site.ts), keyed by its id. TODO-DOCTOR: check the wording. */
+  places: Record<string, string>;
   bookHeading: string;
   book: string;
   emergencyHeading: string;
@@ -52,7 +53,12 @@ export const languagePages: LangPage[] = [
     doctorName: "डॉ. अदनान कोलंबोवाला",
     whereHeading: "कहाँ और कब",
     clinicHours: "सोमवार से शनिवार, शाम 5 बजे से रात 9 बजे तक। रविवार अनुरोध पर।",
-    dongri: "यूनिटी डायग्नोस्टिक्स सेंटर, डोंगरी: हर गुरुवार, शाम 4 बजे से रात 8 बजे तक",
+    places: {
+      "bhabha-bandra": "के. बी. भाभा हॉस्पिटल, बांद्रा: सोमवार से शनिवार, सुबह 9 बजे से दोपहर 12 बजे तक",
+      "unity-dongri": "यूनिटी डायग्नोस्टिक्स सेंटर, डोंगरी: हर गुरुवार, शाम 4 बजे से 5 बजे तक",
+      "noor-mohammad-ali-road": "नूर हॉस्पिटल, मोहम्मद अली रोड: हर शनिवार, सुबह 10 बजे से 11 बजे तक",
+      "aci-kemps-corner": "एसीआई कम्बाला हिल हॉस्पिटल, केम्प्स कॉर्नर: हर शनिवार, शाम 4 बजे से 5 बजे तक",
+    },
     bookHeading: "अपॉइंटमेंट कैसे लें",
     book: "कॉल या WhatsApp करें। परामर्श अंग्रेज़ी और हिंदी में होते हैं।",
     emergencyHeading: "आपात स्थिति में",
@@ -83,7 +89,12 @@ export const languagePages: LangPage[] = [
     doctorName: "ڈاکٹر عدنان کولمبووالا",
     whereHeading: "کہاں اور کب",
     clinicHours: "پیر سے ہفتہ، شام 5 بجے سے رات 9 بجے تک۔ اتوار درخواست پر۔",
-    dongri: "یونٹی ڈائیگنوسٹکس سینٹر، ڈونگری: ہر جمعرات، شام 4 بجے سے رات 8 بجے تک",
+    places: {
+      "bhabha-bandra": "کے۔ بی۔ بھابھا ہسپتال، باندرہ: پیر سے ہفتہ، صبح 9 بجے سے دوپہر 12 بجے تک",
+      "unity-dongri": "یونٹی ڈائیگنوسٹکس سینٹر، ڈونگری: ہر جمعرات، شام 4 بجے سے 5 بجے تک",
+      "noor-mohammad-ali-road": "نور ہسپتال، محمد علی روڈ: ہر ہفتہ، صبح 10 بجے سے 11 بجے تک",
+      "aci-kemps-corner": "اے سی آئی کمبالا ہل ہسپتال، کیمپس کارنر: ہر ہفتہ، شام 4 بجے سے 5 بجے تک",
+    },
     bookHeading: "اپائنٹمنٹ کیسے لیں",
     // Urdu consultations are not confirmed yet (faqs.ts), so this only invites people to ask.
     book: "کال یا واٹس ایپ کریں۔ مشورہ انگریزی اور ہندی میں ہوتا ہے؛ اگر آپ اردو میں بات کرنا چاہیں تو ضرور پوچھیں۔",
