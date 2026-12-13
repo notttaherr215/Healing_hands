@@ -68,7 +68,7 @@ export const safePoints = [
   },
   {
     title: "Evenings, so life carries on",
-    body: "Monday to Saturday, 5 to 9 pm. No time off work or school.",
+    body: "Monday to Saturday, 5 to 9 pm, and Sundays on request. No time off work or school.",
   },
   {
     title: "No wrong way to begin",

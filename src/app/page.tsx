@@ -3,11 +3,12 @@ import Link from "next/link";
 import Image from "next/image";
 import { CtaBand, OutreachCards, ServiceTiles } from "@/components/Blocks";
 import { CosyCorner, MindLine } from "@/components/Art";
+import { Glance } from "@/components/Glance";
 import { MotionToggle } from "@/components/MotionToggle";
 import { services } from "@/content/services";
 import { mindThoughts, safePoints, settleWords } from "@/content/home";
 import { languageAlternates } from "@/content/languages";
-import { atAGlance, contact, doctor, locations, mapLink, otherPlaces, photos, waLink } from "@/content/site";
+import { contact, doctor, locations, mapLink, otherPlaces, photos, waLink } from "@/content/site";
 
 export const metadata: Metadata = { alternates: languageAlternates("/") };
 
@@ -20,7 +21,7 @@ export default function Home() {
           <h1>The thoughts you never say out loud.</h1>
           {/* The offer and both ways to book sit in the first screen, above the art (Dec 2026 audit). */}
           <p className="lead mind-offer">
-            Psychiatry, therapy and family support for every age. Evenings, Monday to Saturday, in Mazgaon. You don&apos;t need a
+            Psychiatry, therapy and family support for every age. Evenings, Monday to Saturday, and Sundays on request, in Mazgaon. You don&apos;t need a
             crisis or the right words to start.
           </p>
           <div className="btns">
@@ -45,11 +46,7 @@ export default function Home() {
       {/* See atAGlance in site.ts for the NMC note on the patient count. */}
       <section className="glance" aria-label="Healing Hands at a glance">
         <div className="wrap">
-          <ul>
-            {[...atAGlance, { figure: String(services.length), label: "specialist services under one roof" }].map((g) => (
-              <li key={g.label}><b>{g.figure}</b><span>{g.label}</span></li>
-            ))}
-          </ul>
+          <Glance serviceCount={services.length + 1} />
         </div>
       </section>
 
