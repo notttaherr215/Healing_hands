@@ -127,7 +127,7 @@ export const locations: Location[] = [
       "Matharpakdi Road, near RNZ Service Centre",
       "Mazgaon, Mumbai 400010",
     ],
-    hours: "Monday to Saturday, 5.00 pm to 9.00 pm",
+    hours: "Monday to Saturday, 5.00 pm to 9.00 pm. Sundays on request.", // Sundays on demand (Taher, 13 Dec 2026); not in hoursSchema because they are not regular hours
     hoursSchema: {
       days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
       opens: "17:00",
@@ -154,18 +154,43 @@ export const otherPlaces: OtherPlace[] = [
 ];
 
 /**
- * The home page's "at a glance" facts.
+ * The home page's "at a glance" facts. The years and the patient count grow on their own, so the
+ * page stays current between rebuilds (the browser recalculates them on each visit).
  * NMC's 2026 advertising guideline (clause 8.1(iii)) forbids advertising "personal achievements or
  * professional success rates or number of patients treated". Taher asked on 13 Dec 2026 to show
- * 7+ years and 25,000+ patients seen in the last 7 years, knowing this risk.
- * TODO-DOCTOR: Dr Adnan to confirm both figures and that he accepts the patient count under NMC 8.1(iii).
+ * the years and the patient count, knowing this risk.
+ * TODO-DOCTOR: Dr Adnan to confirm the start year, the patient count and the monthly figure, and
+ * that he accepts the patient count under NMC 8.1(iii). Re-base `patients` from real records once a year.
  */
-export const atAGlance = [
-  { figure: "7+", label: "years in practice as a psychiatrist" },
-  { figure: "25,000+", label: "patients seen in the last 7 years" },
-  { figure: String(locations.length + otherPlaces.length), label: "places to be seen: Mazgaon and Dongri" },
-  { figure: String(locations[0].hoursSchema.days.length), label: "evenings a week, 5 to 9 pm" },
-];
+export const practice = {
+  /** 2026 minus 7: "7+" in 2026, "8+" from 1 January 2027. */
+  startYear: 2019,
+  /** 25,000 patients seen by December 2026 (Taher, 13 Dec 2026), then at least 200 more a month. */
+  patients: { base: 25000, asOf: { year: 2026, month: 12 }, perMonth: 200 },
+};
+
+export function yearsInPractice(now = new Date()) {
+  return now.getFullYear() - practice.startYear;
+}
+
+export function patientsSeen(now = new Date()) {
+  const { base, asOf, perMonth } = practice.patients;
+  const months = (now.getFullYear() - asOf.year) * 12 + (now.getMonth() + 1 - asOf.month);
+  return base + Math.max(0, months) * perMonth;
+}
+
+export type GlanceFact = { id: string; value: number; plus?: boolean; label: string };
+
+/** Built from the date passed in, so the server and the visitor's browser use the same rules. */
+export function atAGlance(now = new Date(), serviceCount = 0): GlanceFact[] {
+  return [
+    { id: "years", value: yearsInPractice(now), plus: true, label: "years in practice as a psychiatrist" },
+    { id: "patients", value: patientsSeen(now), plus: true, label: `patients seen since ${practice.startYear}` },
+    { id: "places", value: locations.length + otherPlaces.length, label: "places to be seen: Mazgaon and Dongri" },
+    { id: "days", value: 7, label: "days a week, with Sundays on request" },
+    { id: "services", value: serviceCount, label: "services, from child psychiatry to community programmes" },
+  ];
+}
 
 // Every place a patient can book, for the contact form.
 export const allPlaces = [...locations.map((l) => l.name), ...otherPlaces.map((o) => o.name)];
