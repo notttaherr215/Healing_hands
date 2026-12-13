@@ -26,4 +26,13 @@ f = ImageOps.exif_transpose(Image.open(f"{src}/anciapp-srinagar-felicitation.jpe
 f.crop((180, 110, 1040, 755)).resize((960, 720), Image.LANCZOS).save(f"{out}/anciapp-felicitation.webp", "WEBP", quality=80, method=6)
 g = ImageOps.exif_transpose(Image.open(f"{src}/anciapp-srinagar-group-with-felicitations.jpeg")).convert("RGB")
 g.crop((120, 250, 1480, 1270)).resize((960, 720), Image.LANCZOS).save(f"{out}/anciapp-group.webp", "WEBP", quality=80, method=6)
+# E Ward Medical Practitioners' Association talk on neurodevelopmental disorders (photos sent as a scanned PDF,
+# pages saved as eward-ndd-talk-pageN.jpeg). Dr Adnan at the lectern; then two room shots, mostly from behind.
+# Held back: page 6 (delegates facing the camera) and the slide close-ups.
+e = Image.open(f"{src}/eward-ndd-talk-page8.jpeg").convert("RGB")
+e.crop((910, 910, 2367, 2854)).resize((720, 960), Image.LANCZOS).save(f"{out}/dr-adnan-eward-talk.webp", "WEBP", quality=82, method=6)
+e = Image.open(f"{src}/eward-ndd-talk-page11.jpeg").convert("RGB")
+e.crop((1047, 774, 3322, 2480)).resize((960, 720), Image.LANCZOS).save(f"{out}/eward-talk-room.webp", "WEBP", quality=80, method=6)
+e = Image.open(f"{src}/eward-ndd-talk-page7.jpeg").convert("RGB")
+e.crop((182, 1274, 2912, 3322)).resize((960, 720), Image.LANCZOS).save(f"{out}/eward-talk-slide.webp", "WEBP", quality=80, method=6)
 print("ok")

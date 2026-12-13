@@ -49,6 +49,37 @@ export const outreach: OutreachEvent[] = [
     ],
   },
   {
+    id: "eward-neurodevelopmental-talk",
+    kind: "Talk for doctors",
+    title: "Neurodevelopmental disorders, for general practitioners",
+    // From Taher, 13 Dec 2026, and the event photos and slides Dr Adnan sent (association banner, slide titles).
+    // TODO-DOCTOR: add the date and the venue, and confirm the talk's title as it should appear.
+    where: "The Bombay 'E' Ward Medical Practitioners' Association, Mumbai",
+    body: "A talk by Dr Adnan for general practitioners at the E Ward Medical Practitioners' Association on how to approach neurodevelopmental conditions in children: intellectual disability, communication disorders, autism spectrum disorder, ADHD, specific learning disorders and motor disorders, and what to ask parents when taking a developmental history. Family doctors are often the first to hear a parent's concern, so an early, careful first conversation helps a child reach the right assessment sooner.",
+    photo: {
+      src: "/images/dr-adnan-eward-talk.webp",
+      width: 720,
+      height: 960,
+      alt: "Dr Adnan Colombowala speaking at a lectern with the E Ward Medical Practitioners' Association emblem",
+    },
+    gallery: [
+      {
+        src: "/images/eward-talk-slide.webp",
+        width: 960,
+        height: 720,
+        alt: "A slide titled Approach to Neurodevelopmental Disorders on screen, with Dr Adnan Colombowala at the lectern and doctors seated at round tables",
+        caption: "Approach to neurodevelopmental disorders",
+      },
+      {
+        src: "/images/eward-talk-room.webp",
+        width: 960,
+        height: 720,
+        alt: "Doctors seated at round tables in a hall, facing a screen showing the talk's outline, with Dr Adnan Colombowala at the lectern",
+        caption: "With general practitioners from the association",
+      },
+    ],
+  },
+  {
     id: "st-xaviers-performance-anxiety",
     kind: "School workshop",
     title: "Overcoming Performance Anxiety",

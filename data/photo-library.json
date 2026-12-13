@@ -7,7 +7,7 @@
     "resources": "1NMqW9I5remgWnvooKREnG9lu3gQ_0ll6",
     "doNotUse": "1EoBeG2fkjTB8h4Yqwby0t_boy2jh2fID"
   },
-  "lastChecked": "2026-12-12",
+  "lastChecked": "2026-12-13",
   "items": [
     {
       "driveId": "1u0WJ0ODdsMmzLQEFqAOtFThDMo4FhVwV",
@@ -67,6 +67,85 @@
       "note": "Fellow psychiatrists on stage at a public conference.",
       "width": 960,
       "height": 720
+    },
+    {
+      "driveId": "1Z3IvBXGS-g3daMzgpJgKtldc_8sbZiEJ",
+      "drivePath": "Events/Scanned_20261213-1352.pdf",
+      "page": 8,
+      "status": "new",
+      "out": "public/images/dr-adnan-eward-talk.webp",
+      "crop": [
+        910,
+        910,
+        2367,
+        2854
+      ],
+      "size": [
+        720,
+        960
+      ],
+      "quality": 82,
+      "usedOn": "outreach.ts: eward-neurodevelopmental-talk photo",
+      "note": "Dr Adnan at the lectern; audience left out. Taher asked for these in the thread (file was not in a Best/ folder).",
+      "width": 720,
+      "height": 960
+    },
+    {
+      "driveId": "1Z3IvBXGS-g3daMzgpJgKtldc_8sbZiEJ",
+      "drivePath": "Events/Scanned_20261213-1352.pdf",
+      "page": 11,
+      "status": "new",
+      "out": "public/images/eward-talk-room.webp",
+      "crop": [
+        1047,
+        774,
+        3322,
+        2480
+      ],
+      "size": [
+        960,
+        720
+      ],
+      "quality": 80,
+      "usedOn": "outreach.ts: eward-neurodevelopmental-talk gallery",
+      "note": "Room from the back, delegates (doctors) mostly from behind.",
+      "width": 960,
+      "height": 720
+    },
+    {
+      "driveId": "1Z3IvBXGS-g3daMzgpJgKtldc_8sbZiEJ",
+      "drivePath": "Events/Scanned_20261213-1352.pdf",
+      "page": 7,
+      "status": "new",
+      "out": "public/images/eward-talk-slide.webp",
+      "crop": [
+        182,
+        1274,
+        2912,
+        3322
+      ],
+      "size": [
+        960,
+        720
+      ],
+      "quality": 80,
+      "usedOn": "outreach.ts: eward-neurodevelopmental-talk gallery",
+      "note": "Slide 'Approach to neurodevelopmental disorders' and the lectern; delegates from behind.",
+      "width": 960,
+      "height": 720
+    },
+    {
+      "driveId": "1Z3IvBXGS-g3daMzgpJgKtldc_8sbZiEJ",
+      "drivePath": "Events/Scanned_20261213-1352.pdf",
+      "page": 6,
+      "status": "skip",
+      "note": "Delegates facing the camera (identifiable third-party faces)."
+    },
+    {
+      "driveId": "145-UVsjrbDnQES8haTSmCwHOmFfRCk53",
+      "drivePath": "Events/IMG-20261008-WA0121.jpg",
+      "status": "skip",
+      "note": "School students' faces (St Xavier's workshop). Never published."
     }
   ]
 }
