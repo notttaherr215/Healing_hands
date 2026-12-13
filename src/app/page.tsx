@@ -42,7 +42,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Facts only: NMC forbids advertising patient numbers or achievements (see atAGlance in site.ts). */}
+      {/* See atAGlance in site.ts for the NMC note on the patient count. */}
       <section className="glance" aria-label="Healing Hands at a glance">
         <div className="wrap">
           <ul>
