@@ -11,6 +11,11 @@ const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || "";
 
 export const bookingOnline = Boolean(url && key);
 
+// WhatsApp reminders the day before a booked visit (supabase/reminders.sql, workers/reminders/).
+// The form offers them only once the WhatsApp sender is set up: build variable
+// NEXT_PUBLIC_WHATSAPP_REMINDERS=on in Cloudflare Pages (docs/REMINDERS.md).
+export const remindersOn = bookingOnline && process.env.NEXT_PUBLIC_WHATSAPP_REMINDERS === "on";
+
 export const timePrefs = ["Earlier in the session", "Later in the session", "Any time"] as const;
 export const startPrefs = ["As soon as possible", "This week", "Next week", "I'm flexible"] as const;
 
@@ -26,6 +31,8 @@ export type BookingRequest = {
   language: string;
   service: string | null;
   startPref: string | null;
+  /** The person ticked "Send me a WhatsApp reminder the day before" (supabase/reminders.sql). */
+  reminder: boolean;
 };
 
 export type StoredRequest = {
@@ -46,7 +53,12 @@ export type StoredRequest = {
   start_pref: string | null;
   confirmed_for: string | null;
   status: Status;
+  reminder_ok: boolean;
+  reminder_state: ReminderState | null;
+  reminder_at: string | null;
 };
+
+export type ReminderState = "queued" | "sent" | "failed" | "opted_out";
 
 export const statuses = ["new", "contacted", "booked", "closed"] as const;
 export type Status = (typeof statuses)[number];
@@ -116,6 +128,7 @@ export async function sendBooking(r: BookingRequest): Promise<string> {
       p_language: r.language,
       p_service: r.service,
       p_start_pref: r.startPref,
+      p_reminder: r.reminder,
     }),
   });
   if (res.ok) return String(await res.json());

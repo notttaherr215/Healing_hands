@@ -6,7 +6,7 @@ import { contact, locations, mailLink, otherPlaces, telLink, waLink } from "@/co
 import { bookingModes, keepRequestsDays } from "@/content/booking";
 import { services } from "@/content/services";
 import {
-  BookingError, bookingOnline, cleanName, normalisePhone, prettyPhone, sendBooking, startPrefs, timePrefs, type BookingRequest,
+  BookingError, bookingOnline, cleanName, normalisePhone, prettyPhone, remindersOn, sendBooking, startPrefs, timePrefs, type BookingRequest,
 } from "@/lib/booking";
 
 // Appointment requests. With Supabase configured (src/lib/booking.ts), "Send request" stores the
@@ -95,6 +95,7 @@ export function BookingForm() {
       language: String(d.get("language")),
       service: service && service !== "Not sure" ? service : null,
       startPref: String(d.get("start") || "") || null,
+      reminder: stored && remindersOn && d.get("reminder") === "yes",
     };
     const text = [
       "Hello, I would like to request an appointment at Healing Hands.",
@@ -266,6 +267,15 @@ export function BookingForm() {
               {fieldError("consent")}
             </span>
           </label>
+          {remindersOn && (
+            <label className="consent">
+              <input type="checkbox" name="reminder" value="yes" />
+              <span>
+                <b>Optional:</b> send me a WhatsApp reminder the day before my appointment. It gives only the date, time and
+                place, never my name or anything medical. Reply STOP to end reminders at any time.
+              </span>
+            </label>
+          )}
           <p className="hint" style={{ margin: 0 }}>
             Please don&apos;t include medical details; we&apos;ll talk about those in person. Visit lengths vary, so we&apos;ll
             confirm the exact time with you.

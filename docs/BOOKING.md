@@ -101,3 +101,7 @@ Pages variables set for production and preview. The steps are kept here in case 
 ## Not done yet (ideas)
 
 - WhatsApp alerts to the clinic (needs a WhatsApp Business API account).
+
+## WhatsApp reminders
+
+Optional reminders the day before a booked visit: see `docs/REMINDERS.md`.

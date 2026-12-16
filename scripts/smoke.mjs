@@ -126,6 +126,8 @@ let onlineChecked = false;
     await page.click("button[value=request]");
     await page.waitForSelector(".booking-done", { timeout: 5000 }).catch(() => null);
     const ref = await page.locator(".booking-done .ref").textContent().catch(() => null);
+    // The WhatsApp reminder box (when the build offers it) is opt-in: left unticked, nothing is asked for.
+    if (sent && sent.p_reminder !== false) problems.push(`online booking: reminder not opt-in (p_reminder=${JSON.stringify(sent.p_reminder)})`);
     if (ref !== "HH-TEST1" || sent?.p_place !== "Online consultation" || sent?.p_phone !== "+919820012345") problems.push(`online booking: request not sent or no reference shown (ref=${ref}, sent=${JSON.stringify(sent)})`);
     else onlineChecked = true;
   }
