@@ -7,7 +7,8 @@
   slot. The clinic confirms by call or WhatsApp. "WhatsApp instead" and "Email instead" still work.
   Places include every clinic and hospital in `src/content/site.ts`, plus online consultation and
   home visit (`src/content/booking.ts`).
-- **Clinic staff:** `https://healingahand.com/admin/` (not linked anywhere, not indexed). Sign in to see
+- **Clinic staff:** `https://healingahand.com/admin/` (not linked anywhere, not indexed). Enter your staff
+  email, open the one-time link Supabase emails you (no passwords), and see
   requests, call or WhatsApp the person in one tap, mark them New, Contacted, Booked or Closed, and
   delete them.
 - **Data:** Supabase, Mumbai region. Name, phone and booking preferences only, never symptoms. The public
@@ -27,9 +28,11 @@ Pages variables set for production and preview. The steps are kept here in case 
    and click **Run**. It should say "Success". If it complains about `pg_cron`, go to **Database**,
    **Extensions**, switch on `pg_cron`, and run the file again (it is safe to re-run).
 3. **Close public sign-ups.** **Authentication**, **Sign In / Providers**, **Email**: turn **off**
-   "Allow new users to sign up". Save.
-4. **Add the staff accounts.** **Authentication**, **Users**, **Add user**, **Create new user**: email and
-   a strong password, tick **Auto Confirm User**. Do this for Dr Adnan and for you.
+   "Allow new users to sign up". Save. Then **Authentication**, **URL Configuration**: Site URL
+   `https://healingahand.com/admin/`; Redirect URLs add `https://healingahand.com/admin/` and
+   `https://*.healing-hands-2qu.pages.dev/admin/`. Save.
+4. **Add the staff accounts.** **Authentication**, **Users**, **Add user**, **Send invitation** (or Create new
+   user with Auto Confirm). Do this for Dr Adnan and for you. Sign-in is by emailed link, so no password.
 5. **Make them staff.** Back in **SQL Editor**, run (with the real emails):
    ```sql
    insert into public.booking_admins (user_id)
@@ -51,7 +54,8 @@ Pages variables set for production and preview. The steps are kept here in case 
 
 ## Day to day
 
-- Bookmark `/admin/` on the phone. Sign-in lasts an hour, for that browser tab only.
+- Bookmark `/admin/` on the phone. Ask for a link, open it on the same phone. Sign-in lasts an hour, for that
+  browser tab only. Supabase's built-in mailer allows only a few links an hour, which is plenty for two people.
 - Keep clinical notes in the patient record, never in requests.
 - To delete someone's data on request: find them by name or reference and press **Delete**.
 

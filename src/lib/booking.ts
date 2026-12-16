@@ -100,15 +100,35 @@ export async function sendBooking(r: BookingRequest): Promise<string> {
 
 export type Session = { token: string; email: string; expiresAt: number };
 
-export async function signIn(email: string, password: string): Promise<Session> {
-  const res = await call("/auth/v1/token?grant_type=password", {
+/**
+ * Emails a one-time sign-in link (no passwords). The link comes back to /admin/ with the session in the
+ * URL fragment. create_user is false, so only staff accounts created in Supabase get a link.
+ */
+export async function sendSignInLink(email: string, redirectTo: string): Promise<void> {
+  const res = await call(`/auth/v1/otp?redirect_to=${encodeURIComponent(redirectTo)}`, {
     method: "POST",
     headers: headers(),
-    body: JSON.stringify({ email, password }),
+    body: JSON.stringify({ email, create_user: false }),
   });
-  if (!res.ok) throw new BookingError("auth");
-  const body = await res.json();
-  return { token: body.access_token, email: body.user?.email || email, expiresAt: Date.now() + (Number(body.expires_in) || 3600) * 1000 };
+  if (res.status === 429) throw new BookingError("busy");
+  // Unknown emails get the same answer as staff, so the page doesn't reveal who has an account.
+  if (!res.ok && res.status >= 500) throw new BookingError("unknown");
+}
+
+/** Reads the session that a sign-in link puts in the URL fragment (#access_token=...). */
+export function sessionFromHash(hash: string): Session | { error: string } | null {
+  const p = new URLSearchParams(hash.replace(/^#/, ""));
+  if (p.get("error")) return { error: p.get("error_description") || p.get("error") || "error" };
+  const token = p.get("access_token");
+  if (!token) return null;
+  let email = "";
+  try {
+    const part = token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
+    email = JSON.parse(atob(part)).email || "";
+  } catch {
+    /* the email is only shown on the page */
+  }
+  return { token, email, expiresAt: Date.now() + (Number(p.get("expires_in")) || 3600) * 1000 };
 }
 
 export async function signOut(s: Session): Promise<void> {

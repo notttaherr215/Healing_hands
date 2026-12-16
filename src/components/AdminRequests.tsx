@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import {
-  BookingError, bookingOnline, deleteRequest, listRequests, setStatus, signIn, signOut, statuses,
+  BookingError, bookingOnline, deleteRequest, listRequests, sendSignInLink, sessionFromHash, setStatus, signOut, statuses,
   type Session, type Status, type StoredRequest,
 } from "@/lib/booking";
 import { keepRequestsDays } from "@/content/booking";
@@ -34,10 +34,17 @@ export function AdminRequests() {
   const [tab, setTab] = useState<Status>("new");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [linkSent, setLinkSent] = useState("");
 
   useEffect(() => {
     // Read the saved sign-in after the first render, so server and browser HTML match.
+    // A sign-in link lands here with the session in the URL fragment. Save it, then wipe it from the
+    // address bar so the token isn't left in history or shared by accident.
+    const fromLink = sessionFromHash(window.location.hash);
+    if (fromLink) history.replaceState(null, "", window.location.pathname);
+    if (fromLink && "token" in fromLink) sessionStorage.setItem(KEY, JSON.stringify(fromLink));
     // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (fromLink && "error" in fromLink) setError("That sign-in link has expired or was already used. Please ask for a new one.");
     setSession(loadSession());
     setReady(true);
   }, []);
@@ -78,34 +85,44 @@ export function AdminRequests() {
 
   async function onSignIn(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const d = new FormData(e.currentTarget);
+    const email = String(new FormData(e.currentTarget).get("email") || "").trim();
+    if (!email) return;
     setBusy(true);
     try {
-      const s = await signIn(String(d.get("email") || "").trim(), String(d.get("password") || ""));
-      sessionStorage.setItem(KEY, JSON.stringify(s));
+      await sendSignInLink(email, `${window.location.origin}/admin/`);
       setError("");
-      setSession(s);
+      setLinkSent(email);
     } catch (err) {
-      setError(err instanceof BookingError && err.code === "network" ? "Couldn't reach the server." : "That email and password didn't work.");
+      setError(err instanceof BookingError && err.code === "busy" ? "Too many links asked for. Please wait a few minutes." : "Couldn't send the link. Check the connection and try again.");
     } finally {
       setBusy(false);
     }
   }
 
   if (!session) {
+    if (linkSent) {
+      return (
+        <div className="form" role="status" style={{ maxWidth: 520 }}>
+          <p style={{ margin: 0 }}>
+            If <b>{linkSent}</b> is a clinic staff account, a sign-in link is on its way. Open it on this device. It works once
+            and expires after an hour.
+          </p>
+          <div className="btns">
+            <button type="button" className="btn btn-ghost" onClick={() => setLinkSent("")}>Use a different email</button>
+          </div>
+        </div>
+      );
+    }
     return (
       <form className="form" onSubmit={onSignIn} style={{ maxWidth: 460 }}>
         <label>
-          Email
-          <input name="email" type="email" autoComplete="username" required />
+          Staff email
+          <input name="email" type="email" autoComplete="email" required />
         </label>
-        <label>
-          Password
-          <input name="password" type="password" autoComplete="current-password" required />
-        </label>
+        <p className="hint" style={{ margin: 0 }}>We&apos;ll email you a one-time sign-in link. No password needed.</p>
         {error && <p className="err" role="alert">{error}</p>}
         <div className="btns">
-          <button type="submit" className="btn btn-primary" disabled={busy}>{busy ? "Signing in…" : "Sign in"}</button>
+          <button type="submit" className="btn btn-primary" disabled={busy}>{busy ? "Sending…" : "Email me a sign-in link"}</button>
         </div>
       </form>
     );
