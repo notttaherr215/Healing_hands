@@ -140,7 +140,8 @@ export const locations: Location[] = [
 
 // Hospitals where patients can see Dr Adnan on set days (Taher, 13 Dec 2026). `days` drives the
 // day choices in the booking form. ACI Cumballa Hill Hospital was taken off in Dec 2026 and put
-// back on 13 Dec 2026 with Saturday 4 to 5 pm, on Taher's word.
+// back on 13 Dec 2026 with Saturday 4 to 5 pm, on Taher's word. Conwest Jain Hospital, Girgaon (a
+// charitable hospital) added 16 Dec 2026, Mondays 3 to 4 pm, on Taher's word (he said "Jain Convest").
 // TODO-DOCTOR: confirm each place's name, timings and Google Maps pin (mapQuery is a search, not a pin).
 export type OtherPlace = { id: string; name: string; lines: string[]; when: string; days: string[]; mapQuery: string };
 
@@ -152,6 +153,14 @@ export const otherPlaces: OtherPlace[] = [
     when: "Monday to Saturday, 9.00 am to 12.00 noon",
     days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
     mapQuery: "K B Bhabha Hospital, Bandra West, Mumbai",
+  },
+  {
+    id: "conwest-jain-girgaon",
+    name: "Conwest Jain Hospital, Girgaon",
+    lines: ["Conwest & Manjula S. Badani Jain Hospital", "Girgaon, Mumbai"],
+    when: "Mondays, 3.00 pm to 4.00 pm",
+    days: ["Monday"],
+    mapQuery: "Conwest and Manjula S Badani Jain Hospital, Girgaon, Mumbai",
   },
   {
     id: "unity-dongri",

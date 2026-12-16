@@ -16,6 +16,7 @@ Supplied by the family, December 2026. Drop this file into the repo as `docs/sou
 - Healing Hands Clinic, Shop No. 5, 88/89 Loonat Manzil, Matharpakdi Road, Near RNZ Service Centre, Mazgaon, Mumbai 400010. Mon to Sat, 5.00 to 9.00 pm.
 - ~~ACI Hospitals, Kemps Corner, Saturdays 4.00 to 6.00 pm~~ REMOVED Dec 2026: Taher says this listing (from the flyer) is not correct. Do not show it.
 - Unity Diagnostics Centre, Decor Tower, Khadak, Dongri, Mumbai. Thursdays, 4 pm to 8 pm (timings confirmed by Taher, 11 Dec 2026).
+- Conwest & Manjula S. Badani Jain Hospital (charitable), Girgaon, Mumbai. Mondays, 3 pm to 4 pm (Taher, 16 Dec 2026; he said "Jain Convest").
 - REVIEW: more places where Dr Adnan consults, with days and times, to come from Taher.
 - Phone: +91 9920980723, +91 9067980717, +91 7387752533 (card and flyer differ). REVIEW: which numbers go on the site, and which is WhatsApp?
 - Email: hello@healingahand.com (forwards to the clinic inbox via Cloudflare Email Routing, 12 Dec 2026).
