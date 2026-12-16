@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { ContactButtons, Locations, PageHeader, VisitFacts } from "@/components/Blocks";
-import { WhatsAppForm } from "@/components/WhatsAppForm";
+import { BookingForm } from "@/components/BookingForm";
 import { contact, instagramUrl, telLink } from "@/content/site";
+import { bookingOnline } from "@/lib/booking";
 
 export const metadata: Metadata = {
   title: "Book an appointment: psychiatry in Mazgaon, Mumbai",
@@ -22,8 +23,12 @@ export default function ContactPage() {
             <VisitFacts />
             </div>
             <h2>Request an appointment</h2>
-            <p>Pick what suits you, then send it on WhatsApp or by email. We&apos;ll reply to confirm a time.</p>
-            <WhatsAppForm />
+            <p>
+              {bookingOnline
+                ? "Pick what suits you and send your request. We'll call or WhatsApp you to confirm a time. In person, online or at home."
+                : "Pick what suits you, then send it on WhatsApp or by email. We'll reply to confirm a time."}
+            </p>
+            <BookingForm />
           </div>
           <div className="contact-side">
             <h2>Call or message</h2>

@@ -8,8 +8,10 @@
 # The one exception so far: Cloudflare Web Analytics (Dec 2026), which Cloudflare Pages injects itself.
 # Its beacon loads from static.cloudflareinsights.com and reports to cloudflareinsights.com. It sets no
 # cookies and collects no personal data.
+# Online booking (Dec 2026): the booking form and /admin/ call Supabase (Mumbai) with fetch, so
+# connect-src allows https://*.supabase.co. Once the project exists, narrow it to that project's URL.
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com https://*.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
@@ -18,6 +20,10 @@
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Resource-Policy: same-origin
   X-Permitted-Cross-Domain-Policies: none
+
+/admin/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
 
 /_next/static/*
   Cache-Control: public, max-age=31536000, immutable
