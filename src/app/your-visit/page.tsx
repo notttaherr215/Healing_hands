@@ -42,9 +42,7 @@ export default function YourVisit() {
             </div>
             {/* Visit length, online and languages appear here once filled in visitFacts (site.ts). */}
             <VisitFacts />
-            {shownVisitFacts.length === 0 && (
-              <p style={{ marginTop: 16 }}>The first consultation usually takes longer than follow-ups. Fees depend on the service: call or WhatsApp and we&apos;ll tell you before you book.</p>
-            )}
+            <p style={{ marginTop: 16 }}>{shownVisitFacts.length === 0 && <>The first consultation usually takes longer than follow-ups. </>}Fees depend on the service: call or WhatsApp and we&apos;ll tell you before you book.</p>
             <p>Coming because you&apos;re worried about someone else? Read our <Link href="/families/">guide for families and carers</Link>.</p>
             <p>Healing Hands is not an emergency service. In an emergency call <a href="tel:112">112</a>.</p>
           </div>

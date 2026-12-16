@@ -98,9 +98,12 @@ export const allPhones = [contact.booking, ...(contact.showOtherPhones ? contact
  * so nothing is guessed. TODO-DOCTOR: answer the questions in docs/RESOURCES-NEEDED.md (item 34).
  * Write each value as a short phrase. Fees are not listed: they depend on the service (Taher, 12 Dec 2026).
  */
+// Taher, 16 Dec 2026: visit length depends on the person (no fixed time); online consultations and home
+// visits are both offered. TODO-DOCTOR: Dr Adnan to approve the wording and say which areas home visits cover.
 export const visitFacts: { label: string; value: string | null }[] = [
-  { label: "First visit", value: null },
-  { label: "Online consultations", value: null },
+  { label: "Visit length", value: "Depends on you. First visits usually run longer" },
+  { label: "Online consultations", value: "Available" },
+  { label: "Home visits", value: "Available on request" },
   { label: "Languages", value: null },
 ];
 export const shownVisitFacts = visitFacts.filter((f): f is { label: string; value: string } => Boolean(f.value));
