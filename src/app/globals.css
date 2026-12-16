@@ -573,6 +573,29 @@ main p a:not(.btn), main .callout a:not(.btn), .pills a { color: var(--navy); te
 .admin-item .acts .danger { color: #b3261e; border-color: #f0c9c6; }
 .admin-item .when { color: var(--soft); font-size: 14px; }
 .admin-empty { color: var(--soft); }
+.admin-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 18px; margin-bottom: 18px; }
+.admin-nav { display: flex; flex-wrap: wrap; gap: 6px; }
+.admin-nav a { padding: 8px 16px; border-radius: 999px; text-decoration: none; color: var(--ink); border: 1px solid transparent; font-weight: 500; }
+.admin-nav a[aria-current="page"] { border-color: var(--navy); background: #f3f5fb; font-weight: 700; }
+.admin-who { margin: 0; }
+.linkish { font: inherit; color: var(--navy); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
+.admin-tabs .count { display: inline-block; min-width: 1.6em; padding: 0 6px; margin-left: 4px; border-radius: 999px; background: #eef1f8; font-size: 13px; font-weight: 600; text-align: center; }
+.admin-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+.admin-tools .grow { flex: 1 1 260px; }
+.admin-tools input, .admin-tools select, .admin-tools button, .admin-tools .tool-link { font: inherit; font-size: 15px; padding: 9px 14px; border-radius: 12px; border: 1px solid #d8deea; background: #fff; color: var(--ink); min-height: 44px; text-decoration: none; }
+.admin-tools input { width: 100%; }
+.admin-tools button, .admin-tools .tool-link { cursor: pointer; border-radius: 999px; display: inline-flex; align-items: center; }
+.admin-item.status-new { border-left: 4px solid var(--lime); }
+.admin-item.status-booked { border-left: 4px solid var(--navy); }
+.admin-item.status-closed { opacity: .75; }
+.pill { display: inline-block; margin-left: 8px; padding: 2px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 600; vertical-align: middle; }
+.pill-new { background: #eef7e2; color: #3d6b12; }
+.pill-warn { background: #fdecea; color: #b3261e; }
+.admin-item .confirm { display: inline-flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0; }
+.admin-item .acts input[type="datetime-local"] { font: inherit; font-size: 14.5px; padding: 6px 10px; border-radius: 10px; border: 1px solid #d8deea; min-height: 38px; }
+/* Booking form: a trap field for bots, invisible to people and screen readers. */
+.form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.form label > .err, .form .consent .err { display: block; font-size: 14.5px; }
 
 .helplines .nums { display: grid; gap: 4px; text-align: right; }
 

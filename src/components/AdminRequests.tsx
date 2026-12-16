@@ -1,204 +1,342 @@
 "use client";
 
-import { useCallback, useEffect, useState, type FormEvent } from "react";
-import {
-  BookingError, bookingOnline, deleteRequest, listRequests, sendSignInLink, sessionFromHash, setStatus, signOut, statuses,
-  type Session, type Status, type StoredRequest,
-} from "@/lib/booking";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { adminFetch, AdminAuthError } from "@/lib/admin-session";
+import { prettyPhone, statuses, type Status, type StoredRequest } from "@/lib/booking";
 import { keepRequestsDays } from "@/content/booking";
+import { site } from "@/content/site";
 
-// The sign-in lasts for this browser tab only (sessionStorage) and expires after an hour.
-const KEY = "hh-admin";
+// Booking requests for clinic staff: search, filters, one-tap call / WhatsApp with ready-made messages,
+// confirm a date and time, calendar file, CSV export, and a quiet check for new requests every minute.
+// Staff only (row-level security in supabase/booking.sql). Never add clinical notes here.
+
 const labels: Record<Status, string> = { new: "New", contacted: "Contacted", booked: "Booked", closed: "Closed" };
+const SEEN = "hh-admin-last-seen";
+const POLL_MS = 60_000;
 
-const when = (iso: string) =>
-  new Date(iso).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
-const waNumber = (phone: string) => {
-  const d = phone.replace(/\D/g, "");
-  return d.length === 10 ? "91" + d : d.replace(/^0+/, "");
-};
+const ist = (iso: string, opts: Intl.DateTimeFormatOptions) => new Date(iso).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", ...opts });
+const shortWhen = (iso: string) => ist(iso, { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
+const longWhen = (iso: string) => ist(iso, { weekday: "long", day: "numeric", month: "long", hour: "numeric", minute: "2-digit" });
 
-function loadSession(): Session | null {
-  try {
-    const s = JSON.parse(sessionStorage.getItem(KEY) || "null") as Session | null;
-    return s && s.expiresAt > Date.now() + 60_000 ? s : null;
-  } catch {
-    return null;
-  }
+function ago(iso: string, now: number): string {
+  const m = Math.max(0, Math.round((now - new Date(iso).getTime()) / 60000));
+  if (m < 1) return "just now";
+  if (m < 60) return `${m} min ago`;
+  const h = Math.round(m / 60);
+  if (h < 24) return `${h} h ago`;
+  const d = Math.round(h / 24);
+  return `${d} day${d === 1 ? "" : "s"} ago`;
 }
 
+/** datetime-local value ("2026-12-18T17:30") in IST for a stored timestamp, and back. */
+function toLocalInput(iso: string | null): string {
+  if (!iso) return "";
+  const d = new Date(new Date(iso).getTime() + 330 * 60000);
+  return d.toISOString().slice(0, 16);
+}
+function fromLocalInput(v: string): string | null {
+  return v ? new Date(`${v}:00+05:30`).toISOString() : null;
+}
+
+const waTo = (phone: string, text: string) => `https://wa.me/${phone.replace(/\D/g, "")}?text=${encodeURIComponent(text)}`;
+const firstName = (n: string) => n.split(" ")[0];
+
+function messages(r: StoredRequest): { id: string; label: string; text: string }[] {
+  const hi = `Hello ${firstName(r.name)}, this is ${site.name}`;
+  const list = [
+    { id: "reply", label: "Reply", text: `${hi} about your appointment request ${r.ref} (${r.place}). When would be a good time to talk, or which day suits you?` },
+    { id: "missed", label: "Missed you", text: `${hi}. We tried to call you about your appointment request ${r.ref}. Please reply with a good time to call you back.` },
+  ];
+  if (r.confirmed_for) {
+    const online = /online/i.test(r.place);
+    const home = /home visit/i.test(r.place);
+    const where = online ? "by video call (we'll send you the link before the time)" : home ? "at your home" : `at ${r.place}`;
+    list.unshift({
+      id: "confirm",
+      label: "Confirm",
+      text: `${hi}. Your appointment with Dr Adnan Colombowala is confirmed for ${longWhen(r.confirmed_for)}, ${where}. Reference ${r.ref}. Please reply here if you need to change it.`,
+    });
+  }
+  return list;
+}
+
+function icsFile(r: StoredRequest): string {
+  const start = new Date(r.confirmed_for!);
+  const end = new Date(start.getTime() + 45 * 60000);
+  const f = (d: Date) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+  const esc = (s: string) => s.replace(/[\\,;]/g, (c) => "\\" + c).replace(/\r?\n|\r/g, "\\n");
+  const ics = [
+    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Healing Hands//Admin//EN", "BEGIN:VEVENT",
+    `UID:${r.id}@healingahand.com`, `DTSTAMP:${f(new Date())}`, `DTSTART:${f(start)}`, `DTEND:${f(end)}`,
+    `SUMMARY:${esc(`${r.name} (${r.ref})`)}`, `LOCATION:${esc(r.place)}`,
+    `DESCRIPTION:${esc(`${prettyPhone(r.phone)} · ${r.for_whom} · ${r.visit} · ${r.language}`)}`,
+    "END:VEVENT", "END:VCALENDAR",
+  ].join("\r\n");
+  return "data:text/calendar;charset=utf-8," + encodeURIComponent(ics);
+}
+
+function csv(rows: StoredRequest[]): string {
+  const cols: (keyof StoredRequest)[] = ["ref", "created_at", "status", "confirmed_for", "name", "phone", "contact_by", "for_whom", "visit", "place", "start_pref", "days", "time_pref", "language", "service"];
+  const cell = (v: unknown) => {
+    const s = Array.isArray(v) ? v.join(" ") : v == null ? "" : String(v);
+    // Quote everything; neutralise spreadsheet formulas.
+    return `"${(/^[=+\-@\t\r]/.test(s) ? "'" + s : s).replace(/"/g, '""')}"`;
+  };
+  return [cols.join(","), ...rows.map((r) => cols.map((c) => cell(r[c])).join(","))].join("\r\n");
+}
+
+// ---------------------------------------------------------------- data
+
+async function load(): Promise<StoredRequest[]> {
+  const res = await adminFetch("/rest/v1/booking_requests?select=*&order=created_at.desc&limit=1000");
+  if (!res.ok) throw new AdminAuthError(res.status === 403 ? "auth" : "server");
+  return res.json();
+}
+async function patch(id: string, body: Partial<Pick<StoredRequest, "status" | "confirmed_for">>): Promise<void> {
+  const res = await adminFetch(`/rest/v1/booking_requests?id=eq.${encodeURIComponent(id)}`, {
+    method: "PATCH",
+    headers: { Prefer: "return=minimal" },
+    body: JSON.stringify(body),
+  });
+  if (!res.ok) throw new AdminAuthError("server");
+}
+async function remove(id: string): Promise<void> {
+  const res = await adminFetch(`/rest/v1/booking_requests?id=eq.${encodeURIComponent(id)}`, { method: "DELETE", headers: { Prefer: "return=minimal" } });
+  if (!res.ok) throw new AdminAuthError("server");
+}
+
+// ---------------------------------------------------------------- page
+
+type Filter = Status | "all" | "upcoming";
+
 export function AdminRequests() {
-  const [session, setSession] = useState<Session | null>(null);
-  const [ready, setReady] = useState(false);
   const [rows, setRows] = useState<StoredRequest[] | null>(null);
-  const [tab, setTab] = useState<Status>("new");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
-  const [linkSent, setLinkSent] = useState("");
+  const [tab, setTab] = useState<Filter>("new");
+  const [q, setQ] = useState("");
+  const [place, setPlace] = useState("all");
+  const [sort, setSort] = useState<"newest" | "oldest">("newest");
+  const [lastSeen, setLastSeen] = useState(0);
+  // "Now" for ages and the Upcoming list; moves on with every refresh, not on every render.
+  const [now, setNow] = useState(0);
+  const [alerts, setAlerts] = useState<NotificationPermission | "unsupported">("unsupported");
+  const known = useRef<Set<string> | null>(null);
 
-  useEffect(() => {
-    // Read the saved sign-in after the first render, so server and browser HTML match.
-    // A sign-in link lands here with the session in the URL fragment. Save it, then wipe it from the
-    // address bar so the token isn't left in history or shared by accident.
-    const fromLink = sessionFromHash(window.location.hash);
-    if (fromLink) history.replaceState(null, "", window.location.pathname);
-    if (fromLink && "token" in fromLink) sessionStorage.setItem(KEY, JSON.stringify(fromLink));
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    if (fromLink && "error" in fromLink) setError("That sign-in link has expired or was already used. Please ask for a new one.");
-    setSession(loadSession());
-    setReady(true);
+  const fail = useCallback((err: unknown) => {
+    setError(err instanceof AdminAuthError && err.code === "network" ? "Couldn't reach the server. Check the connection." : "Something went wrong. Please try again.");
   }, []);
 
-  const end = useCallback((msg = "") => {
-    sessionStorage.removeItem(KEY);
-    setSession(null);
-    setRows(null);
-    setError(msg);
-  }, []);
-
-  const handle = useCallback((err: unknown) => {
-    if (err instanceof BookingError && err.code === "auth") end("Your sign-in has expired. Please sign in again.");
-    else setError(err instanceof BookingError && err.code === "network" ? "Couldn't reach the server. Check the connection." : "Something went wrong. Please try again.");
-  }, [end]);
-
-  const refresh = useCallback(async (s: Session) => {
-    setBusy(true);
+  const refresh = useCallback(async (quiet = false) => {
+    if (!quiet) setBusy(true);
     try {
-      setRows(await listRequests(s));
+      const data = await load();
+      const fresh = known.current ? data.filter((r) => !known.current!.has(r.id)) : [];
+      known.current = new Set(data.map((r) => r.id));
+      setNow(Date.now());
+      setRows(data);
       setError("");
+      if (fresh.length && typeof Notification !== "undefined" && Notification.permission === "granted") {
+        // No names or numbers in the notification: it can show on a locked screen.
+        new Notification("New appointment request", { body: `${fresh.length} new on ${site.name} admin`, tag: "hh-new" });
+      }
     } catch (err) {
-      handle(err);
+      if (!(err instanceof AdminAuthError && err.code === "auth")) fail(err);
     } finally {
-      setBusy(false);
+      if (!quiet) setBusy(false);
     }
-  }, [handle]);
+  }, [fail]);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    if (session) void refresh(session);
-  }, [session, refresh]);
+    setLastSeen(Number(localStorage.getItem(SEEN)) || 0);
+    setAlerts(typeof Notification === "undefined" ? "unsupported" : Notification.permission);
+    void refresh();
+    const t = window.setTimeout(() => localStorage.setItem(SEEN, String(Date.now())), 5000);
+    const poll = window.setInterval(() => document.visibilityState === "visible" && void refresh(true), POLL_MS);
+    const onVisible = () => document.visibilityState === "visible" && void refresh(true);
+    document.addEventListener("visibilitychange", onVisible);
+    return () => {
+      window.clearTimeout(t);
+      window.clearInterval(poll);
+      document.removeEventListener("visibilitychange", onVisible);
+    };
+  }, [refresh]);
 
-  if (!bookingOnline) {
-    return <p className="note">Online booking is not switched on yet. See docs/BOOKING.md in the website code.</p>;
-  }
-  if (!ready) return null;
+  const counts = useMemo(() => {
+    const c: Record<string, number> = { all: rows?.length ?? 0, upcoming: 0 };
+    for (const s of statuses) c[s] = 0;
+    for (const r of rows ?? []) {
+      c[r.status]++;
+      if (r.confirmed_for && r.status === "booked" && new Date(r.confirmed_for).getTime() > now - 3600_000) c.upcoming++;
+    }
+    return c;
+  }, [rows, now]);
 
-  async function onSignIn(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    const email = String(new FormData(e.currentTarget).get("email") || "").trim();
-    if (!email) return;
-    setBusy(true);
+  useEffect(() => {
+    document.title = counts.new ? `(${counts.new}) Appointment requests` : "Appointment requests";
+  }, [counts.new]);
+
+  const places = useMemo(() => [...new Set((rows ?? []).map((r) => r.place))].sort(), [rows]);
+
+  const shown = useMemo(() => {
+    const needle = q.trim().toLowerCase();
+    const digits = needle.replace(/\D/g, "");
+    let list = (rows ?? []).filter((r) => {
+      if (tab === "upcoming") {
+        if (!(r.status === "booked" && r.confirmed_for && new Date(r.confirmed_for).getTime() > now - 3600_000)) return false;
+      } else if (tab !== "all" && r.status !== tab) return false;
+      if (place !== "all" && r.place !== place) return false;
+      if (!needle) return true;
+      return r.name.toLowerCase().includes(needle) || r.ref.toLowerCase().includes(needle) || (digits.length >= 3 && r.phone.includes(digits));
+    });
+    if (tab === "upcoming") list = [...list].sort((a, b) => a.confirmed_for!.localeCompare(b.confirmed_for!));
+    else if (sort === "oldest") list = [...list].reverse();
+    return list;
+  }, [rows, tab, place, q, sort, now]);
+
+  async function update(r: StoredRequest, body: Partial<Pick<StoredRequest, "status" | "confirmed_for">>) {
+    const before = rows;
+    setRows((rs) => rs?.map((x) => (x.id === r.id ? { ...x, ...body } : x)) ?? rs);
     try {
-      await sendSignInLink(email, `${window.location.origin}/admin/`);
-      setError("");
-      setLinkSent(email);
+      await patch(r.id, body);
     } catch (err) {
-      setError(err instanceof BookingError && err.code === "busy" ? "Too many links asked for. Please wait a few minutes." : "Couldn't send the link. Check the connection and try again.");
-    } finally {
-      setBusy(false);
+      setRows(before);
+      fail(err);
     }
   }
 
-  if (!session) {
-    if (linkSent) {
-      return (
-        <div className="form" role="status" style={{ maxWidth: 520 }}>
-          <p style={{ margin: 0 }}>
-            If <b>{linkSent}</b> is a clinic staff account, a sign-in link is on its way. Open it on this device. It works once
-            and expires after an hour.
-          </p>
-          <div className="btns">
-            <button type="button" className="btn btn-ghost" onClick={() => setLinkSent("")}>Use a different email</button>
-          </div>
-        </div>
-      );
-    }
-    return (
-      <form className="form" onSubmit={onSignIn} style={{ maxWidth: 460 }}>
-        <label>
-          Staff email
-          <input name="email" type="email" autoComplete="email" required />
-        </label>
-        <p className="hint" style={{ margin: 0 }}>We&apos;ll email you a one-time sign-in link. No password needed.</p>
-        {error && <p className="err" role="alert">{error}</p>}
-        <div className="btns">
-          <button type="submit" className="btn btn-primary" disabled={busy}>{busy ? "Sending…" : "Email me a sign-in link"}</button>
-        </div>
-      </form>
-    );
-  }
-
-  async function change(id: string, status: Status) {
-    if (!session) return;
+  async function del(r: StoredRequest) {
+    if (!window.confirm(`Delete request ${r.ref} from ${r.name}? This can't be undone.`)) return;
     try {
-      await setStatus(session, id, status);
-      setRows((r) => r?.map((x) => (x.id === id ? { ...x, status } : x)) ?? r);
-    } catch (err) {
-      handle(err);
-    }
-  }
-
-  async function remove(r: StoredRequest) {
-    if (!session || !window.confirm(`Delete request ${r.ref} from ${r.name}? This can't be undone.`)) return;
-    try {
-      await deleteRequest(session, r.id);
+      await remove(r.id);
       setRows((rs) => rs?.filter((x) => x.id !== r.id) ?? rs);
     } catch (err) {
-      handle(err);
+      fail(err);
     }
   }
 
-  const counts = Object.fromEntries(statuses.map((s) => [s, rows?.filter((r) => r.status === s).length ?? 0])) as Record<Status, number>;
-  const shown = rows?.filter((r) => r.status === tab) ?? [];
+  // Reaching out to a new request moves it to Contacted, so the New list stays a to-do list.
+  const reached = (r: StoredRequest) => {
+    if (r.status === "new") void update(r, { status: "contacted" });
+  };
+
+  async function turnOnAlerts() {
+    if (typeof Notification === "undefined") return;
+    setAlerts(await Notification.requestPermission());
+  }
+
+  const tabs: { id: Filter; label: string }[] = [
+    { id: "new", label: "New" }, { id: "contacted", label: "Contacted" }, { id: "upcoming", label: "Upcoming" },
+    { id: "booked", label: "Booked" }, { id: "closed", label: "Closed" }, { id: "all", label: "All" },
+  ];
 
   return (
     <div>
       <div className="admin-bar">
         <div className="admin-tabs" role="group" aria-label="Show requests">
-          {statuses.map((s) => (
-            <button key={s} type="button" aria-pressed={tab === s} onClick={() => setTab(s)}>
-              {labels[s]} ({counts[s]})
+          {tabs.map((t) => (
+            <button key={t.id} type="button" aria-pressed={tab === t.id} onClick={() => setTab(t.id)}>
+              {t.label} <span className="count">{counts[t.id] ?? 0}</span>
             </button>
           ))}
         </div>
-        <div className="admin-tabs">
-          <button type="button" onClick={() => refresh(session)} disabled={busy}>{busy ? "Loading…" : "Refresh"}</button>
-          <button type="button" onClick={() => { void signOut(session); end(); }}>Sign out</button>
-        </div>
       </div>
+
+      <div className="admin-tools">
+        <label className="grow">
+          <span className="sr-only">Search</span>
+          <input type="search" placeholder="Search name, phone or HH- reference" value={q} onChange={(e) => setQ(e.target.value)} />
+        </label>
+        <label>
+          <span className="sr-only">Place</span>
+          <select value={place} onChange={(e) => setPlace(e.target.value)}>
+            <option value="all">All places</option>
+            {places.map((p) => <option key={p}>{p}</option>)}
+          </select>
+        </label>
+        <label>
+          <span className="sr-only">Order</span>
+          <select value={sort} onChange={(e) => setSort(e.target.value as "newest" | "oldest")} disabled={tab === "upcoming"}>
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+          </select>
+        </label>
+        <button type="button" onClick={() => void refresh()} disabled={busy}>{busy ? "Loading…" : "Refresh"}</button>
+        <a
+          className="tool-link"
+          href={`data:text/csv;charset=utf-8,${encodeURIComponent("﻿" + csv(shown))}`}
+          download={`healing-hands-requests-${new Date().toISOString().slice(0, 10)}.csv`}
+        >
+          Export CSV
+        </a>
+        {alerts === "default" && <button type="button" onClick={turnOnAlerts}>Turn on alerts</button>}
+      </div>
+
       <p className="note" style={{ marginTop: 0 }}>
-        Signed in as {session.email}. Requests are deleted automatically after {keepRequestsDays} days. Keep clinical notes in the
-        patient record, never here.
+        Checks for new requests every minute while this page is open. Requests are deleted automatically after {keepRequestsDays} days.
+        Keep clinical notes in the patient record, never here.
       </p>
       {error && <p className="err" role="alert">{error}</p>}
-      {rows && shown.length === 0 && <p className="admin-empty">Nothing here.</p>}
+      {rows && shown.length === 0 && <p className="admin-empty">{q || place !== "all" ? "Nothing matches." : "Nothing here."}</p>}
+
       <ul className="admin-list">
         {shown.map((r) => {
-          const hello = `Hello ${r.name}, this is Healing Hands about your appointment request ${r.ref}.`;
+          const isNew = new Date(r.created_at).getTime() > lastSeen && lastSeen > 0;
+          const waiting = r.status === "new" && now - new Date(r.created_at).getTime() > 24 * 3600_000;
           return (
-            <li key={r.id} className="admin-item">
+            <li key={r.id} className={`admin-item status-${r.status}`}>
               <header>
-                <h3>{r.name} <span className="when">· {r.ref}</span></h3>
-                <span className="when">{when(r.created_at)}</span>
+                <h3>
+                  {r.name} <span className="when">· {r.ref}</span>
+                  {isNew && <span className="pill pill-new">New since last visit</span>}
+                  {waiting && <span className="pill pill-warn">Waiting over a day</span>}
+                </h3>
+                <span className="when" title={shortWhen(r.created_at)}>{ago(r.created_at, now)}</span>
               </header>
               <dl>
-                <dt>Phone</dt><dd>{r.phone} (prefers {r.contact_by})</dd>
+                <dt>Phone</dt><dd>{prettyPhone(r.phone)} <span className="when">(prefers {r.contact_by})</span></dd>
                 <dt>For</dt><dd>{r.for_whom}, {r.visit.toLowerCase()}</dd>
                 <dt>Where</dt><dd>{r.place}</dd>
-                <dt>Days</dt><dd>{r.days.length ? r.days.join(", ") : "Any"}; {r.time_pref.toLowerCase()}</dd>
+                <dt>When</dt>
+                <dd>{[r.start_pref, r.days.length ? r.days.join(", ") : "any day", r.time_pref.toLowerCase()].filter(Boolean).join("; ")}</dd>
                 <dt>Language</dt><dd>{r.language}</dd>
                 {r.service && (<><dt>Service</dt><dd>{r.service}</dd></>)}
+                {r.confirmed_for && (<><dt>Booked for</dt><dd><b>{longWhen(r.confirmed_for)}</b></dd></>)}
               </dl>
+
               <div className="acts">
-                <a href={`tel:${r.phone.replace(/[^\d+]/g, "")}`}>Call</a>
-                <a href={`https://wa.me/${waNumber(r.phone)}?text=${encodeURIComponent(hello)}`} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                <a href={`tel:${r.phone}`} onClick={() => reached(r)}>Call</a>
+                {messages(r).map((m) => (
+                  <a key={m.id} href={waTo(r.phone, m.text)} target="_blank" rel="noopener noreferrer" onClick={() => reached(r)} title={m.text}>
+                    WhatsApp: {m.label}
+                  </a>
+                ))}
+                {r.confirmed_for && <a href={icsFile(r)} download={`${r.ref}.ics`}>Add to calendar</a>}
+              </div>
+
+              <div className="acts">
                 <label>
                   <span className="sr-only">Status of {r.ref}</span>
-                  <select value={r.status} onChange={(e) => change(r.id, e.target.value as Status)}>
+                  <select value={r.status} onChange={(e) => void update(r, { status: e.target.value as Status })}>
                     {statuses.map((s) => <option key={s} value={s}>{labels[s]}</option>)}
                   </select>
                 </label>
-                <button type="button" className="danger" onClick={() => remove(r)}>Delete</button>
+                <form
+                  className="confirm"
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    const v = String(new FormData(e.currentTarget).get("at") || "");
+                    void update(r, { confirmed_for: fromLocalInput(v), status: v ? "booked" : r.status });
+                  }}
+                >
+                  <label>
+                    <span className="sr-only">Confirmed date and time for {r.ref}</span>
+                    <input type="datetime-local" name="at" defaultValue={toLocalInput(r.confirmed_for)} key={r.confirmed_for || "none"} />
+                  </label>
+                  <button type="submit">{r.confirmed_for ? "Change time" : "Book this time"}</button>
+                </form>
+                <button type="button" className="danger" onClick={() => void del(r)}>Delete</button>
               </div>
             </li>
           );

@@ -20,3 +20,10 @@ TypeScript, Tailwind v4 + hand-written CSS in `src/app/globals.css`, static expo
   fetch; staff page `/admin/`; database rules in `supabase/booking.sql`; setup in `docs/BOOKING.md`. Still a static
   export: switched on only when `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` are set at build.
   Any change to what is stored must update the SQL checks, the privacy page and the consent text together.
+- Admin pages: wrap every `/admin/...` page in `AdminShell` (or `AdminGate` in a client page) and call Supabase with
+  `adminFetch`, all from `@/lib/admin-auth`; add tabs in `src/content/admin.ts`. Sign-in is an emailed link only;
+  sessions sign out when idle and expire after 7 days. Never log personal data to the console or put it in a
+  notification, email or URL.
+- New-request emails: `supabase/booking-alert.sql` (trigger, sends only the reference) and
+  `workers/booking-alert/index.js` (Cloudflare Worker `healing-hands-alerts`). Recipients and secrets live on
+  Cloudflare and in Supabase Vault, never in this public repo.

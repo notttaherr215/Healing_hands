@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/Blocks";
+import { AdminShell } from "@/components/AdminShell";
 import { AdminRequests } from "@/components/AdminRequests";
 
 // Private page for clinic staff. Not linked anywhere, kept out of search engines and the sitemap.
@@ -17,7 +18,7 @@ export default function AdminPage() {
       <PageHeader title="Appointment requests" lead="For clinic staff only." />
       <section className="band">
         <div className="wrap">
-          <AdminRequests />
+          <AdminShell current="requests"><AdminRequests /></AdminShell>
         </div>
       </section>
     </>

@@ -8,12 +8,25 @@
   Places include every clinic and hospital in `src/content/site.ts`, plus online consultation and
   home visit (`src/content/booking.ts`).
 - **Clinic staff:** `https://healingahand.com/admin/` (not linked anywhere, not indexed). Enter your staff
-  email, open the one-time link Supabase emails you (no passwords), and see
-  requests, call or WhatsApp the person in one tap, mark them New, Contacted, Booked or Closed, and
-  delete them.
+  email, open the one-time link Supabase emails you (no passwords). Then:
+  - tabs New, Contacted, Upcoming, Booked, Closed and All, with counts; search by name, phone or reference;
+    filter by place; newest or oldest first;
+  - Call, or one-tap WhatsApp messages (confirm the booked time, reply, "missed you"); sending one moves a
+    New request to Contacted;
+  - **Book this time** (India time) records the confirmed appointment; **Add to calendar** gives a calendar file;
+  - **Export CSV** for a spreadsheet; **Turn on alerts** for a browser notification when a new request
+    arrives while the page is open (no names in it); the list refreshes every minute.
+- **New-request email:** each new request emails staff "New appointment request HH-XXXXX" with a link to
+  `/admin/`. It never contains the person's name, phone or choices. See "New-request emails" below.
 - **Data:** Supabase, Mumbai region. Name, phone and booking preferences only, never symptoms. The public
-  can only add a request; only staff in `booking_admins` can read one. Requests are deleted after 90 days.
-  Spam limits: 3 requests per phone number per day, 40 in total per hour. Rules: `supabase/booking.sql`.
+  can only add a request through one checked function; only staff in `booking_admins` can read one, and
+  staff can change only the status and the confirmed time. Requests are deleted after 90 days.
+- **Checks (in the database, so they hold even if someone skips the form):** name 2 to 80 letters with no
+  links, code or symbols; phone tidied to `+91…` (Indian mobiles must be 10 digits starting 6 to 9;
+  numbers from abroad need the `+`); every choice must come from the form's lists; a repeat request from
+  the same number for the same place within 7 days returns the first reference instead of a duplicate.
+  Spam limits: 3 requests per phone number per day, 40 in total per hour. The form also has a hidden trap
+  field and ignores sends faster than 2 seconds. Rules: `supabase/booking.sql`.
 - **Until it is switched on**, the site works exactly as before (WhatsApp or email only, nothing stored).
 
 ## Switch it on
@@ -54,13 +67,37 @@ Pages variables set for production and preview. The steps are kept here in case 
 
 ## Day to day
 
-- Bookmark `/admin/` on the phone. Ask for a link, open it on the same phone. Sign-in lasts an hour, for that
-  browser tab only. Supabase's built-in mailer allows only a few links an hour, which is plenty for two people.
+- Bookmark `/admin/` on the phone. Ask for a link, open it on the same phone. You then stay signed in on
+  that device: it signs out after 2 hours without a tap, and asks for a new link after 7 days whatever
+  happens. **Sign out** on a shared computer. Supabase's built-in mailer allows only 2 sign-in emails an
+  hour for the whole project; if that ever gets in the way, add custom SMTP (for example Resend) in
+  Supabase, **Authentication**, **Emails**, **SMTP Settings**.
 - Keep clinical notes in the patient record, never in requests.
 - To delete someone's data on request: find them by name or reference and press **Delete**.
 
+## New-request emails
+
+- A database trigger (`supabase/booking-alert.sql`) sends only the reference to the Cloudflare Worker
+  `healing-hands-alerts` (code in `workers/booking-alert/index.js`), which emails staff from
+  `bookings@healingahand.com` through Cloudflare Email Routing. A failed alert never stops a booking.
+- The Worker only answers calls carrying the shared secret (Supabase Vault `booking_alert_secret` =
+  Worker secret `ALERT_SECRET`).
+- **Who gets them:** Worker secret `ALERT_TO` (comma-separated). Every address must also be a verified
+  destination in Cloudflare, **Email**, **Email Routing**, **Destination addresses**, and be listed in the
+  Worker's `ALERT` binding. The addresses are kept on Cloudflare, not in this public repo.
+- **Switch off:** delete the Vault secret `booking_alert_url` in Supabase (alerts stop at once; bookings
+  carry on).
+
+## Security notes
+
+- The only thing the public key can do is call `request_booking()` (checked, rate limited) and
+  `booking_ping()` (returns true, reads nothing). Supabase's advisor flags `request_booking()` because
+  it runs with the owner's rights: that is on purpose, since the public has no rights on the table itself.
+- Staff checks (`is_booking_admin()`, `is_staff()`) run with the caller's own rights and each person can
+  see only their own row of `booking_admins`. Staff are added only in the SQL editor.
+- Keep **Allow new users to sign up** off in Supabase Auth: invited staff and emailed links still work.
+- Leaked-password protection does not apply: nobody signs in with a password.
+
 ## Not done yet (ideas)
 
-- Email or WhatsApp alerts to the clinic when a new request arrives (needs an email service such as
-  Resend, and a Supabase Edge Function).
-- Picking a confirmed date and time in the admin page and sending a confirmation.
+- WhatsApp alerts to the clinic (needs a WhatsApp Business API account).

@@ -34,6 +34,11 @@ create table if not exists public.booking_requests (
   status      text not null default 'new' check (status in ('new', 'contacted', 'booked', 'closed'))
 );
 
+-- v2 (17 Dec 2026): when the person would like to come, and the time staff confirmed with them.
+alter table public.booking_requests add column if not exists start_pref text
+  check (start_pref in ('As soon as possible', 'This week', 'Next week', 'I''m flexible'));
+alter table public.booking_requests add column if not exists confirmed_for timestamptz;
+
 create index if not exists booking_requests_created_at on public.booking_requests (created_at desc);
 create index if not exists booking_requests_phone on public.booking_requests (phone, created_at);
 
@@ -51,7 +56,14 @@ alter table public.booking_admins enable row level security;
 revoke all on public.booking_requests from anon, authenticated, public;
 revoke all on public.booking_admins from anon, authenticated, public;
 grant select, delete on public.booking_requests to authenticated;
-grant update (status) on public.booking_requests to authenticated;
+grant update (status, confirmed_for) on public.booking_requests to authenticated;
+
+-- A signed-in person may see only their own row in booking_admins (so the staff check below can run
+-- with their own rights instead of the owner's). Nobody can add, change or remove rows over the API:
+-- staff are added in the SQL editor only.
+grant select on public.booking_admins to authenticated;
+drop policy if exists "own row" on public.booking_admins;
+create policy "own row" on public.booking_admins for select to authenticated using (user_id = (select auth.uid()));
 
 -- ---------------------------------------------------------------- who is staff
 
@@ -59,14 +71,28 @@ create or replace function public.is_booking_admin()
 returns boolean
 language sql
 stable
-security definer
+security invoker
 set search_path = ''
 as $$
   select exists (select 1 from public.booking_admins where user_id = auth.uid());
 $$;
 
-revoke all on function public.is_booking_admin() from public, anon;
+revoke all on function public.is_booking_admin() from public, anon, authenticated;
 grant execute on function public.is_booking_admin() to authenticated;
+
+-- Generic name for "signed-in clinic staff", for other admin areas' policies. Same list.
+create or replace function public.is_staff()
+returns boolean
+language sql
+stable
+security invoker
+set search_path = ''
+as $$
+  select exists (select 1 from public.booking_admins where user_id = auth.uid());
+$$;
+
+revoke all on function public.is_staff() from public, anon, authenticated;
+grant execute on function public.is_staff() to authenticated;
 
 drop policy if exists "staff read" on public.booking_requests;
 drop policy if exists "staff update" on public.booking_requests;
@@ -86,11 +112,17 @@ begin
 end;
 $$;
 
+revoke all on function public.booking_touch() from public, anon, authenticated;
+
 drop trigger if exists booking_touch on public.booking_requests;
 create trigger booking_touch before update on public.booking_requests
   for each row execute function public.booking_touch();
 
 -- ---------------------------------------------------------------- the one public entry point
+
+-- v1 took 10 arguments; v2 adds p_start_pref (optional, so v1 pages keep working). Drop v1 first so
+-- PostgREST never has two candidates to choose from.
+drop function if exists public.request_booking(text, text, text, text, text, text, text[], text, text, text);
 
 create or replace function public.request_booking(
   p_name text,
@@ -102,7 +134,8 @@ create or replace function public.request_booking(
   p_days text[],
   p_time_pref text,
   p_language text,
-  p_service text default null
+  p_service text default null,
+  p_start_pref text default null
 )
 returns text
 language plpgsql
@@ -111,15 +144,57 @@ security definer
 set search_path = ''
 as $$
 declare
-  v_phone text := btrim(p_phone);
-  -- Last 10 digits, so +91 98200 12345 and 098200-12345 count as the same number.
-  v_digits text := right(regexp_replace(coalesce(p_phone, ''), '[^0-9]', '', 'g'), 10);
+  v_name text := regexp_replace(btrim(coalesce(p_name, '')), '\s+', ' ', 'g');
+  v_place text := btrim(coalesce(p_place, ''));
+  v_service text := nullif(btrim(coalesce(p_service, '')), '');
+  v_raw text := btrim(coalesce(p_phone, ''));
+  v_digits text := regexp_replace(coalesce(p_phone, ''), '[^0-9]', '', 'g');
+  v_phone text;
   v_ref text;
   -- No 0/O, 1/I/L, so a reference is easy to read out on the phone.
   v_alphabet constant text := 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 begin
+  -- Name: 2 to 80 characters, letters in any script, no digits, links or code-like characters.
+  if char_length(v_name) < 2 or char_length(v_name) > 80
+     or v_name ~ '[0-9<>{}\[\]@/\\:;=_|#$%^*~`"]' or v_name ~* '(https?|www\.)' then
+    raise exception 'invalid_name' using errcode = 'P0001';
+  end if;
+
+  -- Phone, stored as +<country><number>. India: 10 digits, optionally with 0 or 91 in front.
+  if v_raw ~ '^\+' then
+    if v_digits ~ '^91' and v_digits !~ '^91[0-9]{10}$' then
+      raise exception 'invalid_phone' using errcode = 'P0001';
+    end if;
+    if char_length(v_digits) between 8 and 15 then v_phone := '+' || v_digits; end if;
+  elsif v_digits ~ '^[0-9]{10}$' then
+    v_phone := '+91' || v_digits;
+  elsif v_digits ~ '^0[0-9]{10}$' then
+    v_phone := '+91' || substr(v_digits, 2);
+  elsif v_digits ~ '^91[6-9][0-9]{9}$' then
+    v_phone := '+' || v_digits;
+  end if;
+  if v_phone is null or v_raw ~ '[^0-9+ ()-]' then
+    raise exception 'invalid_phone' using errcode = 'P0001';
+  end if;
+
+  if char_length(v_place) < 2 or v_place ~* '(https?|www\.)' or v_place ~ '[<>]'
+     or coalesce(v_service, '') ~* '(https?|www\.)' or coalesce(v_service, '') ~ '[<>]'
+     or coalesce(p_time_pref, '') not in ('Earlier in the session', 'Later in the session', 'Any time') then
+    raise exception 'invalid_choice' using errcode = 'P0001';
+  end if;
+
+  -- The same person asking again for the same place within a week: give back the open request.
+  select ref into v_ref from public.booking_requests
+   where right(regexp_replace(phone, '[^0-9]', '', 'g'), 10) = right(v_digits, 10)
+     and place = v_place and status in ('new', 'contacted')
+     and created_at > now() - interval '7 days'
+   order by created_at desc limit 1;
+  if v_ref is not null then
+    return v_ref;
+  end if;
+
   if (select count(*) from public.booking_requests
-      where right(regexp_replace(phone, '[^0-9]', '', 'g'), 10) = v_digits
+      where right(regexp_replace(phone, '[^0-9]', '', 'g'), 10) = right(v_digits, 10)
         and created_at > now() - interval '1 day') >= 3 then
     raise exception 'too_many_for_phone' using errcode = 'P0001';
   end if;
@@ -136,17 +211,21 @@ begin
   end loop;
 
   insert into public.booking_requests
-    (ref, name, phone, contact_by, for_whom, visit, place, days, time_pref, language, service)
+    (ref, name, phone, contact_by, for_whom, visit, place, days, time_pref, language, service, start_pref)
   values
-    (v_ref, btrim(p_name), v_phone, p_contact_by, p_for_whom, p_visit, btrim(p_place),
-     coalesce(p_days, '{}'), p_time_pref, p_language, nullif(btrim(p_service), ''));
+    (v_ref, v_name, v_phone, p_contact_by, p_for_whom, p_visit, v_place,
+     coalesce(p_days, '{}'), p_time_pref, p_language, v_service, nullif(btrim(coalesce(p_start_pref, '')), ''));
 
   return v_ref;
+exception
+  when check_violation or not_null_violation then
+    raise exception 'invalid_choice' using errcode = 'P0001';
 end;
 $$;
 
-revoke all on function public.request_booking(text, text, text, text, text, text, text[], text, text, text) from public;
-grant execute on function public.request_booking(text, text, text, text, text, text, text[], text, text, text) to anon, authenticated;
+-- Only the public (anon) key may call it: the form never sends a staff token.
+revoke all on function public.request_booking(text, text, text, text, text, text, text[], text, text, text, text) from public, anon, authenticated;
+grant execute on function public.request_booking(text, text, text, text, text, text, text[], text, text, text, text) to anon;
 
 -- ---------------------------------------------------------------- 90-day deletion
 
@@ -162,16 +241,17 @@ select cron.schedule(
 -- ---------------------------------------------------------------- keep-alive
 
 -- Supabase pauses free projects after 7 days with little activity, which would stop the booking
--- form. .github/workflows/booking-keepalive.yml calls this once a day. It reveals nothing.
+-- form. .github/workflows/booking-keepalive.yml calls this once a day. It reads nothing and runs with
+-- the caller's own (anon) rights.
 create or replace function public.booking_ping()
 returns boolean
 language sql
 stable
-security definer
+security invoker
 set search_path = ''
 as $$
-  select (select count(*) from public.booking_requests) >= 0;
+  select true;
 $$;
 
-revoke all on function public.booking_ping() from public;
+revoke all on function public.booking_ping() from public, anon, authenticated;
 grant execute on function public.booking_ping() to anon;
