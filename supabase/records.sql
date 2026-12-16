@@ -17,6 +17,8 @@
 
 -- ---------------------------------------------------------------- who may see records
 
+-- The role checks run as the caller (security invoker): the "own row" policy below lets each person
+-- read only their own entry, which is all the checks need.
 create table if not exists public.clinic_clinicians (
   user_id  uuid primary key references auth.users (id) on delete cascade,
   role     text not null check (role in ('doctor', 'admin')),
@@ -27,15 +29,15 @@ revoke all on public.clinic_clinicians from anon, authenticated, public;
 grant select on public.clinic_clinicians to authenticated;
 
 create or replace function public.clinic_role()
-returns text language sql stable security definer set search_path = '' as $$
+returns text language sql stable security invoker set search_path = '' as $$
   select role from public.clinic_clinicians where user_id = auth.uid();
 $$;
 create or replace function public.is_clinician()
-returns boolean language sql stable security definer set search_path = '' as $$
+returns boolean language sql stable security invoker set search_path = '' as $$
   select exists (select 1 from public.clinic_clinicians where user_id = auth.uid());
 $$;
 create or replace function public.is_doctor()
-returns boolean language sql stable security definer set search_path = '' as $$
+returns boolean language sql stable security invoker set search_path = '' as $$
   select exists (select 1 from public.clinic_clinicians where user_id = auth.uid() and role = 'doctor');
 $$;
 revoke all on function public.clinic_role() from public, anon;
