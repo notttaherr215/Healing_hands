@@ -122,10 +122,11 @@ let onlineChecked = false;
     if (noPhone !== "phone" || noConsent !== "consent" || sent) problems.push(`online booking: phone/consent not enforced (${noPhone}, ${noConsent}, sent=${Boolean(sent)})`);
     await page.selectOption("select[name=place]", { label: "Online consultation" });
     await page.check("input[name=consent]");
+    await page.waitForTimeout(2100); // the form ignores sends within 2 s of opening (bot trap)
     await page.click("button[value=request]");
     await page.waitForSelector(".booking-done", { timeout: 5000 }).catch(() => null);
     const ref = await page.locator(".booking-done .ref").textContent().catch(() => null);
-    if (ref !== "HH-TEST1" || sent?.p_place !== "Online consultation" || sent?.p_phone !== "98200 12345") problems.push(`online booking: request not sent or no reference shown (ref=${ref}, sent=${JSON.stringify(sent)})`);
+    if (ref !== "HH-TEST1" || sent?.p_place !== "Online consultation" || sent?.p_phone !== "+919820012345") problems.push(`online booking: request not sent or no reference shown (ref=${ref}, sent=${JSON.stringify(sent)})`);
     else onlineChecked = true;
   }
   await page.close();
