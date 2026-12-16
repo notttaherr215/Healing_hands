@@ -38,7 +38,7 @@ export default function PrivacyPage() {
           <h2>Calls, WhatsApp, email and Instagram</h2>
           <p>When you call, WhatsApp, email or message us on Instagram, we use your name and contact details only to respond to you and to arrange your appointment. Messages on WhatsApp and Instagram are also subject to Meta&apos;s own terms, so please keep medical details for the consultation.</p>
           <h2>Confidentiality of your care</h2>
-          <p>Information you share during consultations is confidential, as required by the Mental Healthcare Act 2017, and is kept in your clinical record.</p>
+          <p>Information you share during consultations is confidential, as required by the Mental Healthcare Act 2017, and is kept in your clinical record. The clinic keeps these records, and the prescriptions written for you, electronically with Supabase on servers in Mumbai, India. Only Dr Adnan and staff he authorises can open them, every change is logged, and nothing about your care is ever shown on this website. Medical records are kept for as long as the law requires, so they are not deleted automatically; you can ask for a copy or for a correction at any time.</p>
           <h2>Your rights</h2>
           <p>Under the Digital Personal Data Protection Act 2023 you can ask what personal data we hold about you, ask us to correct or erase it, and withdraw consent. Contact us at <a href={`mailto:${contact.email}`}>{contact.email}</a>.</p>
           <h2>Map links</h2>
