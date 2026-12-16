@@ -64,7 +64,7 @@ function icsFile(r: StoredRequest): string {
   const start = new Date(r.confirmed_for!);
   const end = new Date(start.getTime() + 45 * 60000);
   const f = (d: Date) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
-  const esc = (s: string) => s.replace(/[\\,;]/g, (c) => "\\" + c);
+  const esc = (s: string) => s.replace(/[\\,;]/g, (c) => "\\" + c).replace(/\r?\n|\r/g, "\\n");
   const ics = [
     "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Healing Hands//Admin//EN", "BEGIN:VEVENT",
     `UID:${r.id}@healingahand.com`, `DTSTAMP:${f(new Date())}`, `DTSTART:${f(start)}`, `DTEND:${f(end)}`,
@@ -80,7 +80,7 @@ function csv(rows: StoredRequest[]): string {
   const cell = (v: unknown) => {
     const s = Array.isArray(v) ? v.join(" ") : v == null ? "" : String(v);
     // Quote everything; neutralise spreadsheet formulas.
-    return `"${(/^[=+\-@]/.test(s) ? "'" + s : s).replace(/"/g, '""')}"`;
+    return `"${(/^[=+\-@\t\r]/.test(s) ? "'" + s : s).replace(/"/g, '""')}"`;
   };
   return [cols.join(","), ...rows.map((r) => cols.map((c) => cell(r[c])).join(","))].join("\r\n");
 }
