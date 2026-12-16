@@ -58,19 +58,26 @@ revoke all on public.booking_admins from anon, authenticated, public;
 grant select, delete on public.booking_requests to authenticated;
 grant update (status, confirmed_for) on public.booking_requests to authenticated;
 
+-- A signed-in person may see only their own row in booking_admins (so the staff check below can run
+-- with their own rights instead of the owner's). Nobody can add, change or remove rows over the API:
+-- staff are added in the SQL editor only.
+grant select on public.booking_admins to authenticated;
+drop policy if exists "own row" on public.booking_admins;
+create policy "own row" on public.booking_admins for select to authenticated using (user_id = (select auth.uid()));
+
 -- ---------------------------------------------------------------- who is staff
 
 create or replace function public.is_booking_admin()
 returns boolean
 language sql
 stable
-security definer
+security invoker
 set search_path = ''
 as $$
   select exists (select 1 from public.booking_admins where user_id = auth.uid());
 $$;
 
-revoke all on function public.is_booking_admin() from public, anon;
+revoke all on function public.is_booking_admin() from public, anon, authenticated;
 grant execute on function public.is_booking_admin() to authenticated;
 
 -- Generic name for "signed-in clinic staff", for other admin areas' policies. Same list.
@@ -78,13 +85,13 @@ create or replace function public.is_staff()
 returns boolean
 language sql
 stable
-security definer
+security invoker
 set search_path = ''
 as $$
   select exists (select 1 from public.booking_admins where user_id = auth.uid());
 $$;
 
-revoke all on function public.is_staff() from public, anon;
+revoke all on function public.is_staff() from public, anon, authenticated;
 grant execute on function public.is_staff() to authenticated;
 
 drop policy if exists "staff read" on public.booking_requests;
@@ -104,6 +111,8 @@ begin
   return new;
 end;
 $$;
+
+revoke all on function public.booking_touch() from public, anon, authenticated;
 
 drop trigger if exists booking_touch on public.booking_requests;
 create trigger booking_touch before update on public.booking_requests
@@ -214,8 +223,9 @@ exception
 end;
 $$;
 
-revoke all on function public.request_booking(text, text, text, text, text, text, text[], text, text, text, text) from public;
-grant execute on function public.request_booking(text, text, text, text, text, text, text[], text, text, text, text) to anon, authenticated;
+-- Only the public (anon) key may call it: the form never sends a staff token.
+revoke all on function public.request_booking(text, text, text, text, text, text, text[], text, text, text, text) from public, anon, authenticated;
+grant execute on function public.request_booking(text, text, text, text, text, text, text[], text, text, text, text) to anon;
 
 -- ---------------------------------------------------------------- 90-day deletion
 
@@ -231,16 +241,17 @@ select cron.schedule(
 -- ---------------------------------------------------------------- keep-alive
 
 -- Supabase pauses free projects after 7 days with little activity, which would stop the booking
--- form. .github/workflows/booking-keepalive.yml calls this once a day. It reveals nothing.
+-- form. .github/workflows/booking-keepalive.yml calls this once a day. It reads nothing and runs with
+-- the caller's own (anon) rights.
 create or replace function public.booking_ping()
 returns boolean
 language sql
 stable
-security definer
+security invoker
 set search_path = ''
 as $$
-  select (select count(*) from public.booking_requests) >= 0;
+  select true;
 $$;
 
-revoke all on function public.booking_ping() from public;
+revoke all on function public.booking_ping() from public, anon, authenticated;
 grant execute on function public.booking_ping() to anon;

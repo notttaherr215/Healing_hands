@@ -27,8 +27,8 @@ export default function PrivacyPage() {
           {bookingOnline && (
             <>
               <h2>Appointment requests</h2>
-              <p>When you press &ldquo;Send request&rdquo; on the Contact page, and tick the box agreeing to it, we store: your name, your phone number, whether you prefer a call or WhatsApp, who the appointment is for, first visit or follow-up, the place, days, time and language you prefer, and optionally a service. We never ask for symptoms or medical details.</p>
-              <p>We use these details only to contact you and arrange the appointment. They are stored with Supabase on servers in Mumbai, India, which processes them on our behalf. Only clinic staff who sign in can see them. Each request is deleted automatically {keepRequestsDays} days after you send it, or sooner if you ask.</p>
+              <p>When you press &ldquo;Send request&rdquo; on the Contact page, and tick the box agreeing to it, we store: your name, your phone number, whether you prefer a call or WhatsApp, who the appointment is for, first visit or follow-up, how soon you would like to come, the place, days, time and language you prefer, and optionally a service. Once we agree a time with you, we add that appointment time. We never ask for symptoms or medical details.</p>
+              <p>We use these details only to contact you and arrange the appointment. They are stored with Supabase on servers in Mumbai, India, which processes them on our behalf. Only clinic staff who sign in can see them. Staff get an email that a new request has arrived, with its reference only: never your name, number or choices. Each request is deleted automatically {keepRequestsDays} days after you send it, or sooner if you ask.</p>
               <p>You can withdraw your consent at any time by asking us to delete your request; give us your name and phone number, or your request reference.</p>
             </>
           )}
