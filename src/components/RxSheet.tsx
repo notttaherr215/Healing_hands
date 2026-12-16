@@ -11,7 +11,7 @@ import { RoleGate, errText } from "@/components/AdminRecords";
 import { ageOf, fmtDate, getLetterhead, getPatient, getPrescription, type Letterhead, type Prescription, type RxSnapshot } from "@/lib/records";
 
 export function RxPrint() {
-  return <AdminGate>{() => <RoleGate>{() => <Sheet />}</RoleGate>}</AdminGate>;
+  return <AdminGate current="patients" idleMinutes={15}>{() => <RoleGate>{() => <Sheet />}</RoleGate>}</AdminGate>;
 }
 
 function Sheet() {

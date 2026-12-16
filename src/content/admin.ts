@@ -4,6 +4,6 @@ export type AdminTab = { id: string; href: string; label: string };
 
 export const adminNav: AdminTab[] = [
   { id: "requests", href: "/admin/", label: "Requests" },
-  // Clinic records thread adds: { id: "patients", href: "/admin/patients/", label: "Patients" },
-  //                             { id: "settings", href: "/admin/settings/", label: "Letterhead" },
+  { id: "patients", href: "/admin/patients/", label: "Patients" },
+  { id: "settings", href: "/admin/settings/", label: "Letterhead" },
 ];

@@ -48,7 +48,7 @@ export function RoleGate({ children }: { children: (role: Role) => ReactNode }) 
 }
 
 export function AdminRecords() {
-  return <AdminGate>{() => <RoleGate>{(role) => <Records role={role} />}</RoleGate>}</AdminGate>;
+  return <AdminGate current="patients" idleMinutes={15}>{() => <RoleGate>{(role) => <Records role={role} />}</RoleGate>}</AdminGate>;
 }
 
 // ---------------------------------------------------------------- page state in the address bar

@@ -8,7 +8,7 @@ import { RoleGate, errText } from "@/components/AdminRecords";
 import { getLetterhead, recentAudit, saveLetterhead, type AuditRow, type Letterhead } from "@/lib/records";
 
 export function AdminLetterhead() {
-  return <AdminGate>{() => <RoleGate>{() => <Settings />}</RoleGate>}</AdminGate>;
+  return <AdminGate current="settings" idleMinutes={15}>{() => <RoleGate>{() => <Settings />}</RoleGate>}</AdminGate>;
 }
 
 const fields: { k: keyof Letterhead; label: string; max: number; hint?: string }[] = [

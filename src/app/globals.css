@@ -793,7 +793,7 @@ main p a:not(.btn), main .callout a:not(.btn), .pills a { color: var(--navy); te
 .rx-small { font-size: 8pt; color: #666; margin-top: 2px !important; }
 @media print {
   body:has(.rx-sheet) .crisis, body:has(.rx-sheet) .hdr, body:has(.rx-sheet) .ftr, body:has(.rx-sheet) .bookbar,
-  body:has(.rx-sheet) .rx-toolbar, body:has(.rx-sheet) .admin-nav { display: none !important; }
+  body:has(.rx-sheet) .rx-toolbar, body:has(.rx-sheet) .admin-top { display: none !important; }
   body:has(.rx-sheet) .band, body:has(.rx-sheet) .wrap { padding: 0 !important; margin: 0 !important; max-width: none !important; }
   .rx-sheet { border: 0; box-shadow: none; max-width: none; min-height: 0; height: 100vh; padding: 0; }
   .rx-notfinal::before { color: rgba(179, 38, 30, .18); }
