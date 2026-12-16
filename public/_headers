@@ -9,9 +9,9 @@
 # Its beacon loads from static.cloudflareinsights.com and reports to cloudflareinsights.com. It sets no
 # cookies and collects no personal data.
 # Online booking (Dec 2026): the booking form and /admin/ call Supabase (Mumbai) with fetch, so
-# connect-src allows https://*.supabase.co. Once the project exists, narrow it to that project's URL.
+# connect-src allows the project https://yedtfhcuxkanfbuckhke.supabase.co (Mumbai, created 16 Dec 2026).
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com https://*.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com https://yedtfhcuxkanfbuckhke.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY

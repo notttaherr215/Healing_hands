@@ -15,7 +15,10 @@
   Spam limits: 3 requests per phone number per day, 40 in total per hour. Rules: `supabase/booking.sql`.
 - **Until it is switched on**, the site works exactly as before (WhatsApp or email only, nothing stored).
 
-## Switch it on (about 10 minutes, Taher)
+## Switch it on
+
+Done on 16 Dec 2026: project `healing-hands` (ref `yedtfhcuxkanfbuckhke`, Mumbai), SQL applied, Cloudflare
+Pages variables set for production and preview. The steps are kept here in case it ever needs redoing.
 
 1. **Create the project.** Go to supabase.com and sign up (the clinic Gmail is a good owner). Click
    **New project**: name `healing-hands`, region **South Asia (Mumbai)**, a strong database password
@@ -41,11 +44,10 @@
    - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` = the publishable key
 
    Type: plain text. Save, then **Deployments**, latest, **Retry deployment** (the values are read at build time).
-8. **Keep it awake.** Supabase pauses free projects after 7 quiet days. In GitHub, repo **Settings**,
-   **Secrets and variables**, **Actions**, **Variables** tab, add the same two values as
-   `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`. The "Booking keep-alive" workflow then pings it daily.
+8. **Keep it awake.** Supabase pauses free projects after 7 quiet days. The "Booking keep-alive"
+   workflow pings the project daily (its public URL and key are in the workflow file).
 9. **Test.** Send a request on the Contact page, open `/admin/`, sign in, check it is there, delete it.
-10. Tell Claude the Project URL so the CSP in `public/_headers` can be narrowed from `*.supabase.co` to it.
+10. If the project is ever replaced, update the Supabase URL in the CSP in `public/_headers`.
 
 ## Day to day
 
