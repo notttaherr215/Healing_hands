@@ -172,15 +172,13 @@ export function BookingForm() {
         ))}
       </fieldset>
 
-      <fieldset className="places">
-        <legend>Where would you like to be seen?</legend>
-        {places.map((p) => (
-          <label key={p.name} className="place">
-            <input type="radio" name="place" value={p.name} checked={place === p.name} onChange={() => setPlace(p.name)} />
-            <span><b>{p.name}</b><small>{p.when}</small></span>
-          </label>
-        ))}
-      </fieldset>
+      <label>
+        Where would you like to be seen?
+        <select name="place" value={place} onChange={(e) => setPlace(e.target.value)} aria-describedby="place-when">
+          {places.map((p) => <option key={p.name} value={p.name}>{p.name}</option>)}
+        </select>
+        <small className="hint" id="place-when">{places.find((p) => p.name === place)?.when}</small>
+      </label>
 
       <fieldset className="radio days">
         <legend>Preferred days <span className="hint">(pick any)</span></legend>
