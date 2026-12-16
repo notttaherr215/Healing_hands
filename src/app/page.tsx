@@ -8,7 +8,7 @@ import { MotionToggle } from "@/components/MotionToggle";
 import { services } from "@/content/services";
 import { mindThoughts, safePoints, settleWords } from "@/content/home";
 import { languageAlternates } from "@/content/languages";
-import { contact, doctor, locations, mapLink, otherPlaces, photos, waLink } from "@/content/site";
+import { contact, doctor, locations, placeMapLink, otherPlaces, photos, waLink } from "@/content/site";
 
 export const metadata: Metadata = { alternates: languageAlternates("/") };
 
@@ -112,7 +112,7 @@ export default function Home() {
               {otherPlaces.map((o) => <span key={o.id}><br />Also at {o.name}: {o.when}</span>)}
             </p>
             <div className="btns">
-              <a className="btn btn-ghost" href={mapLink(locations[0].mapQuery)}>Open in Google Maps</a>
+              <a className="btn btn-ghost" href={placeMapLink(locations[0])}>Open in Google Maps</a>
               <Link href="/your-visit/" className="btn btn-ghost">Your first visit</Link>
             </div>
           </div>

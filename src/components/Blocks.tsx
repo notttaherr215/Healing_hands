@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { Icon } from "./Art";
 import { type Service } from "@/content/services";
 import { visitSteps } from "@/content/home";
-import { contact, doctor, hospitalAttachments, instagramUrl, locations, mailLink, mapLink, memberships, otherPlaces, photos, shownVisitFacts, site, telLink, waLink } from "@/content/site";
+import { contact, doctor, hospitalAttachments, instagramUrl, locations, mailLink, mapLink, placeMapLink, memberships, otherPlaces, photos, shownVisitFacts, site, telLink, waLink } from "@/content/site";
 import type { Faq } from "@/content/faqs";
 import { outreach, type OutreachEvent } from "@/content/outreach";
 
@@ -117,7 +117,7 @@ export function Locations() {
           <address>{l.lines.map((x) => <span key={x}>{x}<br /></span>)}</address>
           <p>{l.directions}</p>
           <div className="btns" style={{ marginTop: "auto" }}>
-            <a className="btn btn-ghost" href={mapLink(l.mapQuery)}>Open in Google Maps</a>
+            <a className="btn btn-ghost" href={placeMapLink(l)}>Open in Google Maps</a>
           </div>
         </div>
       ))}
