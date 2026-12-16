@@ -128,7 +128,8 @@ export async function sendBooking(r: BookingRequest): Promise<string> {
       p_language: r.language,
       p_service: r.service,
       p_start_pref: r.startPref,
-      p_reminder: r.reminder,
+      // Sent only when ticked, so the form keeps working against a database without reminders.sql.
+      ...(r.reminder ? { p_reminder: true } : {}),
     }),
   });
   if (res.ok) return String(await res.json());
