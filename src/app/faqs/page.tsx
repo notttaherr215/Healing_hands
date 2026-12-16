@@ -1,3 +1,4 @@
+import { ldJson } from "@/lib/seo";
 import type { Metadata } from "next";
 import { CtaBand, FaqList, PageHeader } from "@/components/Blocks";
 import { faqs } from "@/content/faqs";
@@ -32,7 +33,7 @@ export default function FaqsPage() {
         </div>
       </section>
       <CtaBand title="Still have a question?" body="Call or WhatsApp the clinic. We are happy to help." />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(faqJsonLd) }} />
     </>
   );
 }

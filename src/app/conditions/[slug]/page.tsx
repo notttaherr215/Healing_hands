@@ -1,3 +1,4 @@
+import { ldJson, seoDescription, seoTitle } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -14,7 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const c = conditionBySlug(slug);
   // "in Mazgaon, Mumbai" in the title is plain fact, not a claim: it helps local searches find the guide.
-  return c ? { title: `${c.name}: help in ${placePhrase}`, description: c.summary } : {};
+  return c ? { title: seoTitle(`${c.name}: help in ${placePhrase}`), description: seoDescription(c.summary) } : {};
 }
 
 export default async function ConditionPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -85,7 +86,7 @@ export default async function ConditionPage({ params }: { params: Promise<{ slug
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
+          __html: ldJson({
             "@context": "https://schema.org",
             "@type": "MedicalWebPage",
             name: c.name,
