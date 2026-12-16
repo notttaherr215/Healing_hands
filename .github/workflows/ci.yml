@@ -28,6 +28,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run lint
+      - name: Test the calendar Worker (offline, fake Google and Supabase)
+        run: node --no-warnings workers/booking-calendar/test.mjs
       - run: npm run build
       - name: Check the built site (links, headings, crisis strip, third parties, NMC wording)
         run: npm run check

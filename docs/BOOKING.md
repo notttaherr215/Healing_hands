@@ -88,6 +88,11 @@ Pages variables set for production and preview. The steps are kept here in case 
 - **Switch off:** delete the Vault secret `booking_alert_url` in Supabase (alerts stop at once; bookings
   carry on).
 
+## Google Calendar
+
+Booked times can appear in Dr Adnan's Google Calendar automatically (reference, initials, time and place
+only). Setup and details: `docs/CALENDAR.md`.
+
 ## Security notes
 
 - The only thing the public key can do is call `request_booking()` (checked, rate limited) and
