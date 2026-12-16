@@ -64,18 +64,20 @@ const worker = {
 
     const from = env.ALERT_FROM || "bookings@healingahand.com";
     const to = String(env.ALERT_TO || "").split(",").map((s) => s.trim()).filter(Boolean);
-    // Nothing about the request is logged. A failure says only what went wrong, for the database's
-    // short-lived pg_net response log; the admin page still shows the request either way.
-    const failures = [];
+    // Nothing is logged and no error text is returned (it could name an inbox). The status alone tells
+    // the database's short-lived pg_net log whether every email went: 204 all sent, 207 some failed,
+    // 502 none sent, 500 no recipients set. The admin page shows the request either way.
+    if (!to.length) return new Response(null, { status: 500 });
+    let sent = 0;
     for (const addr of to) {
       try {
         await env.ALERT.send(new EmailMessage(from, addr, message(from, addr, ref)));
-      } catch (e) {
-        failures.push(String((e && e.message) || e).slice(0, 200));
+        sent++;
+      } catch {
+        // counted below
       }
     }
-    if (!to.length) return new Response("no recipients", { status: 500 });
-    return failures.length ? new Response(failures.join("\n"), { status: 502 }) : new Response(null, { status: 204 });
+    return new Response(null, { status: sent === to.length ? 204 : sent ? 207 : 502 });
   },
 };
 
