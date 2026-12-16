@@ -547,6 +547,32 @@ main p a:not(.btn), main .callout a:not(.btn), .pills a { color: var(--navy); te
 .place small { color: var(--soft); font-size: 14px; font-weight: 400; }
 .radio.days label { padding: 8px 14px; }
 .booking .btns { margin-top: 4px; }
+.form .consent { display: flex; align-items: flex-start; gap: 12px; font-weight: 400; font-size: 15px; line-height: 1.55; }
+.form .consent input { min-height: 0; width: 20px; height: 20px; margin-top: 2px; flex: none; accent-color: var(--navy); }
+.booking-done { gap: 14px; }
+.booking-done:focus { outline: none; }
+.booking-done h3 { margin: 0; }
+.booking-done b { white-space: nowrap; }
+.booking-done .ref { color: var(--navy); white-space: nowrap; letter-spacing: .04em; }
+.booking-done .btn { justify-self: start; }
+
+/* Clinic admin page (/admin/): requests list */
+.admin-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+.admin-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.admin-tabs button { font: inherit; font-size: 15px; padding: 8px 16px; border: 1px solid #d8deea; border-radius: 999px; background: #fff; color: var(--ink); cursor: pointer; }
+.admin-tabs button[aria-pressed="true"] { border-color: var(--navy); background: #f3f5fb; font-weight: 600; }
+.admin-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.admin-item { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; display: grid; gap: 10px; }
+.admin-item header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 14px; align-items: baseline; }
+.admin-item h3 { margin: 0; font-size: 18px; }
+.admin-item dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 0; font-size: 15px; }
+.admin-item dt { color: var(--soft); }
+.admin-item dd { margin: 0; }
+.admin-item .acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.admin-item .acts select, .admin-item .acts a, .admin-item .acts button { font: inherit; font-size: 14.5px; padding: 7px 14px; border-radius: 999px; border: 1px solid #d8deea; background: #fff; color: var(--ink); text-decoration: none; cursor: pointer; }
+.admin-item .acts .danger { color: #b3261e; border-color: #f0c9c6; }
+.admin-item .when { color: var(--soft); font-size: 14px; }
+.admin-empty { color: var(--soft); }
 
 .helplines .nums { display: grid; gap: 4px; text-align: right; }
 

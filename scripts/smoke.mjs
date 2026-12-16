@@ -38,6 +38,8 @@ const base = `http://localhost:${server.address().port}`;
 
 const sitemap = readFileSync(join(root, "sitemap.xml"), "utf8");
 const paths = [...sitemap.matchAll(/<loc>https?:\/\/[^/]+(\/[^<]*)<\/loc>/g)].map((m) => m[1]);
+// Pages left out of the sitemap on purpose, checked all the same.
+paths.push("/admin/");
 const problems = [];
 
 const browser = await chromium.launch();
@@ -78,6 +80,8 @@ for (const vp of [{ name: "desktop", width: 1280, height: 900 }, { name: "phone"
   await page.close();
 }
 
+let onlineChecked = false;
+
 // Booking form: choosing Dongri limits the days to Thursday, and WhatsApp opens the booking line.
 {
   const page = await browser.newPage();
@@ -97,6 +101,36 @@ for (const vp of [{ name: "desktop", width: 1280, height: 900 }, { name: "phone"
   await page.close();
 }
 
+// Online booking, only when the build has Supabase switched on (NEXT_PUBLIC_SUPABASE_* set). Supabase
+// is faked here: the test checks the form asks for phone and consent, sends the request and shows
+// the reference, all under the real CSP. Nothing leaves the machine.
+{
+  const page = await browser.newPage();
+  let sent = null;
+  await page.route(/\.supabase\.co\/rest\/v1\/rpc\/request_booking/, async (route) => {
+    sent = route.request().postDataJSON();
+    await route.fulfill({ status: 200, contentType: "application/json", headers: { "Access-Control-Allow-Origin": "*" }, body: '"HH-TEST1"' });
+  });
+  await page.goto(base + "/contact/", { waitUntil: "networkidle" });
+  if (await page.locator("button[value=request]").count()) {
+    await page.fill("input[name=name]", "Smoke test");
+    await page.click("button[value=request]");
+    const noPhone = await page.evaluate(() => document.activeElement?.getAttribute("name"));
+    await page.fill("input[name=phone]", "98200 12345");
+    await page.click("button[value=request]");
+    const noConsent = await page.evaluate(() => document.activeElement?.getAttribute("name"));
+    if (noPhone !== "phone" || noConsent !== "consent" || sent) problems.push(`online booking: phone/consent not enforced (${noPhone}, ${noConsent}, sent=${Boolean(sent)})`);
+    await page.locator(".place", { hasText: "Online consultation" }).click();
+    await page.check("input[name=consent]");
+    await page.click("button[value=request]");
+    await page.waitForSelector(".booking-done", { timeout: 5000 }).catch(() => null);
+    const ref = await page.locator(".booking-done .ref").textContent().catch(() => null);
+    if (ref !== "HH-TEST1" || sent?.p_place !== "Online consultation" || sent?.p_phone !== "98200 12345") problems.push(`online booking: request not sent or no reference shown (ref=${ref}, sent=${JSON.stringify(sent)})`);
+    else onlineChecked = true;
+  }
+  await page.close();
+}
+
 // Print: sections held back for the scroll reveal must still print.
 {
   const page = await browser.newPage();
@@ -113,4 +147,4 @@ if (problems.length) {
   console.error(`smoke: ${problems.length} problem(s)\n` + problems.map((p) => `  - ${p}`).join("\n"));
   process.exit(1);
 }
-console.log(`smoke: ${paths.length} pages x 2 viewports OK, skip link OK, booking form OK, print OK`);
+console.log(`smoke: ${paths.length} pages x 2 viewports OK, skip link OK, booking form OK${onlineChecked ? ", online booking OK" : ""}, print OK`);
