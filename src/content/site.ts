@@ -78,7 +78,7 @@ export const contact = {
  * clinics called "Healing Hands". Nothing here shows reviews or ratings on the site (NMC, Oct 2026).
  */
 export const listings: { name: string; url: string | null }[] = [
-  { name: "Google Business Profile, Healing Hands Clinic", url: null },
+  { name: "Google Business Profile, Healing Hands Clinic", url: "https://share.google/xgDm4rF8VrVJU7c6T" }, // Google share link sent by Taher, 16 Dec 2026
   { name: "Justdial, Healing Hands Clinic", url: null },
   { name: "Justdial, Dr Adnan Colombowala", url: null },
   { name: "Practo, Dr Adnan Colombowala", url: null },
@@ -115,6 +115,8 @@ export type Location = {
   hours: string;
   hoursSchema: { days: string[]; opens: string; closes: string };
   mapQuery: string;
+  /** The place's own Google link, when we have one. Map buttons use it instead of an address search. */
+  mapUrl?: string;
   directions: string;
 };
 
@@ -136,6 +138,7 @@ export const locations: Location[] = [
       closes: "21:00",
     },
     mapQuery: "Loonat Manzil, Matharpakdi Road, Mazgaon, Mumbai 400010",
+    mapUrl: "https://share.google/xgDm4rF8VrVJU7c6T", // the clinic's Google listing, sent by Taher 16 Dec 2026
     directions:
       "A short taxi or auto ride from Dockyard Road (Harbour line) or Byculla (Central line) stations.", // TODO-DOCTOR: confirm
   },
@@ -263,6 +266,9 @@ export const waLink = (text?: string) =>
 
 export const mapLink = (q: string) =>
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+
+/** A place's own Google link if we have it, else a Maps search for its address. */
+export const placeMapLink = (l: { mapQuery: string; mapUrl?: string }) => l.mapUrl ?? mapLink(l.mapQuery);
 
 /** The local phrase used in page titles and descriptions, so searches like "child psychiatrist Mazgaon" match. */
 export const placePhrase = "Mazgaon, Mumbai";

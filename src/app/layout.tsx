@@ -45,6 +45,7 @@ const clinicLd = (i: number, id: string) => {
       addressCountry: "IN",
     },
     openingHoursSpecification: { "@type": "OpeningHoursSpecification", dayOfWeek: l.hoursSchema.days, opens: l.hoursSchema.opens, closes: l.hoursSchema.closes },
+    ...(l.mapUrl ? { hasMap: l.mapUrl } : {}),
     sameAs: [instagramUrl, ...listingUrls],
     availableService: services.map((s) => ({ "@type": "MedicalTherapy", name: s.title, url: `${site.url}/services/${s.slug}/` })),
   };

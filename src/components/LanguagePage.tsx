@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { LangPage } from "@/content/languages";
-import { contact, doctor, locations, mapLink, otherPlaces, telLink, waLink } from "@/content/site";
+import { contact, doctor, locations, mapLink, placeMapLink, otherPlaces, telLink, waLink } from "@/content/site";
 
 // A one-page summary of the clinic in another language. Facts come from site.ts, so the address,
 // numbers and hours stay in step with the English site.
@@ -34,7 +34,7 @@ export function LanguagePage({ l }: { l: LangPage }) {
               <bdi dir="ltr">{clinic.lines.join(", ")}</bdi><br />
               {l.clinicHours}
             </p>
-            <p><a href={mapLink(clinic.mapQuery)}>Google Maps</a></p>
+            <p><a href={placeMapLink(clinic)}>Google Maps</a></p>
             {otherPlaces.map((o) => (
               <p key={o.id}>{l.places[o.id]}<br /><a href={mapLink(o.mapQuery)}>Google Maps</a></p>
             ))}
