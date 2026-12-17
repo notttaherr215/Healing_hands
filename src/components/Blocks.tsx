@@ -83,7 +83,7 @@ export function ContactButtons({ call = true }: { call?: boolean }) {
         <li><a href={telLink(contact.booking)}><Icon name="phone" size={18} /><span>Call</span></a></li>
       )}
       <li>
-        <a href={waLink("Hello, I would like to book an appointment at Healing Hands.")}><Icon name="chat" size={18} /><span>WhatsApp</span></a>
+        <a href={waLink("Hello, I would like to book an appointment at Healing Hands Clinic.")}><Icon name="chat" size={18} /><span>WhatsApp</span></a>
       </li>
       <li><a href={mailLink("Appointment request")}><Icon name="mail" size={18} /><span>Email</span></a></li>
       <li>

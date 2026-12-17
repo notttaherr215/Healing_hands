@@ -61,6 +61,8 @@ export function Footer() {
         <div className="legal">
           <p>© {new Date().getFullYear()} {site.name}, Mazgaon, Mumbai. {site.closing}</p>
           <p>This website gives general information and is not a substitute for a consultation. Not an emergency service: in an emergency call 112.</p>
+          {/* For clinic staff only. Plain <a> so pages don't prefetch /admin/; robots.txt and noindex keep it out of search. */}
+          <p><a className="staff" href="/admin/" rel="nofollow">Staff login</a></p>
         </div>
       </div>
     </footer>

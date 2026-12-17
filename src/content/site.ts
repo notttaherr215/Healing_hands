@@ -178,8 +178,8 @@ export const otherPlaces: OtherPlace[] = [
   },
   {
     id: "noor-mohammad-ali-road",
-    name: "Noor Hospital, Mohammad Ali Road",
-    lines: ["Mohammad Ali Road", "Mumbai"],
+    name: "Noor Hospital, Mohammed Ali Road",
+    lines: ["Mohammed Ali Road", "Mumbai"],
     when: "Saturdays, 10.00 am to 11.00 am",
     days: ["Saturday"],
     mapQuery: "Noor Hospital, Mohammed Ali Road, Mumbai",
