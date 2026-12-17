@@ -128,3 +128,7 @@ through the clinic's own domain instead:
 ## Not done yet (ideas)
 
 - WhatsApp alerts to the clinic (needs a WhatsApp Business API account).
+
+## WhatsApp reminders
+
+Optional reminders the day before a booked visit: see `docs/REMINDERS.md`.

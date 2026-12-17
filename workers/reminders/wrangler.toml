@@ -1,0 +1,17 @@
+# Cloudflare Worker for WhatsApp visit reminders. Guide: docs/REMINDERS.md.
+# Secrets (REMINDER_SECRET, WA_TOKEN, WA_APP_SECRET, WA_VERIFY_TOKEN) are set on Cloudflare with
+# `wrangler secret put`, never here.
+name = "healing-hands-reminders"
+main = "index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+SUPABASE_URL = "https://yedtfhcuxkanfbuckhke.supabase.co"
+WA_TEMPLATE = "appointment_reminder"
+WA_LANGS = "en"
+# SUPABASE_KEY and WA_PHONE_ID: set as plain-text variables in the dashboard.
+
+[triggers]
+# 18:00 and 20:30 IST (12:30 and 15:00 UTC): visits booked for tomorrow.
+crons = ["30 12 * * *", "0 15 * * *"]

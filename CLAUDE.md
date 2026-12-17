@@ -33,3 +33,7 @@ TypeScript, Tailwind v4 + hand-written CSS in `src/app/globals.css`, static expo
   (`src/components/AdminRecords.tsx`, `RxSheet.tsx`, `AdminLetterhead.tsx`, `src/lib/records.ts`); database rules in
   `supabase/records.sql`; guide `docs/RECORDS.md`. Only `clinic_clinicians` can see records; only the doctor issues.
   Never log record content, never put names or notes in URLs, never add drug or dose defaults.
+- WhatsApp reminders (Dec 2026): opt-in tick on the booking form (shown only when `NEXT_PUBLIC_WHATSAPP_REMINDERS=on`),
+  `supabase/reminders.sql` (claim/report/opt-out behind Vault secret `reminder_secret`), Cloudflare Worker
+  `workers/reminders/` (`healing-hands-reminders`, WhatsApp Cloud API); guide `docs/REMINDERS.md`. The message holds
+  only date, time and place: never a name, the specialty or anything clinical.

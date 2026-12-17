@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PageHeader } from "@/components/Blocks";
 import { contact, site } from "@/content/site";
 import { keepRequestsDays } from "@/content/booking";
-import { bookingOnline } from "@/lib/booking";
+import { bookingOnline, remindersOn } from "@/lib/booking";
 
 export const metadata: Metadata = {
   title: "Privacy notice",
@@ -30,6 +30,13 @@ export default function PrivacyPage() {
               <p>When you press &ldquo;Send request&rdquo; on the Contact page, and tick the box agreeing to it, we store: your name, your phone number, whether you prefer a call or WhatsApp, who the appointment is for, first visit or follow-up, how soon you would like to come, the place, days, time and language you prefer, and optionally a service. Once we agree a time with you, we add that appointment time. We never ask for symptoms or medical details.</p>
               <p>We use these details only to contact you and arrange the appointment. They are stored with Supabase on servers in Mumbai, India, which processes them on our behalf. Only clinic staff who sign in can see them. Staff get an email that a new request has arrived, with its reference only: never your name, number or choices. Each request is deleted automatically {keepRequestsDays} days after you send it, or sooner if you ask.</p>
               <p>You can withdraw your consent at any time by asking us to delete your request; give us your name and phone number, or your request reference.</p>
+            </>
+          )}
+          {remindersOn && (
+            <>
+              <h2>WhatsApp reminders</h2>
+              <p>Only if you tick the optional reminder box, we send one WhatsApp message to your number the evening before a visit we have booked with you. It says the date, time and place of the appointment, and nothing else: not your name, the reason for the visit or anything medical. We record whether the reminder was sent.</p>
+              <p>To send it, your phone number and those appointment details pass to Meta&apos;s WhatsApp Business Platform, which delivers the message on our behalf under its own terms. Reply STOP to that message, or tell us, and you will get no more reminders. Reminder records are deleted with your request, {keepRequestsDays} days after you sent it.</p>
             </>
           )}
           <h2>{bookingOnline ? "WhatsApp and email from the form" : "The contact form"}</h2>

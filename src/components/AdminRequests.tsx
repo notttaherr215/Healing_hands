@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { adminFetch, AdminAuthError } from "@/lib/admin-session";
-import { prettyPhone, statuses, type Status, type StoredRequest } from "@/lib/booking";
+import { prettyPhone, statuses, type ReminderState, type Status, type StoredRequest } from "@/lib/booking";
 import { keepRequestsDays } from "@/content/booking";
 import { site } from "@/content/site";
 
@@ -51,6 +51,12 @@ function messages(r: StoredRequest): { id: string; label: string; text: string }
     const online = /online/i.test(r.place);
     const home = /home visit/i.test(r.place);
     const where = online ? "by video call (we'll send you the link before the time)" : home ? "at your home" : `at ${r.place}`;
+    // The same words as the automatic reminder (docs/REMINDERS.md), for sending by hand from the clinic phone.
+    list.push({
+      id: "remind",
+      label: "Reminder",
+      text: `Reminder: you have an appointment with ${site.name} on ${longWhen(r.confirmed_for)}. Place: ${online ? "online (video call; we'll send the link)" : home ? "home visit" : r.place}. To change it, please reply here or call us.`,
+    });
     list.unshift({
       id: "confirm",
       label: "Confirm",
@@ -58,6 +64,19 @@ function messages(r: StoredRequest): { id: string; label: string; text: string }
     });
   }
   return list;
+}
+
+const reminderLabels: Record<ReminderState, string> = {
+  queued: "being sent",
+  sent: "sent",
+  failed: "couldn't be sent; send it by hand",
+  opted_out: "stopped (they replied STOP)",
+};
+
+function reminderText(r: StoredRequest): string {
+  if (r.reminder_state) return `${reminderLabels[r.reminder_state]}${r.reminder_at && r.reminder_state !== "queued" ? `, ${shortWhen(r.reminder_at)}` : ""}`;
+  if (!r.reminder_ok) return "not asked for";
+  return r.confirmed_for ? "will go the evening before" : "agreed; goes once a time is booked";
 }
 
 function icsFile(r: StoredRequest): string {
@@ -76,7 +95,7 @@ function icsFile(r: StoredRequest): string {
 }
 
 function csv(rows: StoredRequest[]): string {
-  const cols: (keyof StoredRequest)[] = ["ref", "created_at", "status", "confirmed_for", "name", "phone", "contact_by", "for_whom", "visit", "place", "start_pref", "days", "time_pref", "language", "service"];
+  const cols: (keyof StoredRequest)[] = ["ref", "created_at", "status", "confirmed_for", "name", "phone", "contact_by", "for_whom", "visit", "place", "start_pref", "days", "time_pref", "language", "service", "reminder_ok", "reminder_state"];
   const cell = (v: unknown) => {
     const s = Array.isArray(v) ? v.join(" ") : v == null ? "" : String(v);
     // Quote everything; neutralise spreadsheet formulas.
@@ -92,7 +111,7 @@ async function load(): Promise<StoredRequest[]> {
   if (!res.ok) throw new AdminAuthError(res.status === 403 ? "auth" : "server");
   return res.json();
 }
-async function patch(id: string, body: Partial<Pick<StoredRequest, "status" | "confirmed_for">>): Promise<void> {
+async function patch(id: string, body: Partial<Pick<StoredRequest, "status" | "confirmed_for" | "reminder_ok">>): Promise<void> {
   const res = await adminFetch(`/rest/v1/booking_requests?id=eq.${encodeURIComponent(id)}`, {
     method: "PATCH",
     headers: { Prefer: "return=minimal" },
@@ -195,7 +214,7 @@ export function AdminRequests() {
     return list;
   }, [rows, tab, place, q, sort, now]);
 
-  async function update(r: StoredRequest, body: Partial<Pick<StoredRequest, "status" | "confirmed_for">>) {
+  async function update(r: StoredRequest, body: Partial<Pick<StoredRequest, "status" | "confirmed_for" | "reminder_ok">>) {
     const before = rows;
     setRows((rs) => rs?.map((x) => (x.id === r.id ? { ...x, ...body } : x)) ?? rs);
     try {
@@ -303,6 +322,17 @@ export function AdminRequests() {
                 <dt>Language</dt><dd>{r.language}</dd>
                 {r.service && (<><dt>Service</dt><dd>{r.service}</dd></>)}
                 {r.confirmed_for && (<><dt>Booked for</dt><dd><b>{longWhen(r.confirmed_for)}</b></dd></>)}
+                {(r.reminder_ok || r.reminder_state) && (
+                  <>
+                    <dt>Reminder</dt>
+                    <dd>
+                      WhatsApp reminder {reminderText(r)}
+                      {r.reminder_ok && !r.reminder_state && (
+                        <> <button type="button" className="linkish" onClick={() => void update(r, { reminder_ok: false })}>Don&apos;t send</button></>
+                      )}
+                    </dd>
+                  </>
+                )}
               </dl>
 
               <div className="acts">

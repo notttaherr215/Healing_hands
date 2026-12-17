@@ -39,6 +39,13 @@ alter table public.booking_requests add column if not exists start_pref text
   check (start_pref in ('As soon as possible', 'This week', 'Next week', 'I''m flexible'));
 alter table public.booking_requests add column if not exists confirmed_for timestamptz;
 
+-- v3 (Dec 2026): a WhatsApp reminder the day before a booked visit, only if the person ticked the box
+-- (false unless they did). reminder_state is set by supabase/reminders.sql, never by the public.
+alter table public.booking_requests add column if not exists reminder_ok boolean not null default false;
+alter table public.booking_requests add column if not exists reminder_state text
+  check (reminder_state in ('queued', 'sent', 'failed', 'opted_out'));
+alter table public.booking_requests add column if not exists reminder_at timestamptz;
+
 create index if not exists booking_requests_created_at on public.booking_requests (created_at desc);
 create index if not exists booking_requests_phone on public.booking_requests (phone, created_at);
 
@@ -56,7 +63,7 @@ alter table public.booking_admins enable row level security;
 revoke all on public.booking_requests from anon, authenticated, public;
 revoke all on public.booking_admins from anon, authenticated, public;
 grant select, delete on public.booking_requests to authenticated;
-grant update (status, confirmed_for) on public.booking_requests to authenticated;
+grant update (status, confirmed_for, reminder_ok) on public.booking_requests to authenticated;
 
 -- A signed-in person may see only their own row in booking_admins (so the staff check below can run
 -- with their own rights instead of the owner's). Nobody can add, change or remove rows over the API:
@@ -120,9 +127,10 @@ create trigger booking_touch before update on public.booking_requests
 
 -- ---------------------------------------------------------------- the one public entry point
 
--- v1 took 10 arguments; v2 adds p_start_pref (optional, so v1 pages keep working). Drop v1 first so
--- PostgREST never has two candidates to choose from.
+-- v1 took 10 arguments; v2 added p_start_pref, v3 adds p_reminder (both optional, so older pages keep
+-- working). Drop the old ones first so PostgREST never has two candidates to choose from.
 drop function if exists public.request_booking(text, text, text, text, text, text, text[], text, text, text);
+drop function if exists public.request_booking(text, text, text, text, text, text, text[], text, text, text, text);
 
 create or replace function public.request_booking(
   p_name text,
@@ -135,7 +143,8 @@ create or replace function public.request_booking(
   p_time_pref text,
   p_language text,
   p_service text default null,
-  p_start_pref text default null
+  p_start_pref text default null,
+  p_reminder boolean default false
 )
 returns text
 language plpgsql
@@ -190,6 +199,10 @@ begin
      and created_at > now() - interval '7 days'
    order by created_at desc limit 1;
   if v_ref is not null then
+    -- A yes to reminders on the repeat counts; a missing tick never takes back an earlier yes.
+    if coalesce(p_reminder, false) then
+      update public.booking_requests set reminder_ok = true where ref = v_ref;
+    end if;
     return v_ref;
   end if;
 
@@ -211,10 +224,11 @@ begin
   end loop;
 
   insert into public.booking_requests
-    (ref, name, phone, contact_by, for_whom, visit, place, days, time_pref, language, service, start_pref)
+    (ref, name, phone, contact_by, for_whom, visit, place, days, time_pref, language, service, start_pref, reminder_ok)
   values
     (v_ref, v_name, v_phone, p_contact_by, p_for_whom, p_visit, v_place,
-     coalesce(p_days, '{}'), p_time_pref, p_language, v_service, nullif(btrim(coalesce(p_start_pref, '')), ''));
+     coalesce(p_days, '{}'), p_time_pref, p_language, v_service, nullif(btrim(coalesce(p_start_pref, '')), ''),
+     coalesce(p_reminder, false));
 
   return v_ref;
 exception
@@ -224,8 +238,8 @@ end;
 $$;
 
 -- Only the public (anon) key may call it: the form never sends a staff token.
-revoke all on function public.request_booking(text, text, text, text, text, text, text[], text, text, text, text) from public, anon, authenticated;
-grant execute on function public.request_booking(text, text, text, text, text, text, text[], text, text, text, text) to anon;
+revoke all on function public.request_booking(text, text, text, text, text, text, text[], text, text, text, text, boolean) from public, anon, authenticated;
+grant execute on function public.request_booking(text, text, text, text, text, text, text[], text, text, text, text, boolean) to anon;
 
 -- ---------------------------------------------------------------- 90-day deletion
 
