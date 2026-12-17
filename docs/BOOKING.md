@@ -115,10 +115,16 @@ through the clinic's own domain instead:
 4. Ask for a link on `/admin/`. If none arrives, turn the hook off in Supabase (Auth Hooks, toggle)
    and the built-in mailer takes over again.
 
+## Google Calendar
+
+Booked times can appear in Dr Adnan's Google Calendar automatically (reference, initials, time and place
+only). Setup and details: `docs/CALENDAR.md`.
+
 ## Security notes
 
 - The only thing the public key can do is call `request_booking()` (checked, rate limited) and
-  `booking_ping()` (returns true, reads nothing). Supabase's advisor flags `request_booking()` because
+  `booking_ping()` (returns true, reads nothing), plus `calendar_entry()`, which returns nothing without
+  the calendar Worker's 64-character secret. Supabase's advisor flags `request_booking()` because
   it runs with the owner's rights: that is on purpose, since the public has no rights on the table itself.
 - Staff checks (`is_booking_admin()`, `is_staff()`) run with the caller's own rights and each person can
   see only their own row of `booking_admins`. Staff are added only in the SQL editor.

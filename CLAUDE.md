@@ -29,6 +29,9 @@ TypeScript, Tailwind v4 + hand-written CSS in `src/app/globals.css`, static expo
 - New-request emails: `supabase/booking-alert.sql` (trigger, sends only the reference) and
   `workers/booking-alert/index.js` (Cloudflare Worker `healing-hands-alerts`). Recipients and secrets live on
   Cloudflare and in Supabase Vault, never in this public repo.
+- Calendar sync: `supabase/booking-calendar.sql` (trigger sends only the reference; `calendar_entry()` needs the
+  Vault secret) and `workers/booking-calendar/index.js` (Worker `healing-hands-calendar`, Google service account);
+  guide `docs/CALENDAR.md`. Events hold only reference, initials, time and place. Test: `node workers/booking-calendar/test.mjs`.
 - Patient records and prescriptions (Dec 2026): `/admin/patients/`, `/admin/prescription/`, `/admin/settings/`
   (`src/components/AdminRecords.tsx`, `RxSheet.tsx`, `AdminLetterhead.tsx`, `src/lib/records.ts`); database rules in
   `supabase/records.sql`; guide `docs/RECORDS.md`. Only `clinic_clinicians` can see records; only the doctor issues.
