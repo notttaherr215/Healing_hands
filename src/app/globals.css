@@ -261,6 +261,7 @@ a.card:hover { border-color: #d9e9c3; box-shadow: var(--shadow); }
 .ftr ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
 .ftr .legal { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 26px; margin-top: 16px; font-size: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
 .ftr .legal p { margin: 0; max-width: none; }
+.ftr .legal .staff { font-size: 13px; }
 
 .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px 32px; margin-bottom: 56px; }
 .section-head h2, .section-head p { margin-bottom: 0; }
