@@ -1,3 +1,4 @@
+import { seoDescription, seoTitle } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -14,7 +15,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const s = serviceBySlug(slug);
-  return s ? { title: `${s.title} in ${placePhrase}`, description: s.short } : {};
+  return s ? { title: seoTitle(`${s.title} in ${placePhrase}`), description: seoDescription(s.short) } : {};
 }
 
 export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {

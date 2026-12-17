@@ -1,3 +1,4 @@
+import { seoDescription, seoTitle } from "@/lib/seo";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -18,7 +19,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params;
   const e = outreach.find((x) => x.id === id);
-  return e ? { title: e.title, description: e.body } : {};
+  return e ? { title: seoTitle(e.title), description: seoDescription(e.body) } : {};
 }
 
 export default async function EventPage({ params }: { params: Promise<{ id: string }> }) {
