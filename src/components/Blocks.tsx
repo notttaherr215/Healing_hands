@@ -1,3 +1,4 @@
+import { ldJson } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -24,7 +25,7 @@ export function PageHeader({ title, lead, crumbs }: { title: string; lead?: stri
             <script
               type="application/ld+json"
               dangerouslySetInnerHTML={{
-                __html: JSON.stringify({
+                __html: ldJson({
                   "@context": "https://schema.org",
                   "@type": "BreadcrumbList",
                   itemListElement: [{ href: "/", label: "Home" }, ...crumbs].map((c, i) => ({

@@ -24,6 +24,8 @@ TypeScript, Tailwind v4 + hand-written CSS in `src/app/globals.css`, static expo
   `adminFetch`, all from `@/lib/admin-auth`; add tabs in `src/content/admin.ts`. Sign-in is an emailed link only;
   sessions sign out when idle and expire after 7 days. Never log personal data to the console or put it in a
   notification, email or URL.
+- Sign-in emails: Supabase Send Email hook -> `workers/auth-mail/index.js` (Cloudflare Worker
+  `healing-hands-auth-mail`, sends only to verified staff inboxes in its `AUTH` binding). See `docs/BOOKING.md`.
 - New-request emails: `supabase/booking-alert.sql` (trigger, sends only the reference) and
   `workers/booking-alert/index.js` (Cloudflare Worker `healing-hands-alerts`). Recipients and secrets live on
   Cloudflare and in Supabase Vault, never in this public repo.

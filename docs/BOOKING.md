@@ -69,9 +69,8 @@ Pages variables set for production and preview. The steps are kept here in case 
 
 - Bookmark `/admin/` on the phone. Ask for a link, open it on the same phone. You then stay signed in on
   that device: it signs out after 2 hours without a tap, and asks for a new link after 7 days whatever
-  happens. **Sign out** on a shared computer. Supabase's built-in mailer allows only 2 sign-in emails an
-  hour for the whole project; if that ever gets in the way, add custom SMTP (for example Resend) in
-  Supabase, **Authentication**, **Emails**, **SMTP Settings**.
+  happens. **Sign out** on a shared computer. Sign-in links come from `signin@healingahand.com`
+  (see "Sign-in emails" below).
 - Keep clinical notes in the patient record, never in requests.
 - To delete someone's data on request: find them by name or reference and press **Delete**.
 
@@ -88,6 +87,34 @@ Pages variables set for production and preview. The steps are kept here in case 
 - **Switch off:** delete the Vault secret `booking_alert_url` in Supabase (alerts stop at once; bookings
   carry on).
 
+## Sign-in emails
+
+Supabase's built-in mailer allows only 2 emails an hour for the whole project, so sign-in links go out
+through the clinic's own domain instead:
+
+- Supabase **Authentication**, **Auth Hooks**, **Send Email** hook (HTTPS) calls the Cloudflare Worker
+  `healing-hands-auth-mail` (code in `workers/auth-mail/index.js`). The Worker checks Supabase's
+  signature and emails the link from `signin@healingahand.com` through Cloudflare Email Routing, like the
+  new-request alerts. No other email service or account; SPF, DKIM and DMARC are unchanged.
+- Email Routing sends only to **verified destination addresses**, so a link can only reach a staff inbox
+  that is listed in the Worker's `AUTH` binding. To add a staff member: add them to `booking_admins`
+  (SQL editor), verify their address in Cloudflare, **Email**, **Email Routing**, **Destination
+  addresses**, and add it to the Worker's `AUTH` binding.
+- Worker settings on Cloudflare: secret `HOOK_SECRET` (the `v1,whsec_...` value Supabase generates for
+  the hook; to rotate, put old and new in it separated by a space, then remove the old), plain text
+  `SUPABASE_URL` and `MAIL_FROM`. Without `HOOK_SECRET` it refuses every call.
+
+**One-time setup** (done once by the owner):
+
+1. Supabase, **Authentication**, **Auth Hooks**, **Add hook**, **Send Email hook**. Type **HTTPS**, URL
+   `https://healing-hands-auth-mail.<account>.workers.dev`. Press **Generate secret**, copy it, **Create**.
+2. Cloudflare, **Workers & Pages**, `healing-hands-auth-mail`, **Settings**, **Variables and Secrets**,
+   **Add**, type **Secret**, name `HOOK_SECRET`, paste the value, **Deploy**.
+3. Supabase, **Authentication**, **Rate Limits**: set **emails sent per hour** to 30 (the box unlocks
+   once the hook is on). Save.
+4. Ask for a link on `/admin/`. If none arrives, turn the hook off in Supabase (Auth Hooks, toggle)
+   and the built-in mailer takes over again.
+
 ## Google Calendar
 
 Booked times can appear in Dr Adnan's Google Calendar automatically (reference, initials, time and place
@@ -96,7 +123,8 @@ only). Setup and details: `docs/CALENDAR.md`.
 ## Security notes
 
 - The only thing the public key can do is call `request_booking()` (checked, rate limited) and
-  `booking_ping()` (returns true, reads nothing). Supabase's advisor flags `request_booking()` because
+  `booking_ping()` (returns true, reads nothing), plus `calendar_entry()`, which returns nothing without
+  the calendar Worker's 64-character secret. Supabase's advisor flags `request_booking()` because
   it runs with the owner's rights: that is on purpose, since the public has no rights on the table itself.
 - Staff checks (`is_booking_admin()`, `is_staff()`) run with the caller's own rights and each person can
   see only their own row of `booking_admins`. Staff are added only in the SQL editor.
