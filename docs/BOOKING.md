@@ -72,6 +72,12 @@ Pages variables set for production and preview. The steps are kept here in case 
   happens. **Sign out** on a shared computer. Sign-in links come from `signin@healingahand.com`
   (see "Sign-in emails" below).
 - Keep clinical notes in the patient record, never in requests.
+- **Someone phoned or walked in?** Press **+ Add appointment** on the Requests page: name, phone,
+  who it's for, visit, place, language and (optionally) the agreed time. It is saved through
+  `staff_add_booking()` (staff only), shows an "Added by clinic" tag, sends no new-request email and
+  never gets a WhatsApp reminder (that needs the person's own tick). With a time it is Booked and goes
+  to the calendar. Same 90-day deletion. A patient file is separate: **Patients**, **New patient**
+  (which can start from the appointment, or from nothing at all).
 - To delete someone's data on request: find them by name or reference and press **Delete**.
 
 ## New-request emails

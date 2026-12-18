@@ -46,6 +46,13 @@ alter table public.booking_requests add column if not exists reminder_state text
   check (reminder_state in ('queued', 'sent', 'failed', 'opted_out'));
 alter table public.booking_requests add column if not exists reminder_at timestamptz;
 
+-- v4 (18 Dec 2026): staff can add an appointment for someone who phoned or walked in, without an
+-- online request (staff_add_booking() below). source says which way it came; the same fields, checks
+-- and 90-day deletion apply. Clinic-added rows never get a WhatsApp reminder: that needs the person's
+-- own tick on the form.
+alter table public.booking_requests add column if not exists source text not null default 'online'
+  check (source in ('online', 'clinic'));
+
 create index if not exists booking_requests_created_at on public.booking_requests (created_at desc);
 create index if not exists booking_requests_phone on public.booking_requests (phone, created_at);
 
@@ -269,3 +276,96 @@ $$;
 
 revoke all on function public.booking_ping() from public, anon, authenticated;
 grant execute on function public.booking_ping() to anon;
+
+-- ---------------------------------------------------------------- appointments added by staff
+
+-- For someone who phoned or walked in: staff on /admin/ add the appointment themselves. Only people in
+-- booking_admins may call it. The same name, phone and choice checks as request_booking(); no spam limits
+-- (staff are signed in) and no duplicate merge (staff see the list). With a time it is saved as Booked and
+-- goes to the calendar; without one it is saved as Contacted. No new-request email (booking-alert.sql
+-- skips clinic rows) and never a WhatsApp reminder.
+create or replace function public.staff_add_booking(
+  p_name text,
+  p_phone text,
+  p_contact_by text,
+  p_for_whom text,
+  p_visit text,
+  p_place text,
+  p_language text,
+  p_confirmed_for timestamptz default null
+)
+returns text
+language plpgsql
+volatile
+security definer
+set search_path = ''
+as $$
+declare
+  v_name text := regexp_replace(btrim(coalesce(p_name, '')), '\s+', ' ', 'g');
+  v_place text := btrim(coalesce(p_place, ''));
+  v_raw text := btrim(coalesce(p_phone, ''));
+  v_digits text := regexp_replace(coalesce(p_phone, ''), '[^0-9]', '', 'g');
+  v_phone text;
+  v_ref text;
+  v_alphabet constant text := 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+begin
+  if auth.uid() is null or not exists (select 1 from public.booking_admins where user_id = auth.uid()) then
+    raise exception 'not_staff' using errcode = '42501';
+  end if;
+
+  if char_length(v_name) < 2 or char_length(v_name) > 80
+     or v_name ~ '[0-9<>{}\[\]@/\\:;=_|#$%^*~`"]' or v_name ~* '(https?|www\.)' then
+    raise exception 'invalid_name' using errcode = 'P0001';
+  end if;
+
+  if v_raw ~ '^\+' then
+    if v_digits ~ '^91' and v_digits !~ '^91[0-9]{10}$' then
+      raise exception 'invalid_phone' using errcode = 'P0001';
+    end if;
+    if char_length(v_digits) between 8 and 15 then v_phone := '+' || v_digits; end if;
+  elsif v_digits ~ '^[0-9]{10}$' then
+    v_phone := '+91' || v_digits;
+  elsif v_digits ~ '^0[0-9]{10}$' then
+    v_phone := '+91' || substr(v_digits, 2);
+  elsif v_digits ~ '^91[6-9][0-9]{9}$' then
+    v_phone := '+' || v_digits;
+  end if;
+  if v_phone is null or v_raw ~ '[^0-9+ ()-]' then
+    raise exception 'invalid_phone' using errcode = 'P0001';
+  end if;
+
+  if char_length(v_place) < 2 or v_place ~* '(https?|www\.)' or v_place ~ '[<>]'
+     or (p_confirmed_for is not null
+         and (p_confirmed_for < now() - interval '1 day' or p_confirmed_for > now() + interval '1 year')) then
+    raise exception 'invalid_choice' using errcode = 'P0001';
+  end if;
+
+  loop
+    v_ref := 'HH-' || (
+      select string_agg(substr(v_alphabet, 1 + floor(random() * length(v_alphabet))::int, 1), '')
+      from generate_series(1, 5)
+    );
+    exit when not exists (select 1 from public.booking_requests where ref = v_ref);
+  end loop;
+
+  insert into public.booking_requests
+    (ref, name, phone, contact_by, for_whom, visit, place, days, time_pref, language, status, confirmed_for, source)
+  values
+    (v_ref, v_name, v_phone, p_contact_by, p_for_whom, p_visit, v_place, '{}', 'Any time', p_language,
+     case when p_confirmed_for is null then 'contacted' else 'booked' end, p_confirmed_for, 'clinic');
+
+  -- The calendar trigger only watches updates, so tell it about a new booked time here
+  -- (only if booking-calendar.sql has been run).
+  if p_confirmed_for is not null and to_regprocedure('private.calendar_push(text)') is not null then
+    execute 'select private.calendar_push($1)' using v_ref;
+  end if;
+
+  return v_ref;
+exception
+  when check_violation or not_null_violation then
+    raise exception 'invalid_choice' using errcode = 'P0001';
+end;
+$$;
+
+revoke all on function public.staff_add_booking(text, text, text, text, text, text, text, timestamptz) from public, anon, authenticated;
+grant execute on function public.staff_add_booking(text, text, text, text, text, text, text, timestamptz) to authenticated;

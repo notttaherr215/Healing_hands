@@ -56,6 +56,8 @@ export type StoredRequest = {
   reminder_ok: boolean;
   reminder_state: ReminderState | null;
   reminder_at: string | null;
+  /** "clinic" when staff added it for someone who phoned or walked in (staff_add_booking). */
+  source?: "online" | "clinic";
 };
 
 export type ReminderState = "queued" | "sent" | "failed" | "opted_out";

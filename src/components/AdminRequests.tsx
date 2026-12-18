@@ -1,9 +1,10 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import Link from "next/link";
 import { adminFetch, AdminAuthError } from "@/lib/admin-session";
-import { prettyPhone, statuses, type ReminderState, type Status, type StoredRequest } from "@/lib/booking";
-import { keepRequestsDays } from "@/content/booking";
+import { cleanName, normalisePhone, prettyPhone, statuses, type ReminderState, type Status, type StoredRequest } from "@/lib/booking";
+import { bookingForWhom, bookingLanguages, bookingPlaces, keepRequestsDays } from "@/content/booking";
 import { site } from "@/content/site";
 
 // Booking requests for clinic staff: search, filters, one-tap call / WhatsApp with ready-made messages,
@@ -95,7 +96,7 @@ function icsFile(r: StoredRequest): string {
 }
 
 function csv(rows: StoredRequest[]): string {
-  const cols: (keyof StoredRequest)[] = ["ref", "created_at", "status", "confirmed_for", "name", "phone", "contact_by", "for_whom", "visit", "place", "start_pref", "days", "time_pref", "language", "service", "reminder_ok", "reminder_state"];
+  const cols: (keyof StoredRequest)[] = ["ref", "source", "created_at", "status", "confirmed_for", "name", "phone", "contact_by", "for_whom", "visit", "place", "start_pref", "days", "time_pref", "language", "service", "reminder_ok", "reminder_state"];
   const cell = (v: unknown) => {
     const s = Array.isArray(v) ? v.join(" ") : v == null ? "" : String(v);
     // Quote everything; neutralise spreadsheet formulas.
@@ -124,6 +125,103 @@ async function remove(id: string): Promise<void> {
   if (!res.ok) throw new AdminAuthError("server");
 }
 
+// ---------------------------------------------------------------- adding an appointment by hand
+
+type NewAppointment = {
+  p_name: string; p_phone: string; p_contact_by: string; p_for_whom: string; p_visit: string;
+  p_place: string; p_language: string; p_confirmed_for: string | null;
+};
+
+/** Saves an appointment for someone who phoned or walked in (staff_add_booking in supabase/booking.sql). */
+async function addAppointment(a: NewAppointment): Promise<string> {
+  const res = await adminFetch("/rest/v1/rpc/staff_add_booking", { method: "POST", body: JSON.stringify(a) });
+  if (res.ok) return res.json();
+  const body = await res.json().catch(() => ({}));
+  const msg = String((body as { message?: string }).message || "");
+  if (msg === "invalid_name") throw new Error("Please check the name: letters only, no numbers or links.");
+  if (msg === "invalid_phone") throw new Error("Please check the phone number, for example 98200 12345 or +91 98200 12345.");
+  if (msg === "invalid_choice") throw new Error("Please check the place and time. A time can be from yesterday up to a year ahead.");
+  throw new AdminAuthError("server");
+}
+
+// Who the appointment is for, worded from the clinic's side; the stored values are the form's.
+const forWhomLabel: Record<string, string> = { Myself: "The person themselves", "My child": "Their child", "A family member": "A family member of theirs" };
+
+function AddAppointment({ onAdded, onCancel }: { onAdded: (ref: string, booked: boolean) => void; onCancel: () => void }) {
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  async function submit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const f = new FormData(e.currentTarget);
+    const name = cleanName(String(f.get("name") || ""));
+    const phone = normalisePhone(String(f.get("phone") || ""));
+    if (!name) return setError("Please check the name: letters only, no numbers or links.");
+    if (!phone) return setError("Please check the phone number, for example 98200 12345 or +91 98200 12345.");
+    const at = fromLocalInput(String(f.get("at") || ""));
+    setBusy(true);
+    setError("");
+    try {
+      const ref = await addAppointment({
+        p_name: name, p_phone: phone, p_contact_by: String(f.get("contact_by")), p_for_whom: String(f.get("for_whom")),
+        p_visit: String(f.get("visit")), p_place: String(f.get("place")), p_language: String(f.get("language")), p_confirmed_for: at,
+      });
+      onAdded(ref, Boolean(at));
+    } catch (err) {
+      setError(err instanceof AdminAuthError ? "Couldn't save it. Check the connection and try again." : (err as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <section className="admin-add" aria-labelledby="add-h">
+      <h2 id="add-h">Add an appointment</h2>
+      <p className="note">For someone who phoned, messaged or walked in. It goes in the list like an online request, with the same {keepRequestsDays}-day deletion. Only name, phone and booking details: never notes or symptoms.</p>
+      <form className="form rec-form" onSubmit={submit} noValidate>
+        <div className="row">
+          <label>Name<input name="name" required maxLength={80} autoComplete="off" /></label>
+          <label>Phone<input name="phone" type="tel" inputMode="tel" required maxLength={20} placeholder="98200 12345" autoComplete="off" /></label>
+          <label>
+            They prefer
+            <select name="contact_by" defaultValue="WhatsApp"><option>WhatsApp</option><option>Call</option></select>
+          </label>
+        </div>
+        <div className="row">
+          <label>
+            Appointment for
+            <select name="for_whom" defaultValue="Myself">{bookingForWhom.map((v) => <option key={v} value={v}>{forWhomLabel[v] ?? v}</option>)}</select>
+          </label>
+          <label>
+            Visit
+            <select name="visit" defaultValue="First visit"><option>First visit</option><option>Follow-up</option></select>
+          </label>
+          <label>
+            Language
+            <select name="language" defaultValue="English">{bookingLanguages.map((l) => <option key={l}>{l}</option>)}</select>
+          </label>
+        </div>
+        <div className="row">
+          <label>
+            Place
+            <select name="place" defaultValue={bookingPlaces[0]?.name}>{bookingPlaces.map((p) => <option key={p.name}>{p.name}</option>)}</select>
+          </label>
+          <label>
+            Date and time (optional)
+            <input type="datetime-local" name="at" />
+            <span className="hint">With a time it&apos;s saved as Booked and goes on the calendar. Without one, as Contacted.</span>
+          </label>
+        </div>
+        {error && <p className="err" role="alert">{error}</p>}
+        <div className="btns">
+          <button type="submit" className="btn btn-primary" disabled={busy}>{busy ? "Saving…" : "Add appointment"}</button>
+          <button type="button" className="btn btn-ghost" onClick={onCancel}>Cancel</button>
+        </div>
+      </form>
+    </section>
+  );
+}
+
 // ---------------------------------------------------------------- page
 
 type Filter = Status | "all" | "upcoming";
@@ -140,6 +238,8 @@ export function AdminRequests() {
   // "Now" for ages and the Upcoming list; moves on with every refresh, not on every render.
   const [now, setNow] = useState(0);
   const [alerts, setAlerts] = useState<NotificationPermission | "unsupported">("unsupported");
+  const [adding, setAdding] = useState(false);
+  const [added, setAdded] = useState("");
   const known = useRef<Set<string> | null>(null);
 
   const fail = useCallback((err: unknown) => {
@@ -150,7 +250,8 @@ export function AdminRequests() {
     if (!quiet) setBusy(true);
     try {
       const data = await load();
-      const fresh = known.current ? data.filter((r) => !known.current!.has(r.id)) : [];
+      // Appointments staff added themselves are not "new" news.
+      const fresh = known.current ? data.filter((r) => !known.current!.has(r.id) && r.source !== "clinic") : [];
       known.current = new Set(data.map((r) => r.id));
       setNow(Date.now());
       setRows(data);
@@ -260,7 +361,29 @@ export function AdminRequests() {
             </button>
           ))}
         </div>
+        <div className="admin-tabs">
+          <button type="button" className="rec-primary" aria-expanded={adding} onClick={() => { setAdding(!adding); setAdded(""); }}>+ Add appointment</button>
+        </div>
       </div>
+
+      {adding && (
+        <AddAppointment
+          onCancel={() => setAdding(false)}
+          onAdded={(ref, booked) => {
+            setAdding(false);
+            setAdded(ref);
+            setTab(booked ? "upcoming" : "contacted");
+            setQ("");
+            setPlace("all");
+            void refresh(true);
+          }}
+        />
+      )}
+      {added && (
+        <p className="admin-ok" role="status">
+          Added {added}. To open a patient file for them too, go to <Link href="/admin/patients/">Patients</Link> and choose New patient: it can start from this appointment.
+        </p>
+      )}
 
       <div className="admin-tools">
         <label className="grow">
@@ -310,6 +433,7 @@ export function AdminRequests() {
                   {r.name} <span className="when">· {r.ref}</span>
                   {isNew && <span className="pill pill-new">New since last visit</span>}
                   {waiting && <span className="pill pill-warn">Waiting over a day</span>}
+                  {r.source === "clinic" && <span className="pill pill-clinic">Added by clinic</span>}
                 </h3>
                 <span className="when" title={shortWhen(r.created_at)}>{ago(r.created_at, now)}</span>
               </header>
@@ -317,8 +441,12 @@ export function AdminRequests() {
                 <dt>Phone</dt><dd>{prettyPhone(r.phone)} <span className="when">(prefers {r.contact_by})</span></dd>
                 <dt>For</dt><dd>{r.for_whom}, {r.visit.toLowerCase()}</dd>
                 <dt>Where</dt><dd>{r.place}</dd>
-                <dt>When</dt>
-                <dd>{[r.start_pref, r.days.length ? r.days.join(", ") : "any day", r.time_pref.toLowerCase()].filter(Boolean).join("; ")}</dd>
+                {r.source !== "clinic" && (
+                  <>
+                    <dt>When</dt>
+                    <dd>{[r.start_pref, r.days.length ? r.days.join(", ") : "any day", r.time_pref.toLowerCase()].filter(Boolean).join("; ")}</dd>
+                  </>
+                )}
                 <dt>Language</dt><dd>{r.language}</dd>
                 {r.service && (<><dt>Service</dt><dd>{r.service}</dd></>)}
                 {r.confirmed_for && (<><dt>Booked for</dt><dd><b>{longWhen(r.confirmed_for)}</b></dd></>)}

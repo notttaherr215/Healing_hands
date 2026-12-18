@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
-import { contact, locations, mailLink, otherPlaces, telLink, waLink } from "@/content/site";
-import { bookingModes, keepRequestsDays } from "@/content/booking";
+import { contact, mailLink, telLink, waLink } from "@/content/site";
+import { bookingForWhom, bookingLanguages, bookingPlaces, keepRequestsDays } from "@/content/booking";
 import { services } from "@/content/services";
 import {
   BookingError, bookingOnline, cleanName, normalisePhone, prettyPhone, remindersOn, sendBooking, startPrefs, timePrefs, type BookingRequest,
@@ -14,13 +14,9 @@ import {
 // prepares a WhatsApp message or an email on the visitor's device and nothing is stored.
 // DPDP: only what's needed to book. No symptoms, medical details or free text.
 
-const places = [
-  ...locations.map((l) => ({ name: l.name, when: l.hours, days: l.hoursSchema.days })),
-  ...otherPlaces.map((o) => ({ name: o.name, when: o.when, days: o.days })),
-  ...bookingModes,
-];
+const places = bookingPlaces;
 const weekdays = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-const languages = ["English", "Hindi", "Marathi", "Urdu", "Other"];
+const languages = bookingLanguages;
 
 type Sent = { ref: string; phone: string; contactBy: string; text: string };
 
@@ -196,7 +192,7 @@ export function BookingForm() {
 
       <fieldset className="radio">
         <legend>The appointment is for</legend>
-        {["Myself", "My child", "A family member"].map((v, i) => (
+        {bookingForWhom.map((v, i) => (
           <label key={v}><input type="radio" name="for" value={v} defaultChecked={i === 0} /> {v}</label>
         ))}
       </fieldset>
