@@ -1,6 +1,6 @@
 -- New-request email alert. Run after booking.sql. Safe to run again.
 --
--- When a new request is saved, the database asks the Cloudflare Worker "healing-hands-alerts"
+-- When a new request is saved from the website, the database asks the Cloudflare Worker "healing-hands-alerts"
 -- (workers/booking-alert/index.js) to email staff. Only the reference (HH-XXXXX) leaves the database:
 -- no name, phone or choices. A failed or slow alert never stops a booking being saved.
 --
@@ -26,6 +26,10 @@ declare
   v_url text;
   v_secret text;
 begin
+  -- Staff added it themselves (phone call or walk-in, staff_add_booking in booking.sql): no email.
+  if new.source = 'clinic' then
+    return new;
+  end if;
   select decrypted_secret into v_url from vault.decrypted_secrets where name = 'booking_alert_url';
   select decrypted_secret into v_secret from vault.decrypted_secrets where name = 'booking_alert_secret';
   if v_url is null or v_secret is null then
